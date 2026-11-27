@@ -1,0 +1,51 @@
+date,feedback_text,rating,category,department
+2024-09-01,Campus Wi-Fi is very slow in Academic Block C. Cannot download lecture slides.,1,Infrastructure,IT & Facilities
+2024-09-02,The internet keeps disconnecting every 5 minutes in the library.,1,Infrastructure,IT & Facilities
+2024-09-03,Wi-Fi signal drops completely inside Lecture Hall 3 during live presentations.,2,Infrastructure,IT & Facilities
+2024-09-04,Terrible internet connection in hostel wing B. Unable to complete online coding assignments.,1,Infrastructure,IT & Facilities
+2024-09-05,Wi-Fi speed is unusable during morning peak hours. Please upgrade the bandwidth.,1,Infrastructure,IT & Facilities
+2024-09-06,"Library Wi-Fi router seems broken, keeps giving IP configuration failure.",2,Infrastructure,IT & Facilities
+2024-09-07,Completely down! Campus Wi-Fi has been offline for 3 hours now.,1,Infrastructure,IT & Facilities
+2024-09-08,Frequent Wi-Fi disconnects in computer lab 2.,2,Infrastructure,IT & Facilities
+2024-09-09,Network latency makes zoom calls impossible from hostel rooms.,1,Infrastructure,IT & Facilities
+2024-09-10,Wi-Fi access point in block A needs immediate maintenance.,2,Infrastructure,IT & Facilities
+2024-09-11,No hot water in Hostel Block 4 geysers this morning. Water was freezing cold.,1,Infrastructure,Hostel Maintenance
+2024-09-12,Water pressure on the 3rd floor washrooms is extremely low.,2,Infrastructure,Hostel Maintenance
+2024-09-13,Hot water supply in hostel shuts off before 7:30 AM every day.,2,Infrastructure,Hostel Maintenance
+2024-09-14,Tap water in block 2 was brown and muddy for hours.,1,Infrastructure,Hostel Maintenance
+2024-09-15,Shower mixer in room 302 is broken and leaking continuously.,2,Infrastructure,Hostel Maintenance
+2024-09-16,Canteen lunch lines take over 25 minutes. Food is often cold by the time we pay.,2,Food and Canteen,Canteen Operations
+2024-09-17,Canteen food hygiene needs improvement. Found dirty cutlery on tables.,1,Food and Canteen,Canteen Operations
+2024-09-18,The vegetarian meal options in mess are very repetitive.,3,Food and Canteen,Canteen Operations
+2024-09-19,"Great fresh juice bar in the canteen, reasonable pricing.",5,Food and Canteen,Canteen Operations
+2024-09-20,Coffee machine in central canteen serves great cappuccino.,4,Food and Canteen,Canteen Operations
+2024-09-21,Prof. Anderson's Machine Learning lectures are engaging and well structured.,5,Teaching,Computer Science
+2024-09-22,Data structures lab assistant was very helpful in debugging our pointers exercise.,5,Teaching,Computer Science
+2024-09-23,"Syllabus pace in Advanced Calculus is too fast, need more tutorial sessions.",2,Teaching,Mathematics
+2024-09-24,Weekly quizzes are fair and cover what was taught in class.,4,Teaching,Computer Science
+2024-09-25,Elective registration guidance from faculty was clear and helpful.,5,Teaching,Academic Affairs
+2024-09-01,Admin office staff was rude when I asked about transcript processing timeline.,2,Customer Service,Student Affairs
+2024-09-02,IT helpdesk took 4 days to reset my portal password.,1,Customer Service,IT Support
+2024-09-03,Library book renewal over email was handled within an hour. Excellent support!,5,Customer Service,Library
+2024-09-04,Student affairs counter staff patiently answered all scholarship questions.,5,Customer Service,Scholarships
+2024-09-05,Very slow response from finance desk regarding semester fee receipts.,2,Customer Service,Accounts
+2024-09-06,"Student portal dashboard is clean, but mobile view cuts off table columns.",3,Product Quality,Software Engineering
+2024-09-07,Course registration website crashed immediately when enrollment opened at 9 AM.,1,Technical Issues,IT Operations
+2024-09-08,Attendance tracking tab is intuitive and updates quickly.,4,Product Quality,Software Engineering
+2024-09-09,Mobile app push notifications for exam schedule arrived on time.,5,Product Quality,Software Engineering
+2024-09-10,Export to PDF feature on grades page fails with a 500 error code.,2,Technical Issues,Software Engineering
+2024-09-11,Air conditioning in seminar hall 1 was not functioning during today's symposium.,2,Infrastructure,Facilities
+2024-09-12,Good ventilation and natural lighting in the new reading room.,4,Infrastructure,Library
+2024-09-13,Campus shuttle bus frequency should increase between 8:30 and 9:15 AM.,3,Transportation,Logistics
+2024-09-14,Bus driver on Route 4 was courteous and punctual.,5,Transportation,Logistics
+2024-09-15,Parking lot lighting is dim near gate 3; feels unsafe in evenings.,2,Infrastructure,Security
+2024-09-16,Sports complex badminton courts are maintained in excellent condition.,5,Infrastructure,Sports Department
+2024-09-17,Gym equipment requires sanitation wipes to be placed in the weight room.,3,Infrastructure,Sports Department
+2024-09-18,The career fair hosted diverse companies and was managed seamlessly.,5,Events,Placement Cell
+2024-09-19,Guest lecture on Quantum Computing by Dr. Mehta was inspirational.,5,Events,Academic Affairs
+2024-09-20,Auditorium audio system had annoying screeching feedback during speeches.,2,Events,Facilities
+2024-09-21,Tuition fee breakdown is clear and easy to understand on the portal.,4,Pricing,Accounts
+2024-09-22,Hostel laundry charges have increased without prior notification.,2,Pricing,Hostel Administration
+2024-09-23,Security guards at main gate are vigilant and polite.,4,Management,Security
+2024-09-24,Campus greenery and landscaping is exceptionally well maintained.,5,Management,Horticulture
+2024-09-25,Student council elections were conducted with total transparency.,5,Management,Student Affairs
