@@ -125,7 +125,7 @@ Web application will be accessible at: `http://localhost:5173`
 
 1. **Landing Page**: Visit `http://localhost:5173` to experience the 3D neural core visual (React Three Fiber), feature highlights, and interactive architecture preview.
 2. **Launch Platform**: Click "Launch Platform" or "Sign In" to access the dashboard.
-   - With a connected Supabase project, sign in with the seeded demo account: **`analyst@lunetron.com` / `FeedbackAI!2026`** (change it in Supabase Auth before sharing).
+   - With a connected Supabase project, sign in with the demo account seeded during setup (see your local notes; change its password in Supabase Auth before sharing the project).
    - Without Supabase keys, the frontend falls back to demo mode and logs in with any credentials.
 3. **Multi-Workspace Isolation**: Switch between *Lunetron Enterprise*, *ABC University*, or click **"+ New"** to create a custom workspace.
 4. **Load Multi-Month Cohorts**: Go to **Upload Datasets** and click **"Load Sep, Oct & Nov Cohorts"**. 142 realistic records will be processed through the AI engine.
