@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 
 -- TABLE 2: WORKSPACES (Multi-workspace tenant isolation)
 CREATE TABLE IF NOT EXISTS public.workspaces (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
     name TEXT NOT NULL,
     slug TEXT UNIQUE NOT NULL,
     description TEXT,
@@ -78,8 +78,8 @@ CREATE TABLE IF NOT EXISTS public.workspaces (
 
 -- TABLE 3: WORKSPACE_MEMBERS (Role-based access per workspace)
 CREATE TABLE IF NOT EXISTS public.workspace_members (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
     role user_role_enum DEFAULT 'analyst' NOT NULL,
     invited_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
@@ -90,8 +90,8 @@ CREATE TABLE IF NOT EXISTS public.workspace_members (
 
 -- TABLE 4: DATASETS (Individual batch uploads & collections)
 CREATE TABLE IF NOT EXISTS public.datasets (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     file_name TEXT,
     file_type TEXT, -- 'csv', 'xlsx', 'xls', 'api', 'manual'
@@ -110,8 +110,8 @@ CREATE TABLE IF NOT EXISTS public.datasets (
 
 -- TABLE 5: DETECTED_ISSUES (Aggregated issue clusters & resolution tracking)
 CREATE TABLE IF NOT EXISTS public.detected_issues (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     category TEXT NOT NULL,
     priority priority_enum DEFAULT 'medium' NOT NULL,
@@ -130,10 +130,10 @@ CREATE TABLE IF NOT EXISTS public.detected_issues (
 
 -- TABLE 6: FEEDBACK_RECORDS (Core persistent feedback data)
 CREATE TABLE IF NOT EXISTS public.feedback_records (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
-    dataset_id UUID REFERENCES public.datasets(id) ON DELETE CASCADE,
-    issue_id UUID REFERENCES public.detected_issues(id) ON DELETE SET NULL,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    dataset_id TEXT REFERENCES public.datasets(id) ON DELETE CASCADE,
+    issue_id TEXT REFERENCES public.detected_issues(id) ON DELETE SET NULL,
     
     -- Content & Metadata
     original_text TEXT NOT NULL,
@@ -162,9 +162,9 @@ CREATE TABLE IF NOT EXISTS public.feedback_records (
 
 -- TABLE 7: RECOMMENDATIONS (AI Generated Actionable Insights)
 CREATE TABLE IF NOT EXISTS public.recommendations (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
-    issue_id UUID REFERENCES public.detected_issues(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    issue_id TEXT REFERENCES public.detected_issues(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     supporting_evidence TEXT NOT NULL,
     related_feedback_count INTEGER DEFAULT 0,
@@ -179,8 +179,8 @@ CREATE TABLE IF NOT EXISTS public.recommendations (
 
 -- TABLE 8: WEBSITE_INTEGRATIONS (URL scraping, API & Webhooks, Embedded Forms)
 CREATE TABLE IF NOT EXISTS public.website_integrations (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     integration_type integration_type_enum NOT NULL,
     
@@ -213,19 +213,19 @@ CREATE TABLE IF NOT EXISTS public.website_integrations (
 
 -- TABLE 9: CHATBOT_CONVERSATIONS (RAG Feedback Assistant Sessions)
 CREATE TABLE IF NOT EXISTS public.chatbot_conversations (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
     user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
     title TEXT DEFAULT 'Feedback Intelligence Discussion' NOT NULL,
-    dataset_filters UUID[] DEFAULT ARRAY[]::UUID[],
+    dataset_filters TEXT[] DEFAULT ARRAY[]::TEXT[],
     created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
     updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
 );
 
 -- TABLE 10: CHATBOT_MESSAGES (User queries, AI responses, citations)
 CREATE TABLE IF NOT EXISTS public.chatbot_messages (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    conversation_id UUID NOT NULL REFERENCES public.chatbot_conversations(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    conversation_id TEXT NOT NULL REFERENCES public.chatbot_conversations(id) ON DELETE CASCADE,
     sender TEXT NOT NULL CHECK (sender IN ('user', 'assistant')),
     content TEXT NOT NULL,
     sources_cited JSONB DEFAULT '[]'::jsonb, -- records, datasets or issue IDs referenced
@@ -234,9 +234,9 @@ CREATE TABLE IF NOT EXISTS public.chatbot_messages (
 
 -- TABLE 11: ANALYSIS_JOBS (Background batch processing status & failed record logs)
 CREATE TABLE IF NOT EXISTS public.analysis_jobs (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    workspace_id UUID NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
-    dataset_id UUID REFERENCES public.datasets(id) ON DELETE CASCADE,
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    workspace_id TEXT NOT NULL REFERENCES public.workspaces(id) ON DELETE CASCADE,
+    dataset_id TEXT REFERENCES public.datasets(id) ON DELETE CASCADE,
     status job_status_enum DEFAULT 'queued' NOT NULL,
     total_records INTEGER DEFAULT 0,
     processed_records INTEGER DEFAULT 0,
@@ -288,11 +288,11 @@ CREATE OR REPLACE FUNCTION match_feedback_records(
     query_embedding vector(384),
     match_threshold double precision,
     match_count integer,
-    target_workspace_id uuid,
-    target_dataset_id uuid DEFAULT NULL
+    target_workspace_id text,
+    target_dataset_id text DEFAULT NULL
 )
 RETURNS TABLE (
-    id uuid,
+    id text,
     original_text text,
     sentiment sentiment_enum,
     category text,
@@ -336,7 +336,7 @@ ALTER TABLE public.chatbot_messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.analysis_jobs ENABLE ROW LEVEL SECURITY;
 
 -- Helper function: is current user member of workspace?
-CREATE OR REPLACE FUNCTION is_workspace_member(ws_id UUID)
+CREATE OR REPLACE FUNCTION is_workspace_member(ws_id TEXT)
 RETURNS BOOLEAN
 LANGUAGE sql
 SECURITY DEFINER
@@ -449,7 +449,7 @@ CREATE POLICY "Workspace members can view jobs"
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 DECLARE
-    new_ws_id UUID;
+    new_ws_id TEXT;
     ws_name TEXT;
 BEGIN
     -- 1. Insert Profile

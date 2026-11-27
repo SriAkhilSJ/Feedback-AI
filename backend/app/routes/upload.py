@@ -86,10 +86,13 @@ async def upload_files(
                         for i in range(0, len(fb_batch), 50):
                             db.table("feedback_records").insert(fb_batch[i:i+50]).execute()
 
-                    # Insert detected issues
-                    iss_batch = []
+                    # Upsert detected issues. Issue ids are deterministic per title, so the
+                    # same complaint recurring across cohorts must merge into one row instead
+                    # of raising a duplicate-key error. Existing rows keep their resolution
+                    # status (ignore_duplicates) so the resolution loop is never reset.
+                    iss_batch = {}
                     for iss in processed["issues"]:
-                        iss_batch.append({
+                        iss_batch[iss["id"]] = {
                             "id": iss["id"],
                             "workspace_id": workspace_id,
                             "title": iss["title"],
@@ -101,9 +104,32 @@ async def upload_files(
                             "first_detected_at": iss.get("first_detected_at"),
                             "latest_reported_at": iss.get("latest_reported_at"),
                             "trend_direction": iss.get("trend_direction", "stable")
-                        })
+                        }
                     if iss_batch:
-                        db.table("detected_issues").insert(iss_batch).execute()
+                        db.table("detected_issues").upsert(
+                            list(iss_batch.values()), on_conflict="id", ignore_duplicates=True
+                        ).execute()
+
+                    # Persist grounded recommendations generated for this dataset
+                    rec_batch = {}
+                    for rec in processed.get("recommendations", []):
+                        rec_batch[rec["id"]] = {
+                            "id": rec["id"],
+                            "workspace_id": workspace_id,
+                            "issue_id": rec.get("issue_id"),
+                            "title": rec["title"],
+                            "supporting_evidence": rec["supporting_evidence"],
+                            "related_feedback_count": rec.get("related_feedback_count", 0),
+                            "priority": rec.get("priority", "medium"),
+                            "suggested_action": rec["suggested_action"],
+                            "expected_impact": rec["expected_impact"],
+                            "status": rec.get("status", "pending"),
+                            "admin_notes": rec.get("admin_notes")
+                        }
+                    if rec_batch:
+                        db.table("recommendations").upsert(
+                            list(rec_batch.values()), on_conflict="id", ignore_duplicates=True
+                        ).execute()
 
                 except Exception as e:
                     logger.warning(f"Could not persist dataset and records to Supabase: {e}")
