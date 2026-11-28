@@ -32,5 +32,8 @@ Thumbs.db
 *.suo
 *.sw?
 
+# Vercel
+.vercel/
+
 # Reports generated at runtime
 *.pdf
