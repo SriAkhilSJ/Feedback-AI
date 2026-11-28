@@ -4,6 +4,7 @@ from datetime import datetime
 from app.schemas.chatbot import ChatQuery, ChatResponse, ChatConversationResponse, ChatSource
 from app.services.chatbot_service import ChatbotService
 from app.services.data_store import RECORDS_STORE, ISSUES_STORE, DATASETS_STORE
+from app.routes.analysis import fetch_records_and_meta
 
 router = APIRouter(prefix="/chatbot", tags=["AI Chatbot (RAG Assistant)"])
 
@@ -24,12 +25,15 @@ async def query_chatbot(query: ChatQuery):
     calculates accurate database statistics, and generates grounded answer with evidence citations.
     """
     now = datetime.utcnow()
+    # Prefer the persistent store so a chat answer never double-counts the
+    # auto-seeded in-memory cohorts on top of records uploaded to Supabase.
+    records, issues, datasets = fetch_records_and_meta(query.workspace_id)
     answer_res = ChatbotService.answer_query(
         query=query.message,
         workspace_id=query.workspace_id,
-        records=RECORDS_STORE,
-        issues=ISSUES_STORE,
-        datasets=DATASETS_STORE
+        records=records,
+        issues=issues,
+        datasets={d["id"]: d for d in datasets},
     )
 
     sources = [
@@ -46,7 +50,7 @@ async def query_chatbot(query: ChatQuery):
         conversation_id=query.conversation_id or f"conv-{int(now.timestamp())}",
         reply=answer_res["reply"],
         sources_cited=sources,
-        structured_data={"total_records_searched": len(RECORDS_STORE)},
+        structured_data={"total_records_searched": len(records)},
         created_at=now
     )
 

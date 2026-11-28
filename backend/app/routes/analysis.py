@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Query
+﻿from fastapi import APIRouter, Query
 from typing import Dict, Any, Optional
 from collections import Counter
 from app.services.data_store import RECORDS_STORE, ISSUES_STORE, DATASETS_STORE
@@ -6,7 +6,7 @@ from app.database import get_db, is_supabase_connected
 
 router = APIRouter(prefix="/analysis", tags=["Feedback Analysis"])
 
-def _fetch_records_and_meta(workspace_id: str, dataset_id: Optional[str] = None):
+def fetch_records_and_meta(workspace_id: str, dataset_id: Optional[str] = None):
     """
     Fetches real records, issues, and datasets from Supabase Cloud if available,
     falling back to resilient data store.
@@ -60,7 +60,7 @@ async def get_overview_statistics(
     Returns actual KPI statistics calculated from real database records:
     total count, positive/negative/neutral breakdown, issue counts, active datasets.
     """
-    records, issues, datasets = _fetch_records_and_meta(workspace_id, dataset_id)
+    records, issues, datasets = fetch_records_and_meta(workspace_id, dataset_id)
 
     total = len(records)
     pos = sum(1 for r in records if r.get("sentiment") == "positive")
@@ -91,7 +91,7 @@ async def get_category_distribution(
     dataset_id: Optional[str] = None
 ):
     """Category breakdown with actual positive vs negative counts"""
-    records, _, _ = _fetch_records_and_meta(workspace_id, dataset_id)
+    records, _, _ = fetch_records_and_meta(workspace_id, dataset_id)
 
     cat_map = {}
     for r in records:
@@ -112,7 +112,7 @@ async def get_sentiment_distribution(
     dataset_id: Optional[str] = None
 ):
     """Detailed sentiment metrics"""
-    records, _, _ = _fetch_records_and_meta(workspace_id, dataset_id)
+    records, _, _ = fetch_records_and_meta(workspace_id, dataset_id)
     total = len(records)
     pos = sum(1 for r in records if r.get("sentiment") == "positive")
     neg = sum(1 for r in records if r.get("sentiment") == "negative")
@@ -140,3 +140,4 @@ async def get_sentiment_distribution(
         "neutral": neu,
         "average_score": avg_score
     }
+
