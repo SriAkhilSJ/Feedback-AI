@@ -7,8 +7,10 @@ Vercel: its dependencies (pandas, scikit-learn, nltk, reportlab) install to
 | Component | Host | URL |
 |---|---|---|
 | Frontend (Vite/React) | Vercel | https://feedback-ai-omega.vercel.app |
-| Backend (FastAPI) | Render (free web service) | `https://<render-service>.onrender.com` |
-| Database / Auth | Supabase | `https://<project-ref>.supabase.co` |
+| Backend (FastAPI) | Render (free web service) | https://feedback-ai-api-h13q.onrender.com |
+| Database / Auth | Supabase | `https://xqvyonmuzodxxktsrplx.supabase.co` |
+
+Live health check: https://feedback-ai-api-h13q.onrender.com/health
 
 ## 1. Backend on Render
 
