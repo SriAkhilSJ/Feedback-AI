@@ -1,3 +1,4 @@
+import hashlib
 from typing import List, Dict, Any
 from collections import defaultdict
 from datetime import datetime
@@ -59,7 +60,11 @@ class IssueDetector:
             )
 
             detected_issues.append({
-                "id": f"iss-{abs(hash(title)) % 100000}",
+                # Scope the cluster id to the workspace: the same complaint title
+                # exists independently in each tenant, so a title-only hash would
+                # collide on primary key and be skipped by the upsert. md5 keeps
+                # the id stable across process restarts (hash() is salted).
+                "id": f"iss-{hashlib.md5(f'{workspace_id}:{title}'.encode('utf-8')).hexdigest()[:8]}",
                 "workspace_id": workspace_id,
                 "title": title,
                 "category": cat,
