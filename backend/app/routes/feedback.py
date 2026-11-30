@@ -20,6 +20,7 @@ from app.core.errors import AppError, invalid_input
 from app.core.session import assert_role, resolve_session
 from app.database import get_database
 from app.services import dashboard as dashboard_service
+from app.services import intake
 from app.services import runs
 from app.services.analysis import get_provider_factory
 
@@ -97,6 +98,17 @@ async def start_analysis_run(
         # BR1.6: an empty selection says so in words the person can act on,
         # rather than surfacing a framework validation error.
         raise invalid_input("files", "Choose a folder that contains CSV files.")
+
+    # A phone cannot open a folder picker, so a zip is accepted and unpacked here.
+    uploads, archive_error = intake.expand_archives(
+        uploads,
+        max_member_bytes=settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024,
+        max_total_bytes=settings.MAX_TOTAL_UPLOAD_SIZE_MB * 1024 * 1024,
+    )
+    if archive_error:
+        raise invalid_input("files", archive_error)
+    if not uploads:
+        raise invalid_input("files", "That archive contains no .csv file, so there is nothing to analyse.")
 
     return runs.start_run(db, session, uploads, provider_factory, scheduler, settings)
 

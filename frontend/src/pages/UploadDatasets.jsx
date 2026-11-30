@@ -10,42 +10,43 @@ function isCsv(file) {
   return file.name.toLowerCase().endsWith('.csv');
 }
 
+function isArchive(file) {
+  return file.name.toLowerCase().endsWith('.zip');
+}
+
 export default function UploadDatasets() {
   const { currentWorkspace } = useWorkspace();
   const navigate = useNavigate();
   const inputRef = useRef(null);
+  const folderRef = useRef(null);
 
   const [selection, setSelection] = useState({ files: [], message: '' });
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState('');
 
-  // `webkitdirectory` selects a folder rather than loose files. React does not
-  // type the attribute, so it is set on the element itself.
-  useEffect(() => {
-    const input = inputRef.current;
-    if (!input) return;
-    input.setAttribute('webkitdirectory', '');
-    input.setAttribute('directory', '');
-  }, []);
-
   const handleFolder = (event) => {
     const chosen = Array.from(event.target.files || []);
-    const csvFiles = chosen.filter(isCsv);
+    const usable = chosen.filter((file) => isCsv(file) || isArchive(file));
+    const archives = usable.filter(isArchive);
 
     if (chosen.length === 0) {
       setSelection({ files: [], message: '' });
       return;
     }
-    if (csvFiles.length === 0) {
+    if (usable.length === 0) {
       setSelection({
         files: [],
-        message: 'That folder has files but no .csv file, so there is nothing to analyse.',
+        message: 'Those files are not .csv or .zip, so there is nothing to analyse.',
       });
       return;
     }
+    // A zip is unpacked on the server: the browser cannot look inside it here.
     setSelection({
-      files: csvFiles,
-      message: `${csvFiles.length} CSV file(s) ready. ${chosen.length - csvFiles.length} other file(s) will be ignored.`,
+      files: usable,
+      message:
+        archives.length > 0
+          ? `${archives.length} archive(s) ready. The server unpacks every .csv inside them.`
+          : `${usable.length} CSV file(s) ready. ${chosen.length - usable.length} other file(s) will be ignored.`,
     });
   };
 
@@ -95,12 +96,12 @@ export default function UploadDatasets() {
         <div className="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-4 border border-brand-200 dark:border-brand-800">
           <FolderOpen className="w-7 h-7" />
         </div>
-        <h2 className="text-base font-bold text-slate-900 dark:text-white mb-1">
-          Pick a folder of CSV exports
+        <h2 className="mb-1 text-base font-bold text-slate-900 dark:text-white">
+          Choose your CSV files
         </h2>
         <p className="text-xs text-slate-500 max-w-md mx-auto mb-4">
-          Only .csv files are read. A file with no feedback text column is reported as unreadable and
-          the rest of the folder is still processed.
+          .csv files are read, directly or inside a .zip. A file with no feedback text column is
+          reported as unreadable and the rest is still processed.
         </p>
         <p className="mb-4 text-xs text-slate-500">
           No files handy?{' '}
@@ -123,19 +124,39 @@ export default function UploadDatasets() {
         </p>
 
         {/* `sr-only` rather than `hidden`: a display:none input is unreachable by
-            keyboard, so the folder picker could only be opened with a mouse. */}
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-brand-700 focus-within:ring-2 focus-within:ring-brand-400 focus-within:ring-offset-2">
-          <FolderOpen className="w-4 h-4" />
-          <span>Browse for a folder</span>
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            aria-label="Browse for a folder of CSV files"
-            onChange={handleFolder}
-            className="sr-only"
-          />
-        </label>
+            keyboard, so the picker could only be opened with a mouse. */}
+        <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-brand-700 focus-within:ring-2 focus-within:ring-brand-400 focus-within:ring-offset-2">
+            <FolderOpen className="w-4 h-4" />
+            <span>Choose CSV or ZIP files</span>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              accept=".csv,.zip,text/csv,application/zip"
+              aria-label="Choose CSV or ZIP files to analyse"
+              onChange={handleFolder}
+              className="sr-only"
+            />
+          </label>
+
+          {/* A folder can only be chosen on a desktop; on a phone this control is
+              hidden, because webkitdirectory makes the picker refuse loose files. */}
+          <label className="hidden cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:bg-slate-50 focus-within:ring-2 focus-within:ring-brand-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 sm:inline-flex">
+            <FolderOpen className="w-4 h-4" />
+            <span>Browse a folder instead</span>
+            <input
+              ref={folderRef}
+              type="file"
+              multiple
+              webkitdirectory=""
+              directory=""
+              aria-label="Browse a folder of CSV files"
+              onChange={handleFolder}
+              className="sr-only"
+            />
+          </label>
+        </div>
 
         {selection.message && (
           <p className="text-xs text-slate-500 mt-4 flex items-center justify-center gap-2">

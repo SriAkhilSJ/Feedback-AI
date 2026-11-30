@@ -15,6 +15,9 @@ import io
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import io
+import pathlib
+import zipfile
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from app.config import settings as default_settings
@@ -316,6 +319,80 @@ def feedback_id_for(dedupe_key_value: str) -> str:
 def outcome_for(rows_imported: int, rows_skipped: int) -> str:
     """``ok`` when every usable row landed, ``partial`` when some were skipped."""
     return "ok" if rows_skipped == 0 else "partial"
+
+
+ZIP_SUFFIX = ".zip"
+
+
+def is_zip(name: str) -> bool:
+    """A .zip is the only archive accepted: it is what a phone can hand over."""
+    return name.lower().endswith(ZIP_SUFFIX)
+
+
+def expand_archives(
+    files: Sequence[Tuple[str, bytes]],
+    max_member_bytes: int,
+    max_total_bytes: int,
+) -> Tuple[List[Tuple[str, bytes]], Optional[str]]:
+    """Unpack .zip uploads into their .csv members.
+
+    A phone browser cannot open a folder picker, so the easiest thing to move to a
+    phone is one zip. Only .csv members are taken, paths must stay inside the
+    archive, encrypted members are refused, and every declared size is checked
+    before the bytes are read: an archive that expands past the run's ceiling is a
+    refusal, not a memory exhaustion.
+
+    The size ceiling is applied to what the archive expands to, not to plain CSV
+    uploads: ``runs.start_run`` already refuses those with a message a person can
+    act on, and it names the limit it applied.
+
+    Returns the expanded list and, when the archive cannot be used, one sentence
+    naming what is wrong.
+    """
+    expanded: List[Tuple[str, bytes]] = []
+    unpacked_bytes = 0
+
+    for name, content in files:
+        if not is_zip(name):
+            expanded.append((name, content))
+            continue
+
+        try:
+            archive = zipfile.ZipFile(io.BytesIO(content))
+        except zipfile.BadZipFile:
+            return [], f"{name} is not a readable zip file. Re-zip the CSVs and try again."
+
+        with archive:
+            members = [member for member in archive.infolist() if not member.is_dir()]
+            if not members:
+                return [], f"{name} is empty."
+
+            csv_members = [member for member in members if member.filename.lower().endswith(".csv")]
+            if not csv_members:
+                return [], f"{name} contains no .csv file, so there is nothing to analyse."
+
+            for member in csv_members:
+                if member.flag_bits & 0x1:
+                    return [], f"{name} contains an encrypted file; remove the password and try again."
+
+                member_path = pathlib.PurePosixPath(member.filename)
+                if member_path.is_absolute() or ".." in member_path.parts:
+                    return [], f"{name} contains an unsafe path, so it was not opened."
+
+                if member.file_size > max_member_bytes:
+                    return [], f"{name}/{member.filename} is larger than one file may be."
+
+                unpacked_bytes += member.file_size
+                if unpacked_bytes > max_total_bytes:
+                    return [], f"{name} expands beyond the size one run may read."
+
+                data = archive.read(member)
+                if len(data) > max_member_bytes:
+                    return [], f"{name}/{member.filename} is larger than one file may be."
+
+                expanded.append((f"{name}/{member.filename}", data))
+
+    return expanded, None
 
 
 def describe_folder(files: Sequence[Tuple[str, bytes]]) -> Dict[str, Any]:
