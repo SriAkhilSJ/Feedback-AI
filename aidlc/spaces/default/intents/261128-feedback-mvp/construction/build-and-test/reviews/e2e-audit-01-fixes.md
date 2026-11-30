@@ -43,3 +43,24 @@ The lesson from the run that produced the first report is now a project rule
 (`aidlc/spaces/default/memory/project.md`, `## Mandated`): exercise the running
 product in a browser before claiming anything is done, and treat a skipped browser
 leg as NOT RUN.
+
+## After the first production deploy (2026-11-29, same day)
+
+The Vercel SPA is at `https://feedback-ai-omega.vercel.app` and was checked in
+Chromium after the push: title `Feedback AI — customer feedback intelligence`,
+`/login` redirects to `/signin`, no dead landing anchors, no internship line, no
+page errors, and the widest element at 320 px ends at 320 px.
+
+That check also caught a false pass in this suite: the 320 px tests measured
+`document.scrollWidth`, which `overflow-x: hidden` pins to the viewport. They now
+measure the widest element's right edge, and the hero (382 px), the glow blobs
+(368 px), the stats grid and the analysis table (366 px) were fixed for real.
+
+**Render is not current.** `https://feedback-ai-api-h13q.onrender.com` answers
+`/health` 200 with `version: 1.0.0`, but `/api/dashboard`, `/api/reports/pdf` and
+`/api/records/export` answer **404**, and `/api/workspaces` answers **200 without a
+token**, returning seed data (`ws-enterprise-01`, "Lunetron Enterprise Workspace").
+That is the pre-U2 demo backend, not this repository. The service needs a redeploy
+from branch `main`, `rootDir: backend`, before the deployed product can be called
+working. The Vercel environment is already pointed at it
+(`VITE_API_BASE_URL=https://feedback-ai-api-h13q.onrender.com/api`).
