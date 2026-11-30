@@ -25,18 +25,18 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-brand-500 selection:text-white overflow-x-hidden">
       {/* Glow Backdrops */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-600/15 blur-[120px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute top-[600px] right-0 w-[500px] h-[400px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[400px] w-full max-w-[800px] rounded-full bg-brand-600/15 blur-[120px]" />
+      <div className="pointer-events-none absolute right-0 top-[600px] -z-10 h-[400px] w-full max-w-[500px] rounded-full bg-indigo-600/10 blur-[140px]" />
 
       {/* Navigation Bar */}
-      <nav className="h-20 border-b border-slate-800/80 px-6 lg:px-16 flex items-center justify-between backdrop-blur-md bg-slate-950/70 sticky top-0 z-50">
+      <nav className="sticky top-0 z-50 flex h-20 min-w-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-950/70 px-4 backdrop-blur-md sm:px-6 lg:px-16">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-glow">
             <Sparkles className="w-5 h-5" />
           </div>
-          <div>
-            <span className="font-bold text-white text-base tracking-tight block">AI Feedback Intelligence</span>
-            <span className="text-[10px] text-brand-400 font-semibold tracking-wider block">FEEDBACK AI</span>
+          <div className="hidden min-w-0 sm:block">
+            <span className="block truncate text-base font-bold tracking-tight text-white">AI Feedback Intelligence</span>
+            <span className="block text-[10px] font-semibold tracking-wider text-brand-400">FEEDBACK AI</span>
           </div>
         </div>
 
@@ -45,10 +45,10 @@ export default function Landing() {
           <a href="#features" className="hover:text-white transition-colors">Platform Features</a>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Link
             to="/signin"
-            className="text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 transition-colors"
+            className="hidden px-3 py-2 text-xs font-semibold text-slate-300 transition-colors hover:text-white sm:block"
           >
             Sign In
           </Link>
@@ -63,8 +63,8 @@ export default function Landing() {
       </nav>
 
       {/* Hero Section with 3D AI Visual */}
-      <section className="relative px-6 lg:px-16 pt-16 pb-20 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12">
-        <div className="lg:w-1/2 space-y-6 text-left">
+      <section className="relative mx-auto flex w-full min-w-0 max-w-7xl flex-col items-center justify-between gap-12 px-6 pb-20 pt-16 lg:flex-row lg:px-16">
+        <div className="w-full min-w-0 space-y-6 text-left lg:w-1/2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-950/80 border border-brand-800/60 text-brand-300 text-xs font-medium">
             <Sparkles className="w-3.5 h-3.5 text-brand-400 animate-pulse" />
             <span>Customer feedback intelligence, end to end</span>
@@ -99,7 +99,7 @@ export default function Landing() {
           </div>
 
           {/* Social Proof / Capability Badges */}
-          <div className="pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-left">
+          <div className="grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-6 text-left sm:grid-cols-3 sm:gap-4">
             <div>
               <div className="text-xl font-bold text-white">Multi-Source</div>
               <div className="text-[11px] text-slate-500">A folder of CSV files</div>
@@ -116,7 +116,7 @@ export default function Landing() {
         </div>
 
         {/* 3D Visual Container */}
-        <div className="lg:w-1/2 w-full flex items-center justify-center relative">
+        <div className="relative flex w-full min-w-0 items-center justify-center lg:w-1/2">
           <div className="w-full max-w-[500px] h-[440px] bg-gradient-to-b from-slate-900/60 to-slate-950/80 border border-slate-800/80 rounded-3xl p-4 shadow-2xl backdrop-blur-xl relative overflow-hidden flex flex-col">
             <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800 text-xs text-slate-400">
               <div className="flex items-center gap-2">

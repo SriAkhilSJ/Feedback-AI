@@ -158,6 +158,7 @@ export default function FeedbackAnalysis() {
               : 'No record on this page matches those filters.'}
           </p>
         ) : (
+          <div className="w-full min-w-0 overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 font-semibold text-slate-600 dark:text-slate-300">
@@ -213,6 +214,7 @@ export default function FeedbackAnalysis() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
     </div>

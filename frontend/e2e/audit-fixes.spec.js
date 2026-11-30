@@ -97,10 +97,22 @@ test.describe('the audit findings', () => {
   test('the landing page does not scroll sideways at 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/');
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(1);
+    // Wait for the lazy hero, then measure real elements: with overflow-x: hidden
+    // the document's scrollWidth hides an overflow the eye still sees.
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30000 });
+    const widest = await page.evaluate(() => {
+      let max = 0;
+      let where = '';
+      for (const el of document.querySelectorAll('body *')) {
+        const r = el.getBoundingClientRect();
+        if (r.right > max) {
+          max = r.right;
+          where = el.tagName.toLowerCase() + '.' + (el.getAttribute('class') || '').slice(0, 60);
+        }
+      }
+      return { max: Math.round(max), where };
+    });
+    expect(widest.max, `widest element ends at ${widest.max}px: ${widest.where}`).toBeLessThanOrEqual(321);
   });
 
   for (const route of ['/dashboard', '/dashboard/analysis', '/dashboard/team', '/dashboard/reports']) {
@@ -108,11 +120,21 @@ test.describe('the audit findings', () => {
       await signIn(page);
       await page.setViewportSize({ width: 320, height: 640 });
       await page.goto(route);
+      await expect(page.locator('main').first()).toBeAttached({ timeout: 30000 });
       await page.waitForTimeout(800);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow, `${route} overflows by ${overflow}px`).toBeLessThanOrEqual(1);
+      const widest = await page.evaluate(() => {
+        let max = 0;
+        let where = '';
+        for (const el of document.querySelectorAll('body *')) {
+          const r = el.getBoundingClientRect();
+          if (r.right > max) {
+            max = r.right;
+            where = el.tagName.toLowerCase() + '.' + (el.getAttribute('class') || '').slice(0, 60);
+          }
+        }
+        return { max: Math.round(max), where };
+      });
+      expect(widest.max, `${route}: widest element ends at ${widest.max}px (${widest.where})`).toBeLessThanOrEqual(321);
     });
   }
 
