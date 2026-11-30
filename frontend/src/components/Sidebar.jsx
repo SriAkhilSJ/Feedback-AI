@@ -33,9 +33,15 @@ const NAV_ITEMS = [
 
 export default function Sidebar({ open = false, onClose = () => {} }) {
   const location = useLocation();
-  // A tapped destination must not stay covered by the drawer that opened it.
+  // A tapped destination must not stay covered by the drawer that opened it - but
+  // only a real navigation closes it. Keying this on `onClose` closed the drawer on
+  // every re-render, including the one that opening it caused.
+  const lastPath = React.useRef(location.pathname);
   React.useEffect(() => {
-    onClose();
+    if (lastPath.current !== location.pathname) {
+      lastPath.current = location.pathname;
+      onClose();
+    }
   }, [location.pathname, onClose]);
   const { workspaces, currentWorkspace, selectWorkspace, createWorkspace } = useWorkspace();
   const health = useApiHealth();

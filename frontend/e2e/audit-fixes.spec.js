@@ -222,3 +222,26 @@ test.describe('the audit findings', () => {
     await expect(page.getByRole('button', { name: /^new$/i })).toHaveCount(0);
   });
 });
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+
+  test('the menu button opens the drawer and a destination closes it', async ({ page }) => {
+    await signIn(page);
+    await page.goto('/dashboard');
+    await expect(page.getByText('Satisfaction')).toBeVisible({ timeout: 15000 });
+
+    const aside = page.locator('aside');
+    const x = async () => Math.round((await aside.boundingBox()).x);
+
+    // Closed: parked off the left edge.
+    expect(await x()).toBeLessThan(0);
+
+    await page.getByRole('button', { name: /open the menu/i }).tap();
+    await expect.poll(x, { timeout: 5000 }).toBe(0);
+
+    await aside.getByRole('link', { name: 'Team' }).tap();
+    await expect(page).toHaveURL(/\/dashboard\/team/);
+    await expect.poll(x, { timeout: 5000 }).toBeLessThan(-100);
+  });
+});
