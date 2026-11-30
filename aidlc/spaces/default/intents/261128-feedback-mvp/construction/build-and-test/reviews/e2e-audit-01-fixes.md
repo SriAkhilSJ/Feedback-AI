@@ -64,3 +64,32 @@ That is the pre-U2 demo backend, not this repository. The service needs a redepl
 from branch `main`, `rootDir: backend`, before the deployed product can be called
 working. The Vercel environment is already pointed at it
 (`VITE_API_BASE_URL=https://feedback-ai-api-h13q.onrender.com/api`).
+
+### Resolved: the backend is on Render, current, and closed
+
+A Render API key for `sriakhilsj123@gmail.com` did not own `feedback-ai-api-h13q`
+(only three unrelated services were visible), so a new service was created in that
+workspace from this repository:
+
+- service: **feedback-ai-api** — `srv-dc6g9osipgvc73csbf8g`
+- URL: `https://feedback-ai-api-c2na.onrender.com`
+- deploy: commit **54882ed**, status `live`
+- env: `ENVIRONMENT=production`, `ALLOWED_ORIGINS=https://feedback-ai-omega.vercel.app`,
+  the Supabase keys, the LLM provider/base/model/key, `PUBLIC_RATE_LIMIT_SALT`,
+  `TRUST_PROXY_HEADERS=1`, `PYTHON_VERSION=3.11.9`
+
+Verified on the new host: `/health` 200 (`database_connected: true`,
+`public_form.salt_configured: true`, `trust_proxy_configured: true`);
+`/api/workspaces`, `/api/dashboard`, `/api/reports/pdf` and `/api/records/export`
+all answer **401** without a token — the routes exist and nothing leaks.
+
+Vercel production now carries `VITE_API_BASE_URL=https://feedback-ai-api-c2na.onrender.com/api`;
+the deployed bundle contains that string, and a CORS preflight from
+`https://feedback-ai-omega.vercel.app` answers 200 with
+`access-control-allow-origin: https://feedback-ai-omega.vercel.app`.
+
+**Still open, and it is not cosmetic:** the old service `feedback-ai-api-h13q`
+is still reachable and answers `/api/workspaces` **200 without a token**,
+returning seed data (`ws-enterprise-01`, "Lunetron Enterprise Workspace"). It is
+not in the workspace this key can see, so it must be deleted or suspended from
+whichever Render account owns it.
