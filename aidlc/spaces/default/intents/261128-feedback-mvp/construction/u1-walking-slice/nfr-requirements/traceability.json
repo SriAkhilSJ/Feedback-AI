@@ -1,0 +1,16 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-walking-slice",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "SR-1" },
+    { "id": "NFR2", "status": "OK", "target": "SR-2" },
+    { "id": "NFR3", "status": "OK", "target": "PR-1, PR-2" },
+    { "id": "NFR4", "status": "OK", "target": "SR-4, SR-5, SR-7, OR-4" },
+    { "id": "NFR5", "status": "Deferred", "target": "u5-web-client" },
+    { "id": "NFR6", "status": "OK", "target": "RR-2, RR-3, RR-4, OR-3" },
+    { "id": "NFR7", "status": "Deferred", "target": "build-and-test" },
+    { "id": "NFR8", "status": "Deferred", "target": "u5-web-client" },
+    { "id": "NFR9", "status": "OK", "target": "OR-1, RR-7" }
+  ]
+}

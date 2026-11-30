@@ -71,7 +71,7 @@ export default function Register() {
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="Lunetron Tech or Apex University"
+                placeholder="Northwind Retail"
                 className="w-full bg-slate-800/80 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 pl-9"
               />
               <Building className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />

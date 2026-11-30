@@ -1,0 +1,105 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-public-form",
+  "upstream_ids": [
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR3.4",
+    "FR3.5",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.5.3",
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.2.1",
+    "AC3.2.2",
+    "AC3.3.1",
+    "AC4.2.1",
+    "AC4.2.2",
+    "AC4.2.3",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC4.5.1"
+  ],
+  "coverage": [
+    { "id": "FR3.1", "status": "OK", "target": "rules.md > BR9.1, BR9.10; functional-spec.md > WF6 step 1" },
+    { "id": "FR3.2", "status": "OK", "target": "rules.md > BR9.2, BR9.9; entities.md > PublicSubmission" },
+    { "id": "FR3.3", "status": "OK", "target": "rules.md > BR9.3; entities.md > FeedbackRecord invariant" },
+    { "id": "FR3.4", "status": "OK", "target": "rules.md > BR9.4, BR9.7; entities.md > PublicSubmissionEvent, PublicSubmissionWindow" },
+    { "id": "FR3.5", "status": "OK", "target": "rules.md > BR9.5, BR9.6; functional-spec.md > Scope Out" },
+    { "id": "AC3.1.1", "status": "OK", "target": "BR9.1, BR9.5 > functional-spec.md > Acceptance scenarios (the surface is U5's; the behaviour is this Unit's)" },
+    { "id": "AC3.1.2", "status": "OK", "target": "BR9.2 > functional-spec.md > Failure paths" },
+    { "id": "AC3.1.3", "status": "OK", "target": "BR9.1 > functional-spec.md > WF6 postconditions" },
+    { "id": "AC3.1.4", "status": "OK", "target": "BR9.5 > entities.md > Acknowledgement" },
+    { "id": "AC3.2.1", "status": "OK", "target": "BR9.3 > functional-spec.md > Acceptance scenarios (the copy is rendered by U5)" },
+    { "id": "AC3.2.2", "status": "OK", "target": "BR9.3 > entities.md > FeedbackRecord invariant" },
+    { "id": "AC3.3.1", "status": "OK", "target": "BR9.4 > functional-spec.md > Failure paths" },
+    { "id": "AC1.5.3", "status": "OK", "target": "BR9.8 > functional-spec.md > The record as data" },
+    { "id": "AC4.2.2", "status": "OK", "target": "BR9.6 > functional-spec.md > Scope (the single documented exception to NFR1)" },
+    { "id": "BR1.3", "status": "OK", "target": "rules.md > What is borrowed: the rating parse is U1's, reused unchanged" },
+    { "id": "BR2.1", "status": "OK", "target": "rules.md > BR9.8, What is borrowed: U1's content-derived dedupe key" },
+    { "id": "BR3.6", "status": "OK", "target": "rules.md > BR9.3; entities.md > FeedbackRecord invariant (only text reaches the payload)" },
+    { "id": "BR3.7", "status": "OK", "target": "rules.md > What is borrowed: U1's payload whitelist is the mechanism" },
+    { "id": "BR7.3", "status": "OK", "target": "rules.md > BR9.1, BR9.10: an unknown workspace is 404, never 403" },
+    { "id": "BR8.3", "status": "OK", "target": "rules.md > BR9.7: the address is hashed before it is stored or logged" },
+    { "id": "AC1.5.1", "status": "N/A", "target": "BR9.8: the run's counts are U1's surface; this Unit only makes the record exist for it" },
+    { "id": "AC1.5.2", "status": "N/A", "target": "BR9.8: the dashboard is U1's and U5's surface; this Unit adds no read path" },
+    { "id": "AC4.2.1", "status": "N/A", "target": "BR9.6: the authenticated-route refusal is U1's; this Unit is the documented exception, not an owner" },
+    { "id": "AC4.2.3", "status": "N/A", "target": "BR9.6: token expiry is U1's session rule; this route never reads a token" },
+    { "id": "AC4.3.1", "status": "N/A", "target": "U3 owns the role matrix; this route has no role" },
+    { "id": "AC4.3.2", "status": "N/A", "target": "U3 owns the role matrix; this route has no role" },
+    { "id": "AC4.3.3", "status": "N/A", "target": "U3 owns the role matrix; this route has no role" },
+    { "id": "AC4.3.4", "status": "N/A", "target": "U3 owns the role matrix; this route has no role" },
+    { "id": "AC4.5.1", "status": "N/A", "target": "U5 owns the public page and the repository-wide coverage floor; this Unit is the call behind it" }
+  ],
+  "contracts": [
+    { "id": "C2", "role": "serves, amends", "target": "functional-spec.md > Contract amendments: 503 documented, wait in body and header, expose-headers, fb_src fallback implemented as contracted" },
+    { "id": "C9", "role": "serves", "target": "functional-spec.md > Contracts" },
+    { "id": "C5", "role": "amends", "target": "functional-spec.md > Contract amendments: Intake.submit is not used; RateLimited leaves C5 for C2; the record shape stays U1's" },
+    { "id": "C6", "role": "obeys", "target": "entities.md > PublicSubmissionEvent; functional-spec.md > Data" }
+  ],
+  "dependencies": [
+    {
+      "id": "D1",
+      "owner": "u1-walking-slice",
+      "requirement": "A per-record payload refusal must skip that record, not fail the run.",
+      "blocks": "u2-public-form completion",
+      "status": "Resolved 2026-11-29 — `_analyse` catches ProviderPayloadError per record, logs it without the text, keeps the heartbeat moving and analyses the rest; a run in which every record is refused fails with a named cause instead of completing with no results. Two tests cover both paths.",
+      "evidence": "review-01 finding, reproduced by calling build_payload with a message that masks to a surviving handle"
+    },
+    {
+      "id": "D2",
+      "owner": "u1-walking-slice",
+      "requirement": "The slug generator must supply at least 64 bits (16 hex characters); it currently supplies 24. Every workspace that exists today is therefore closed to the public door until its owner regenerates the link, which is the one answer this design gives for both new and existing rows.",
+      "blocks": "the anonymous door being available at all",
+      "evidence": "review-02 finding against backend/app/routes/workspaces.py:33-35"
+    },
+    {
+      "id": "D3",
+      "owner": "u1-walking-slice",
+      "requirement": "settings.allow_public_submissions must default to false for existing rows (an additive migration), so the door this Unit ships is closed until an owner opens it. The live schema defaults it to true, which would expose every existing workspace the moment the route exists.",
+      "blocks": "u2-public-form being safe to deploy",
+      "evidence": "review-02 finding against supabase_schema.sql:74 and migrations/001_u1.sql:32"
+    },
+    {
+      "id": "D4",
+      "owner": "u5-web-client",
+      "requirement": "Raise the public form's client timeout to 45 s (C2/C9 amendment) and render the 429 wait from the response body, since a route-set header is only readable when the CORS expose list carries it.",
+      "blocks": "the visitor surviving the free instance's cold start",
+      "evidence": "review-01 R-11, review-02 R-21"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q1",
+      "question": "PUBLIC_RATE_LIMIT_SALT must be set per deployment; rotating it resets every window. The route refuses to start without one rather than falling back to an unsalted hash.",
+      "status": "Carried to NFR Requirements (decision already taken: refuse to start)",
+      "target": "functional-spec.md > Open question carried into NFR Requirements"
+    }
+  ]
+}

@@ -1,18 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
+import { useWorkspace } from '../context/WorkspaceContext';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 
 export default function DashboardLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { currentWorkspace } = useWorkspace();
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex">
-      {/* Sidebar */}
-      <Sidebar />
+      {/* Below lg the sidebar is a drawer: the content never sits under it (NFR13.46). */}
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
 
-      {/* Main Content Area */}
-      <div className="flex-1 ml-64 flex flex-col min-h-screen">
-        <Navbar />
-        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto">
+      {menuOpen ? (
+        <button
+          type="button"
+          aria-label="Close the menu"
+          onClick={() => setMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-slate-950/50 lg:hidden"
+        />
+      ) : null}
+
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+        <Navbar onOpenMenu={() => setMenuOpen(true)} />
+        {/* `key` remounts the screen on a tenant switch: a stale figure under a new
+            workspace name is the one lie this layout must never tell. */}
+        <main
+          key={currentWorkspace?.id || currentWorkspace?.workspaceId || 'none'}
+          className="mx-auto w-full min-w-0 max-w-7xl flex-1 p-4 sm:p-6 lg:p-8"
+        >
           <Outlet />
         </main>
       </div>

@@ -1,108 +1,79 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase, isSupabaseConfigured } from '../services/supabaseClient';
-import { authApi } from '../services/api';
 
 const AuthContext = createContext({});
 
+/**
+ * The session, from the Supabase client and nowhere else (NFR13.7).
+ *
+ * Two things used to live here and are deliberately gone: a `supabase_auth_token`
+ * key this code wrote to `localStorage`, and a `demo_user` fallback that invented
+ * an account when no keys were configured (NFR13.22). A workspace with no data now
+ * renders its empty state; a build with no Supabase keys renders the sign-in screen
+ * and says it cannot sign in, rather than pretending to.
+ */
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check initial Supabase session
-    if (isSupabaseConfigured) {
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        if (session?.access_token) {
-          localStorage.setItem('supabase_auth_token', session.access_token);
-        }
-        setLoading(false);
-      });
-
-      const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        if (session?.access_token) {
-          localStorage.setItem('supabase_auth_token', session.access_token);
-        } else {
-          localStorage.removeItem('supabase_auth_token');
-        }
-        setLoading(false);
-      });
-
-      return () => subscription.unsubscribe();
-    } else {
-      // In demo/dev mode without Supabase keys
-      const savedUser = localStorage.getItem('demo_user');
-      if (savedUser) {
-        setUser(JSON.parse(savedUser));
-      } else {
-        // Default demo profile for instant evaluation
-        const defaultUser = {
-          id: 'demo-analyst-id',
-          email: 'analyst@lunetron.com',
-          user_metadata: { full_name: 'Lunetron Analyst', company_name: 'Lunetron Web Services' }
-        };
-        setUser(defaultUser);
-        localStorage.setItem('demo_user', JSON.stringify(defaultUser));
-      }
+    if (!isSupabaseConfigured) {
       setLoading(false);
+      return undefined;
     }
+
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data?.session ?? null);
+      setUser(data?.session?.user ?? null);
+      setLoading(false);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession ?? null);
+      setUser(nextSession?.user ?? null);
+      setLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   const login = async (email, password) => {
-    if (isSupabaseConfigured) {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      return data;
-    } else {
-      const demoUser = {
-        id: 'demo-user-id',
-        email,
-        user_metadata: { full_name: email.split('@')[0], company_name: 'Demo Workspace' }
-      };
-      setUser(demoUser);
-      localStorage.setItem('demo_user', JSON.stringify(demoUser));
-      return { user: demoUser };
-    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    return data;
   };
 
   const register = async (email, password, fullName, companyName) => {
-    if (isSupabaseConfigured) {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: fullName, company_name: companyName }
-        }
-      });
-      if (error) throw error;
-      return data;
-    } else {
-      const newUser = {
-        id: `user-${Date.now()}`,
-        email,
-        user_metadata: { full_name: fullName, company_name: companyName }
-      };
-      setUser(newUser);
-      localStorage.setItem('demo_user', JSON.stringify(newUser));
-      return { user: newUser };
-    }
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName, company_name: companyName } },
+    });
+    if (error) throw error;
+    return data;
   };
 
   const logout = async () => {
-    if (isSupabaseConfigured) {
-      await supabase.auth.signOut();
-    }
-    localStorage.removeItem('supabase_auth_token');
-    localStorage.removeItem('demo_user');
+    if (isSupabaseConfigured) await supabase.auth.signOut();
     setUser(null);
+    setSession(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, login, register, logout, isSupabaseConfigured }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        session,
+        loading,
+        login,
+        register,
+        logout,
+        isSupabaseConfigured,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -1,0 +1,429 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-reports",
+  "upstream_ids": [
+    "FR1.3",
+    "FR1.4",
+    "FR4.5",
+    "FR4.6",
+    "FR4.7",
+    "FR4.8",
+    "FR5.1",
+    "FR5.2",
+    "FR6.1",
+    "FR6.2",
+    "FR6.3",
+    "FR7.1",
+    "FR7.2",
+    "NFR1",
+    "NFR2",
+    "NFR4",
+    "NFR6",
+    "AC1.2.5",
+    "AC1.5.2",
+    "AC2.1.3",
+    "AC2.3.1",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC2.4.3",
+    "AC2.5.1",
+    "AC4.2.2",
+    "AC4.2.3",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC4.5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.5",
+    "BR5.6",
+    "BR5.7",
+    "BR5.8",
+    "BR5.9",
+    "BR6.1",
+    "BR6.2",
+    "BR6.3",
+    "BR7.1",
+    "BR7.2",
+    "BR7.3",
+    "BR8.2",
+    "BR8.3",
+    "BR10.6",
+    "BR10.7",
+    "BR10.8",
+    "AC1.5.1",
+    "AC1.5.3",
+    "AC1.6.1",
+    "AC1.6.2",
+    "AC1.6.3",
+    "AC1.6.4",
+    "AC4.2.1",
+    "BR11.16",
+    "BR11.17",
+    "BR11.7"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.3",
+      "status": "OK",
+      "target": "rules.md > BR11.1; functional-spec.md > Who may read a report (owner, admin and member all read; the session is the refusal)"
+    },
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "rules.md > BR11.1, BR11.2; functional-spec.md > Who may read a report (no workspace id in the URL to forge)"
+    },
+    {
+      "id": "FR4.5",
+      "status": "N/A",
+      "target": "owner u1-walking-slice: ranking is BR5.2's. This Unit prints the read's order and never re-ranks (BR11.9)"
+    },
+    {
+      "id": "FR4.6",
+      "status": "OK",
+      "target": "rules.md > BR11.9 (every returned theme is printed, no top-N cut); BR5.3 sets the threshold and is named in the empty-case sentences"
+    },
+    {
+      "id": "FR4.7",
+      "status": "N/A",
+      "target": "owner u1-walking-slice: the comparison is BR5.5's. This Unit renders the stored points and names which absence it is showing (BR11.12)"
+    },
+    {
+      "id": "FR4.8",
+      "status": "N/A",
+      "target": "owner u1-walking-slice: one action per complaint theme is BR5.6's. This Unit prints one row per returned recommendation (BR11.9)"
+    },
+    {
+      "id": "FR5.1",
+      "status": "N/A",
+      "target": "owner u1-walking-slice (figures) and u5-web-client (dashboard copy). The report's own labelling is FR6.3's, met by BR11.6"
+    },
+    {
+      "id": "FR5.2",
+      "status": "N/A",
+      "target": "owner u1-walking-slice and u5-web-client: the dashboard's equal prominence. The report obeys the same rule through BR5.9 (sections 3 and 4 share heading level, shape and weight)"
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "rules.md > BR11.2, BR11.3, BR11.4; functional-spec.md > The six sections, How the PDF is built, WF10"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "rules.md > BR11.8, BR11.10, BR11.11; functional-spec.md > WF11 (columns, row families, empty-case rows)"
+    },
+    {
+      "id": "FR6.3",
+      "status": "OK",
+      "target": "rules.md > BR11.6; functional-spec.md > Where the sentiment-derived label appears (nine locations across the two documents)"
+    },
+    {
+      "id": "FR7.1",
+      "status": "N/A",
+      "target": "owner u3-team-and-data: the records CSV with its eight columns and its owner-or-admin rule (BR10.6, BR10.7). This Unit produces a different document (BR11.10) and restricts nothing"
+    },
+    {
+      "id": "FR7.2",
+      "status": "N/A",
+      "target": "owner u3-team-and-data: deletion. No report artefact is stored, so nothing of this Unit's is left to remove — entities.md > 'The Report entity, and why it is not a table'"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "rules.md > BR11.1; functional-spec.md > WF10 failure paths (401 before any read)"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "rules.md > BR11.1, BR11.2; functional-spec.md > Who may read a report, Data this Unit touches (every read through core.scope)"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "rules.md > BR11.5, BR11.13; functional-spec.md > How the PDF is built (the substitution log counts characters, never quotes them)"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "rules.md > BR11.14; functional-spec.md > WF10 failure paths (named 500, no substitute document, no zero-byte 200)"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "OK",
+      "target": "BR11.1; functional-spec.md > Acceptance scenarios (U1 and U3 enforce, U4 serves, U5 shows the control — dependency D3)"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "OK",
+      "target": "BR11.3, BR11.8; functional-spec.md > Acceptance scenarios (a PDF and a CSV, both non-empty, both naming the same run)"
+    },
+    {
+      "id": "AC2.1.3",
+      "status": "N/A",
+      "target": "owner u1-walking-slice and u5-web-client: the dashboard's labels. The report repeats the same label from the same proxy flags (BR11.6)"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "BR11.12; functional-spec.md > Acceptance scenarios (shared: U1 computes the comparison, U4 prints exactly its changed themes)"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "OK",
+      "target": "rules.md > BR11.3; functional-spec.md > The six sections, Acceptance scenarios"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "OK",
+      "target": "functional-spec.md > Acceptance scenarios, AC2.4.2 under BR11.8 and BR11.10: both formats render one composed fact list per section; the test asserts items rendered, not lines counted"
+    },
+    {
+      "id": "AC2.4.3",
+      "status": "OK",
+      "target": "rules.md > BR11.6; functional-spec.md > Where the sentiment-derived label appears"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "N/A",
+      "target": "owner u1-walking-slice and u5-web-client: the dashboard's empty state. This Unit's analogue is BR11.2's 409 with its own message, plus the per-section empty cases (BR11.3)"
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "OK",
+      "target": "BR11.1; functional-spec.md > WF10 failure paths (401, no file produced)"
+    },
+    {
+      "id": "AC4.2.3",
+      "status": "OK",
+      "target": "BR11.1, BR11.2, BR11.15; functional-spec.md > Acceptance scenarios (only the caller's figures, and the filename names their run)"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "OK",
+      "target": "BR11.14; functional-spec.md > Failure paths (500 report_render_failed, logged with the run id and the exception type)"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "BR11.5, BR11.13; functional-spec.md > NFR posture > Privacy"
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "BR11.15; functional-spec.md > The six sections (the URL carries only /api/reports/{pdf|csv})"
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "BR11.14; core/errors.py's envelope (code, one sentence, at most a field name) is used rather than a bespoke body"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "OK",
+      "target": "functional-spec.md > Acceptance scenarios under BR11.3 and BR11.5: every rule has a scenario, and this Unit contributes its modules to the floor"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "rules.md > BR5.2 applied by BR11.9: the report prints the read's order and never re-ranks"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "rules.md > BR5.3 applied by BR11.9: the threshold is named in the empty-case sentence"
+    },
+    {
+      "id": "BR5.5",
+      "status": "OK",
+      "target": "rules.md > BR5.5 applied by BR11.12: section 6 renders the stored points and names their absence"
+    },
+    {
+      "id": "BR5.6",
+      "status": "OK",
+      "target": "rules.md > BR5.6 applied by BR11.9: section 5 prints one row per returned recommendation"
+    },
+    {
+      "id": "BR5.7",
+      "status": "OK",
+      "target": "rules.md > BR5.7 applied by BR11.9: sections 3 and 4 are independent"
+    },
+    {
+      "id": "BR5.8",
+      "status": "OK",
+      "target": "rules.md > BR5.8 applied by BR11.2: the document reads only the last completed run"
+    },
+    {
+      "id": "BR5.9",
+      "status": "OK",
+      "target": "rules.md > BR5.9 applied by BR11.9: sections 3 and 4 share heading level and table shape"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "rules.md > BR6.1 applied by BR11.6: the figure is rendered with this Unit's constant derivation, quoting metrics.py by name"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "rules.md > BR6.2 applied by BR11.6: the NPS figure is rendered, never recomputed"
+    },
+    {
+      "id": "BR6.3",
+      "status": "OK",
+      "target": "rules.md > BR6.3 applied by BR11.6: the sentiment mean is rendered with its derivation"
+    },
+    {
+      "id": "BR7.1",
+      "status": "OK",
+      "target": "rules.md > BR7.1 applied by BR11.1: resolve_session is called, never re-decided"
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "rules.md > BR7.2 applied by BR11.1: assert_role is called, never re-decided"
+    },
+    {
+      "id": "BR7.3",
+      "status": "OK",
+      "target": "rules.md > BR7.3 applied by BR11.2: tenancy comes from the session, never a route parameter"
+    },
+    {
+      "id": "BR8.2",
+      "status": "OK",
+      "target": "rules.md > BR8.2 applied by BR11.14: a failed render is a named 500, never a substitute document"
+    },
+    {
+      "id": "BR8.3",
+      "status": "OK",
+      "target": "rules.md > BR8.3 applied by BR11.13: no record text, name or email in a log line"
+    },
+    {
+      "id": "BR10.6",
+      "status": "OK",
+      "target": "rules.md > BR10.6 contrasted by BR11.1: the records export is owner-or-admin; the report is any member"
+    },
+    {
+      "id": "BR10.7",
+      "status": "OK",
+      "target": "rules.md > BR10.7 distinguished by BR11.10: the report CSV has its own row shape"
+    },
+    {
+      "id": "BR10.8",
+      "status": "OK",
+      "target": "rules.md > BR10.8 applied by BR11.11: text cells are neutralised, a number is never quoted"
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "OK",
+      "target": "functional-spec.md > The six sections, row 1: the run's counts are printed under BR11.2, not recomputed"
+    },
+    {
+      "id": "AC1.5.3",
+      "status": "OK",
+      "target": "functional-spec.md > The six sections: the report reflects the last completed run under BR11.2"
+    },
+    {
+      "id": "AC1.6.1",
+      "status": "N/A",
+      "target": "the per-record CSV with category and sentiment is U3's; this Unit's CSV is the six-section report (BR11.15)"
+    },
+    {
+      "id": "AC1.6.2",
+      "status": "N/A",
+      "target": "workspace deletion is U3's; this Unit writes nothing to delete"
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "N/A",
+      "target": "a member's view of export and delete is U5's and U3's; the report is readable by any member by design (BR11.1)"
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "N/A",
+      "target": "an admin's view of workspace delete is U3's and U5's"
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "OK",
+      "target": "functional-spec.md > Who may read a report: the session is the only source of the workspace under BR11.1"
+    },
+    {
+      "id": "BR11.16",
+      "status": "OK",
+      "target": "functional-spec.md > How the PDF is built > Markup, and why a title cannot be swallowed, and its two BR11.16 acceptance rows"
+    },
+    {
+      "id": "BR11.17",
+      "status": "OK",
+      "target": "functional-spec.md > How the PDF is built > Display precision, and its BR11.17 acceptance row (CSAT 1 dp, NPS 1 dp, sentiment 3 dp, intensity 2 dp, delta 1 dp with sign)"
+    },
+    {
+      "id": "BR11.7",
+      "status": "OK",
+      "target": "functional-spec.md > Acceptance scenarios, the two BR11.7 rows: a null figure prints n/a and a neutral-only run prints 0.0%"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C4",
+      "role": "provides, amends",
+      "target": "functional-spec.md > Contract amendments (422 documented, 500 report_render_failed, the 409 message, no-store and the filename pattern, no ?runId= pin in v1); WF10, WF11"
+    },
+    {
+      "id": "C7",
+      "role": "consumes, amends additively",
+      "target": "functional-spec.md > Contract amendments (startedAt, finishedAt, previousRunId); rules.md > What this design asks of other Units > D1"
+    },
+    {
+      "id": "C6",
+      "role": "obeys",
+      "target": "entities.md > 'The Report entity, and why it is not a table' (nothing stored, so the cascade has nothing of this Unit's to remove; a future artefact table cascades by the same rule)"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "D1",
+      "owner": "u1-walking-slice",
+      "requirement": "The dashboard read gains three additive fields: startedAt, finishedAt and previousRunId (explicitly null when there is no predecessor).",
+      "blocks": "the summary's run window and the trend section's three-way empty case",
+      "status": "Open. The fallback is specified so this Unit can ship first and never lie: an absent previousRunId prints 'No trend change to report.' (never 'this is the first run'), and an absent window prints the run id alone.",
+      "evidence": "build_dashboard returns runId, empty, metrics, loved, complained, recommendations, trends, counts, files, message — no run times and no predecessor; the predecessor rule (BR5.5's inclusive start tie-break) lives in runs._previous_completed_run and must not be re-derived here"
+    },
+    {
+      "id": "D2",
+      "owner": "u5-web-client",
+      "requirement": "The report download's client timeout is 60 s rather than the generic 30 s in C4's timeout table.",
+      "blocks": "a download succeeding on a sleeping free instance",
+      "evidence": "the free Render instance takes ~30 s to wake, before a render PR-7 budgets at up to 10 s; the public form already needed the same amendment (C2/C9)"
+    },
+    {
+      "id": "D3",
+      "owner": "u5-web-client",
+      "requirement": "The report control is shown to a member; only the records export and workspace delete are hidden by role.",
+      "blocks": "AC1.2.5 being true in the product rather than only in the API",
+      "evidence": "FR1.3 grants members report reads while FR7.1 restricts the records export; a UI that hides 'export' wholesale would hide the report too"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q1",
+      "question": "The measured p95 of a PDF download at 1,500 records, warm and after a cold start — and therefore whether D2's 60 s timeout covers the worst case a person can meet.",
+      "status": "Carried to NFR Requirements (NFR12)",
+      "target": "functional-spec.md > Open questions carried into NFR Requirements"
+    },
+    {
+      "id": "Q2",
+      "question": "The page count and render time at a pathological theme count (thousands of distinct themes). If flowables must stop growing with the theme list, the change is an on-demand row source inside the renderer; the facts, sections and outputs do not change.",
+      "status": "Carried to NFR Requirements (NFR12)",
+      "target": "functional-spec.md > How the PDF is built > the memory table"
+    },
+    {
+      "id": "Q3",
+      "question": "Whether a member's report download needs a rate limit. v1 has none: FR6 does not ask for one and the document is CPU-cheap.",
+      "status": "Carried to NFR Requirements (NFR12) — not implemented in v1",
+      "target": "functional-spec.md > Open questions carried into NFR Requirements"
+    }
+  ]
+}

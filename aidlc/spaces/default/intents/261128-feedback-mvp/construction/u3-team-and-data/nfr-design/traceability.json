@@ -1,0 +1,360 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-team-and-data",
+  "upstream_ids": [
+    "NFR11.1",
+    "NFR11.2",
+    "NFR11.3",
+    "NFR11.4",
+    "NFR11.5",
+    "NFR11.6",
+    "NFR11.7",
+    "NFR11.8",
+    "NFR11.9",
+    "NFR11.10",
+    "NFR11.11",
+    "NFR11.12",
+    "NFR11.13",
+    "NFR11.14",
+    "NFR11.15",
+    "NFR11.16",
+    "NFR11.17",
+    "NFR11.18",
+    "NFR11.19",
+    "NFR11.20",
+    "NFR11.21",
+    "NFR11.22",
+    "NFR11.23",
+    "NFR11.24",
+    "NFR11.25",
+    "NFR11.26",
+    "NFR11.27",
+    "NFR11.28",
+    "NFR11.29",
+    "NFR11.30",
+    "NFR11.31",
+    "NFR11.32",
+    "NFR11.33",
+    "NFR11.34",
+    "NFR11.35",
+    "NFR11.36",
+    "NFR11.37",
+    "NFR11.38",
+    "NFR11.39",
+    "NFR11.40",
+    "NFR11.41",
+    "NFR11.42",
+    "NFR11.43",
+    "NFR11.44",
+    "NFR11.45",
+    "NFR11.46",
+    "NFR10.7",
+    "NFR10.22",
+    "NFR10.25",
+    "NFR10.34"
+  ],
+  "coverage": [
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "performance-design.md > The stream, end to end (200-row keyset pages)"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "performance-design.md > Memory arithmetic (≤10 MB over baseline)"
+    },
+    {
+      "id": "NFR11.3",
+      "status": "Deferred",
+      "target": "scalability-design.md > The one ceiling (160 s unmeasurable here; Build and Test measures it)"
+    },
+    {
+      "id": "NFR11.4",
+      "status": "OK",
+      "target": "performance-design.md > The index, and the one migration"
+    },
+    {
+      "id": "NFR11.5",
+      "status": "OK",
+      "target": "reliability-design.md > The export can fail in exactly three ways"
+    },
+    {
+      "id": "NFR11.6",
+      "status": "OK",
+      "target": "security-design.md > Who may do what"
+    },
+    {
+      "id": "NFR11.7",
+      "status": "OK",
+      "target": "security-design.md > Who may do what (assert_role plus the owner-target check)"
+    },
+    {
+      "id": "NFR11.8",
+      "status": "OK",
+      "target": "security-design.md > A 404 that is not a 403"
+    },
+    {
+      "id": "NFR11.9",
+      "status": "OK",
+      "target": "security-design.md > The delete, and what an attacker cannot do with it"
+    },
+    {
+      "id": "NFR11.10",
+      "status": "OK",
+      "target": "reliability-design.md > The delete can fail in exactly two ways"
+    },
+    {
+      "id": "NFR11.11",
+      "status": "OK",
+      "target": "security-design.md > The CSV, and the formula it must not carry"
+    },
+    {
+      "id": "NFR11.12",
+      "status": "OK",
+      "target": "security-design.md > The CSV (quoting and encoding)"
+    },
+    {
+      "id": "NFR11.13",
+      "status": "OK",
+      "target": "observability-design.md > Two events (no confirmation in a log)"
+    },
+    {
+      "id": "NFR11.14",
+      "status": "OK",
+      "target": "security-design.md > What this Unit never does"
+    },
+    {
+      "id": "NFR11.15",
+      "status": "OK",
+      "target": "security-design.md > The delete (workspace-scoped statement)"
+    },
+    {
+      "id": "NFR11.16",
+      "status": "OK",
+      "target": "security-design.md > Trust boundary"
+    },
+    {
+      "id": "NFR11.17",
+      "status": "OK",
+      "target": "security-design.md > The delete (confirmation as a query parameter, why)"
+    },
+    {
+      "id": "NFR11.18",
+      "status": "OK",
+      "target": "scalability-design.md > The one ceiling, and why it is 50,000"
+    },
+    {
+      "id": "NFR11.19",
+      "status": "OK",
+      "target": "scalability-design.md > Growth (constant memory)"
+    },
+    {
+      "id": "NFR11.20",
+      "status": "OK",
+      "target": "scalability-design.md > Concurrency"
+    },
+    {
+      "id": "NFR11.21",
+      "status": "OK",
+      "target": "scalability-design.md > The cascade's real cost"
+    },
+    {
+      "id": "NFR11.22",
+      "status": "OK",
+      "target": "performance-design.md > The index, and the one migration (migration 006)"
+    },
+    {
+      "id": "NFR11.23",
+      "status": "OK",
+      "target": "scalability-design.md > The one ceiling (the 413 and the way past it)"
+    },
+    {
+      "id": "NFR11.24",
+      "status": "OK",
+      "target": "reliability-design.md > The delete can fail in exactly two ways"
+    },
+    {
+      "id": "NFR11.25",
+      "status": "OK",
+      "target": "reliability-design.md > Degradation order"
+    },
+    {
+      "id": "NFR11.26",
+      "status": "OK",
+      "target": "reliability-design.md > The export can fail in exactly three ways"
+    },
+    {
+      "id": "NFR11.27",
+      "status": "OK",
+      "target": "reliability-design.md > What this Unit promises about the file"
+    },
+    {
+      "id": "NFR11.28",
+      "status": "OK",
+      "target": "reliability-design.md > The export (run id read once)"
+    },
+    {
+      "id": "NFR11.29",
+      "status": "OK",
+      "target": "reliability-design.md > The membership writes"
+    },
+    {
+      "id": "NFR11.30",
+      "status": "OK",
+      "target": "reliability-design.md > What this Unit promises about the file (empty cells, not guesses)"
+    },
+    {
+      "id": "NFR11.31",
+      "status": "OK",
+      "target": "reliability-design.md > Configuration and dependencies"
+    },
+    {
+      "id": "NFR11.32",
+      "status": "OK",
+      "target": "observability-design.md > Two events are worth a line"
+    },
+    {
+      "id": "NFR11.33",
+      "status": "OK",
+      "target": "observability-design.md > Two events (field vocabulary)"
+    },
+    {
+      "id": "NFR11.34",
+      "status": "OK",
+      "target": "observability-design.md > What is deliberately not logged"
+    },
+    {
+      "id": "NFR11.35",
+      "status": "OK",
+      "target": "observability-design.md > Reading an incident"
+    },
+    {
+      "id": "NFR11.36",
+      "status": "OK",
+      "target": "observability-design.md > Health"
+    },
+    {
+      "id": "NFR11.37",
+      "status": "OK",
+      "target": "logical-components.md > RecordsExportRoute and ExportStreamer"
+    },
+    {
+      "id": "NFR11.38",
+      "status": "OK",
+      "target": "performance-design.md > The stream (keyset, not OFFSET)"
+    },
+    {
+      "id": "NFR11.39",
+      "status": "OK",
+      "target": "performance-design.md > The index (workspace_id, id)"
+    },
+    {
+      "id": "NFR11.40",
+      "status": "OK",
+      "target": "security-design.md > The CSV (csv_safety, idempotent)"
+    },
+    {
+      "id": "NFR11.41",
+      "status": "OK",
+      "target": "security-design.md > The delete (pre-read then one statement)"
+    },
+    {
+      "id": "NFR11.42",
+      "status": "OK",
+      "target": "performance-design.md > Memory arithmetic (no new dependency)"
+    },
+    {
+      "id": "NFR11.43",
+      "status": "OK",
+      "target": "reliability-design.md > Configuration and dependencies (no new settings)"
+    },
+    {
+      "id": "NFR11.44",
+      "status": "OK",
+      "target": "scalability-design.md > The one ceiling (413 past the ceiling)"
+    },
+    {
+      "id": "NFR11.45",
+      "status": "OK",
+      "target": "logical-components.md > MembersRoute and MembershipService"
+    },
+    {
+      "id": "NFR11.46",
+      "status": "OK",
+      "target": "performance-design.md > The index, and the one migration"
+    },
+    {
+      "id": "NFR10.7",
+      "status": "N/A",
+      "target": "U2's requirement (the public form's body ceiling); this Unit neither implements nor depends on it"
+    },
+    {
+      "id": "NFR10.22",
+      "status": "N/A",
+      "target": "U2's requirement (the submission ledger's sweep); not this Unit's"
+    },
+    {
+      "id": "NFR10.25",
+      "status": "N/A",
+      "target": "U2's requirement (no queue or cache added); this Unit adds none either, for its own reasons"
+    },
+    {
+      "id": "NFR10.34",
+      "status": "N/A",
+      "target": "U2's requirement (its run lifecycle); not this Unit's"
+    }
+  ],
+  "components": [
+    {
+      "name": "RecordsExportRoute",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "WorkspaceDeleteRoute",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "MembersRoute",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "SessionFence and RoleGate",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "ExportStreamer",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "DeleteCommand",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "csv_safety.neutralise",
+      "file": "logical-components.md"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-ORDER",
+      "decision": "One export order everywhere: id ASC, with an index on (workspace_id, id)",
+      "why": "submitted_at is nullable and sorts NULL first in DESC, so a cursor over it silently truncates the file (functional-design review-02 R-02)"
+    },
+    {
+      "id": "D-CONFIRM",
+      "decision": "The delete confirmation is the query parameter ?confirm=<slug>",
+      "why": "a DELETE body is dropped by proxies and by httpx defaults"
+    },
+    {
+      "id": "D-NEUTRALISE",
+      "decision": "One neutraliser in core/csv_safety.py, idempotent, used by the export and by U5's renderer",
+      "why": "two copies would drift"
+    },
+    {
+      "id": "D-MIGRATION",
+      "decision": "Migration 006 carries nine indexes, including theme_mentions(feedback_id)",
+      "why": "the cascade does one lookup per deleted row; without that index a delete is a timeout"
+    }
+  ]
+}

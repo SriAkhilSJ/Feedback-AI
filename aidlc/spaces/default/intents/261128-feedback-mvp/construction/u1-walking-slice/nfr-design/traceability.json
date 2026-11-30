@@ -1,0 +1,30 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-walking-slice",
+  "upstream_ids": ["NFR3.1", "NFR3.2", "NFR1.1", "NFR2.1", "NFR1.2", "NFR4.1", "NFR4.2", "NFR4.3", "NFR4.4", "NFR6.1", "NFR6.2", "NFR6.3", "NFR6.4", "NFR6.5", "NFR6.6", "NFR9.1", "NFR3.3", "NFR6.7"],
+  "coverage": [
+    { "id": "NFR3.1", "status": "OK", "target": "performance-design.md (pre-aggregated theme counts, one query per panel)" },
+    { "id": "NFR3.2", "status": "OK", "target": "performance-design.md (cold-start note, no retry storm)" },
+    { "id": "NFR1.1", "status": "OK", "target": "security-design.md (resolve_session on every request)" },
+    { "id": "NFR2.1", "status": "OK", "target": "security-design.md (workspace_scope is the only filter)" },
+    { "id": "NFR1.2", "status": "OK", "target": "security-design.md (assert_role at the endpoint)" },
+    { "id": "NFR4.1", "status": "OK", "target": "security-design.md (mask before call)" },
+    { "id": "NFR4.2", "status": "OK", "target": "security-design.md (payload built from two fields)" },
+    { "id": "NFR4.3", "status": "OK", "target": "security-design.md (credential handling)" },
+    { "id": "NFR4.4", "status": "OK", "target": "observability-design.md (logging standard)" },
+    { "id": "NFR6.1", "status": "OK", "target": "reliability-design.md (duplicate rule makes a re-run safe)" },
+    { "id": "NFR6.2", "status": "OK", "target": "reliability-design.md (heartbeat and stall rule)" },
+    { "id": "NFR6.3", "status": "OK", "target": "reliability-design.md (timeout, one retry, fail the run)" },
+    { "id": "NFR6.4", "status": "OK", "target": "reliability-design.md (reads pinned to the last completed run)" },
+    { "id": "NFR6.5", "status": "OK", "target": "reliability-design.md (terminal states table)" },
+    { "id": "NFR6.6", "status": "OK", "target": "reliability-design.md (missing key refuses runs only)" },
+    { "id": "NFR9.1", "status": "OK", "target": "observability-design.md (health runs a query)" },
+    { "id": "NFR3.3", "status": "OK", "target": "reliability-design.md (run off the request thread)" },
+    { "id": "NFR6.7", "status": "OK", "target": "reliability-design.md (commit boundaries)" },
+    { "id": "NFR9.2", "status": "OK", "target": "observability-design.md (health runs a query)" },
+    { "id": "NFR6.8", "status": "OK", "target": "observability-design.md (run record answers what happened)" },
+    { "id": "NFR6.9", "status": "OK", "target": "observability-design.md (events table plus in-product surfacing)" },
+    { "id": "NFR4.5", "status": "OK", "target": "observability-design.md (logging standard excludes personal data)" },
+    { "id": "NFR6.10", "status": "OK", "target": "reliability-design.md (state transitions written per phase)" }
+  ]
+}

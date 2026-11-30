@@ -1,0 +1,19 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-reports",
+  "version": 1,
+  "writes": [
+    { "path": "backend/app/services/reports/__init__.py" },
+    { "path": "backend/app/services/reports/facts.py" },
+    { "path": "backend/app/services/reports/compose.py" },
+    { "path": "backend/app/services/reports/render_pdf.py" },
+    { "path": "backend/app/services/reports/render_csv.py" },
+    { "path": "backend/app/routes/reports.py" },
+    { "path": "backend/app/main.py" },
+    { "path": "backend/app/services/dashboard.py" },
+    { "path": "backend/tests/test_reports_compose.py" },
+    { "path": "backend/tests/test_reports_render.py" },
+    { "path": "backend/tests/test_reports_route.py" },
+    { "path": "backend/tests/test_dashboard_fields.py" }
+  ]
+}

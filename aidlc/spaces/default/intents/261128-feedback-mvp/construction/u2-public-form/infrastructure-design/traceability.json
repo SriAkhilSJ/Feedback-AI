@@ -1,0 +1,81 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-public-form",
+  "upstream_ids": [
+    "NFR10.1",
+    "NFR10.2",
+    "NFR10.6",
+    "NFR10.8",
+    "NFR10.15",
+    "NFR10.16",
+    "NFR10.18",
+    "NFR10.19",
+    "NFR10.21",
+    "NFR10.22",
+    "NFR10.25",
+    "NFR10.27",
+    "NFR10.33",
+    "NFR10.38",
+    "NFR10.42",
+    "NFR9",
+    "FR3.4",
+    "C2",
+    "C6"
+  ],
+  "coverage": [
+    { "id": "NFR10.1", "status": "OK", "target": "infrastructure-specification.md > Capacity and cost (no new instance; the 32 KB ceiling keeps it that way)" },
+    { "id": "NFR10.2", "status": "OK", "target": "infrastructure-specification.md > The migration (005): three indexes, each named for the query it serves" },
+    { "id": "NFR10.6", "status": "Deferred", "target": "cicd-pipeline.md > The concurrency test: where it can actually run — the Supabase CLI local stack or a CI Postgres service container; unproven until one exists, and the not-null defect in the unexecuted 005 is the argument for running it" },
+    { "id": "NFR10.8", "status": "OK", "target": "monitoring-design.md > the log lines; infrastructure-specification.md > Environment (no address stored)" },
+    { "id": "NFR10.15", "status": "OK", "target": "infrastructure-specification.md > The migration (RLS on, no policy, both functions REVOKEd to service_role only)" },
+    { "id": "NFR10.16", "status": "OK", "target": "infrastructure-specification.md > Environment (the required variables, their Blueprint declaration and their absence rule)" },
+    { "id": "NFR10.18", "status": "OK", "target": "infrastructure-specification.md > Dependencies on other Units (migration 004 applied)" },
+    { "id": "NFR10.19", "status": "OK", "target": "infrastructure-specification.md > Capacity and cost (the 32 KB ceiling is a hosting control, not only a security one)" },
+    { "id": "NFR10.21", "status": "OK", "target": "infrastructure-specification.md > Dependencies (D2 64-bit slugs: without them every workspace stays closed)" },
+    { "id": "NFR10.22", "status": "OK", "target": "infrastructure-specification.md > What this Unit does not need (no scheduled job; expiry rides the request)" },
+    { "id": "NFR10.25", "status": "OK", "target": "infrastructure-specification.md > What this Unit does not need (no queue, no cache, no cron)" },
+    { "id": "NFR10.27", "status": "OK", "target": "infrastructure-specification.md > Dependencies (migration applied; otherwise 503 + degraded)" },
+    { "id": "NFR10.33", "status": "OK", "target": "infrastructure-specification.md > Environment (the window lives in Postgres, so a sleeping instance keeps it)" },
+    { "id": "NFR10.38", "status": "OK", "target": "monitoring-design.md > /health: the two fields that exist (salt_configured, trust_proxy_configured), the 503-on-degraded requirement (D7), and the deliberate omission of any key-type boolean" },
+    { "id": "NFR10.42", "status": "OK", "target": "monitoring-design.md > Alerts (none, and the first one to add is named)" },
+    { "id": "NFR9", "status": "OK", "target": "monitoring-design.md > the deploy check's five assertions, including the open door" },
+    { "id": "FR3.4", "status": "OK", "target": "infrastructure-specification.md > Environment (the two tunable limits and their defaults)" },
+    { "id": "C2", "status": "OK", "target": "infrastructure-specification.md > Environment (ALLOWED_ORIGINS is load-bearing if U5 serves from another host)" },
+    { "id": "C6", "status": "OK", "target": "infrastructure-specification.md > The migration (ON DELETE SET NULL keeps the metering ledger after a workspace is deleted)" }
+  ],
+  "new_infrastructure": [
+    { "resource": "public_submission_events", "kind": "table", "note": "one table, three indexes, RLS enabled with no policy, workspace_id ON DELETE SET NULL" },
+    { "resource": "public_request_gate", "kind": "postgres function", "note": "SECURITY INVOKER, granted to service_role only, writes the metered request row and runs the sweep" },
+    { "resource": "public_submission_attempt", "kind": "postgres function", "note": "SECURITY INVOKER, granted to service_role only, writes the admitted row (with outcome) and the record in one transaction" }
+  ],
+  "not_needed": [
+    { "resource": "queue or worker", "why": "the write is synchronous and small" },
+    { "resource": "cache", "why": "the limit lives in Postgres and one worker has nothing to share" },
+    { "resource": "CDN or WAF", "why": "the body ceiling and the per-network limit are in the app" },
+    { "resource": "scheduled job", "why": "expiry rides the request" },
+    { "resource": "a hosted Supabase project for tests", "why": "the SQL runs on a local or CI Postgres; a hosted scratch project is the fallback, not the requirement" }
+  ],
+  "config_additions": [
+    { "name": "PUBLIC_RATE_LIMIT_SALT", "required": true, "declared_in": "render.yaml (sync: false) and backend/.env.example", "absence": "503 + /health degraded" },
+    { "name": "TRUST_PROXY_HEADERS", "required": true, "declared_in": "render.yaml (value 1) and backend/.env.example", "absence": "503 + /health degraded; the production check requires exactly 1" },
+    { "name": "PUBLIC_RATE_LIMIT_PER_HOUR", "required": false, "default": "5" },
+    { "name": "PUBLIC_PROBE_LIMIT_PER_HOUR", "required": false, "default": "60" }
+  ],
+  "requires_u1_changes": [
+    { "id": "D7", "file": "backend/app/main.py", "change": "/health answers 503 when status is degraded, so render.yaml's healthCheckPath fails a dead route instead of passing it" },
+    { "id": "D7", "file": "backend/app/database.py", "change": "the publishable-key fallback must not apply to this route" }
+  ],
+  "deploy_gate": [
+    "/health answers 200 only when healthy; a degraded body comes back as 503",
+    "public_form.salt_configured and public_form.trust_proxy_configured are true, and TRUST_PROXY_HEADERS is exactly 1",
+    "public_submission_events answers a select (the migration was applied; /health cannot see it)",
+    "an open workspace returns 201 with one record and one admitted row",
+    "a closed workspace returns 404, writes no record and writes one request row"
+  ],
+  "rollback": {
+    "route": "reverted by git revert and push",
+    "rows": "up to an hour of request and admitted rows stay in the table; nothing sweeps them once the route is gone — accept or delete by hand",
+    "functions": "both stay granted to service_role after a revert; a forward migration 006 drops them if the Unit is withdrawn",
+    "page": "if U5 shipped in the same release, its page must be reverted with it"
+  }
+}

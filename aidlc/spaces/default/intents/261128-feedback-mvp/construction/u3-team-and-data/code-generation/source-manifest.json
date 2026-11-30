@@ -1,0 +1,25 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-team-and-data",
+  "version": 1,
+  "writes": [
+    { "path": "backend/database/migrations/006_export_and_cascade_indexes.sql" },
+    { "path": "backend/app/core/csv_safety.py" },
+    { "path": "backend/app/core/logfields.py" },
+    { "path": "backend/app/core/errors.py" },
+    { "path": "backend/app/core/scope.py" },
+    { "path": "backend/app/config.py" },
+    { "path": "backend/app/services/records_export.py" },
+    { "path": "backend/app/services/workspaces.py" },
+    { "path": "backend/app/services/public_form.py" },
+    { "path": "backend/app/routes/records.py" },
+    { "path": "backend/app/routes/members.py" },
+    { "path": "backend/app/routes/workspaces.py" },
+    { "path": "backend/app/main.py" },
+    { "path": "backend/tests/test_records_export.py" },
+    { "path": "backend/tests/test_members.py" },
+    { "path": "backend/tests/test_contract.py" },
+    { "path": "backend/tests/support/fake_db.py" },
+    { "path": "backend/.env.example" }
+  ]
+}

@@ -1,0 +1,1026 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-web-client",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR1.3",
+    "FR1.4",
+    "FR2.7",
+    "FR4.6",
+    "FR5.1",
+    "FR5.4",
+    "FR6.1",
+    "FR6.2",
+    "FR7.1",
+    "FR7.2",
+    "FR8.1",
+    "FR8.2",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR9",
+    "AC1.1.1",
+    "AC1.2.3",
+    "AC1.2.5",
+    "AC1.3.5",
+    "AC1.6.3",
+    "AC1.6.4",
+    "AC2.4.3",
+    "AC2.5.1",
+    "AC2.5.4",
+    "AC3.1.1",
+    "AC3.1.4",
+    "AC4.2.2",
+    "AC4.5.1",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C9",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR13.5",
+    "NFR13.6",
+    "NFR13.7",
+    "NFR13.8",
+    "NFR13.9",
+    "NFR13.10",
+    "NFR13.11",
+    "NFR13.12",
+    "NFR13.13",
+    "NFR13.14",
+    "NFR13.15",
+    "NFR13.16",
+    "NFR13.17",
+    "NFR13.18",
+    "NFR13.19",
+    "NFR13.20",
+    "NFR13.21",
+    "NFR13.22",
+    "NFR13.23",
+    "NFR13.24",
+    "NFR13.25",
+    "NFR13.26",
+    "NFR13.27",
+    "NFR13.28",
+    "NFR13.29",
+    "NFR13.30",
+    "NFR13.31",
+    "NFR13.32",
+    "NFR13.33",
+    "NFR13.34",
+    "NFR13.35",
+    "NFR13.36",
+    "NFR13.37",
+    "NFR13.38",
+    "NFR13.39",
+    "NFR13.40",
+    "NFR13.41",
+    "NFR13.42",
+    "NFR13.43",
+    "NFR13.44",
+    "NFR7",
+    "NFR8",
+    "NFR13.45",
+    "NFR13.46",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.4",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.5.3",
+    "AC1.6.1",
+    "AC1.6.2",
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.1.3",
+    "AC2.1.4",
+    "AC2.1.5",
+    "AC2.1.6",
+    "AC2.1.7",
+    "AC2.2.1",
+    "AC2.3.1",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC2.5.2",
+    "AC2.5.3",
+    "AC4.4.1",
+    "AC4.4.2",
+    "AC4.4.3",
+    "AC4.4.4",
+    "BR1.10",
+    "BR1.12",
+    "BR1.6",
+    "BR1.8",
+    "BR1.9",
+    "BR10.1",
+    "BR10.11",
+    "BR10.2",
+    "BR10.3",
+    "BR10.6",
+    "BR10.9",
+    "BR12.1",
+    "BR12.10",
+    "BR12.11",
+    "BR12.12",
+    "BR12.13",
+    "BR12.14",
+    "BR12.15",
+    "BR12.16",
+    "BR12.17",
+    "BR12.18",
+    "BR12.19",
+    "BR12.2",
+    "BR12.20",
+    "BR12.21",
+    "BR12.22",
+    "BR12.23",
+    "BR12.24",
+    "BR12.25",
+    "BR12.26",
+    "BR12.27",
+    "BR12.28",
+    "BR12.29",
+    "BR12.3",
+    "BR12.30",
+    "BR12.31",
+    "BR12.4",
+    "BR12.5",
+    "BR12.6",
+    "BR12.7",
+    "BR12.8",
+    "BR12.9",
+    "BR5.4",
+    "BR5.9",
+    "BR6.1",
+    "BR6.3",
+    "BR6.4",
+    "BR7.1",
+    "BR7.2",
+    "BR7.3",
+    "BR7.5",
+    "BR8.2",
+    "BR8.3",
+    "BR9.12",
+    "BR9.5"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR1.2",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR1.3",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR1.4",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR2.7",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR4.6",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR5.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR5.4",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR6.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR6.2",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR7.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR7.2",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR8.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "FR8.2",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR2",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR4",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR6",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR9",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC1.1.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC1.3.5",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC2.4.3",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC2.5.4",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "C1",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "C2",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "C3",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "C4",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "C9",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "frontend/src/components/WindowedList.jsx"
+    },
+    {
+      "id": "NFR13.6",
+      "status": "OK",
+      "target": "frontend/scripts/check-bundle.mjs"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "frontend/src/context/AuthContext.jsx"
+    },
+    {
+      "id": "NFR13.8",
+      "status": "OK",
+      "target": "frontend/src/services/api.js"
+    },
+    {
+      "id": "NFR13.9",
+      "status": "OK",
+      "target": "frontend/src/components/StateBlock.jsx"
+    },
+    {
+      "id": "NFR13.10",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.11",
+      "status": "OK",
+      "target": "frontend/src/services/api.js"
+    },
+    {
+      "id": "NFR13.12",
+      "status": "OK",
+      "target": "frontend/src/services/api.js"
+    },
+    {
+      "id": "NFR13.13",
+      "status": "OK",
+      "target": "frontend/src/components/ErrorBoundary.jsx"
+    },
+    {
+      "id": "NFR13.14",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.15",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.16",
+      "status": "OK",
+      "target": "frontend/src/lib/screenState.js"
+    },
+    {
+      "id": "NFR13.17",
+      "status": "OK",
+      "target": "frontend/src/pages/DashboardNext.jsx"
+    },
+    {
+      "id": "NFR13.18",
+      "status": "OK",
+      "target": "frontend/src/lib/format.js"
+    },
+    {
+      "id": "NFR13.19",
+      "status": "OK",
+      "target": "frontend/src/hooks/useResource.js"
+    },
+    {
+      "id": "NFR13.20",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.21",
+      "status": "OK",
+      "target": "frontend/src/hooks/useResource.js"
+    },
+    {
+      "id": "NFR13.22",
+      "status": "OK",
+      "target": "frontend/src/context/AuthContext.jsx"
+    },
+    {
+      "id": "NFR13.23",
+      "status": "OK",
+      "target": "frontend/src/components/ErrorBoundary.jsx"
+    },
+    {
+      "id": "NFR13.24",
+      "status": "OK",
+      "target": "frontend/src/components/WindowedList.jsx"
+    },
+    {
+      "id": "NFR13.25",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.26",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.27",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.28",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.29",
+      "status": "OK",
+      "target": "frontend/src/services/api.js"
+    },
+    {
+      "id": "NFR13.30",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.31",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.32",
+      "status": "OK",
+      "target": "frontend/src/components/ReportPanel.jsx"
+    },
+    {
+      "id": "NFR13.33",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.34",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.35",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.36",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.37",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.38",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.39",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.40",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.41",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.42",
+      "status": "OK",
+      "target": "frontend/vite.config.js"
+    },
+    {
+      "id": "NFR13.43",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.44",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR7",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR8",
+      "status": "N/A",
+      "target": "backend/app/routes/reports.py"
+    },
+    {
+      "id": "NFR13.45",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "NFR13.46",
+      "status": "OK",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.5.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.6.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC1.6.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.1.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.1.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.1.4",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.1.5",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.1.6",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.1.7",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.5.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC2.5.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC4.4.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC4.4.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC4.4.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "AC4.4.4",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR1.10",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR1.12",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR1.6",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR1.8",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR1.9",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR10.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR10.11",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR10.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR10.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR10.6",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR10.9",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.10",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.11",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.12",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.13",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.14",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.15",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.16",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.17",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.18",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.19",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.20",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.21",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.22",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.23",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.24",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.25",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.26",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.27",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.28",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.29",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.30",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.31",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.4",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.5",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.6",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.7",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.8",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR12.9",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR5.4",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR5.9",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR6.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR6.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR6.4",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR7.1",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR7.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR7.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR7.5",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR8.2",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR8.3",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR9.12",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    },
+    {
+      "id": "BR9.5",
+      "status": "N/A",
+      "target": "frontend/src/App.jsx"
+    }
+  ],
+  "tests": {
+    "frontend_passed": 49,
+    "backend_passed": 312,
+    "frontend_coverage": "98.04% lines on the owned modules",
+    "unproven": [
+      "the playwright walkthrough (package installed, spec not written)",
+      "the public form route (/f/:slug is not routed yet)",
+      "the repository-wide 80% floor (legacy screens untested)"
+    ]
+  },
+  "applied": [
+    "npm run build: entry index 574 KB raw / 164 KiB gzip; the 3D stack in landing-vendor (244.7 KiB)",
+    "npm run test:coverage: 49 tests, 98.04% lines, thresholds 80 lines / 75 functions",
+    "npm run check:bundle: index 164.0 KiB / 200 KiB budget",
+    "check.ps1: lint, build, frontend coverage, bundle budget, compileall, 312 backend tests, health - exit 0"
+  ]
+}

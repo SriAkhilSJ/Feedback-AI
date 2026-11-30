@@ -19,18 +19,47 @@ export default function Settings() {
   const { currentWorkspace, members, addMember, updateMemberRole, removeMember } = useWorkspace();
   const { user, isSupabaseConfigured } = useAuth();
   const [workspaceName, setWorkspaceName] = useState(currentWorkspace?.name || '');
+  const [savedName, setSavedName] = useState('');
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState('analyst');
   const [inviteSuccess, setInviteSuccess] = useState(false);
+  const [inviteNotice, setInviteNotice] = useState('');
   const [activeTab, setActiveTab] = useState('members'); // 'members', 'general', 'database'
+  const canManageMembers = ['owner', 'admin'].includes(currentWorkspace?.role);
 
   const handleInvite = (e) => {
     e.preventDefault();
-    if (!inviteEmail.trim()) return;
-    addMember(inviteEmail, inviteRole);
-    setInviteEmail('');
-    setInviteSuccess(true);
-    setTimeout(() => setInviteSuccess(false), 3000);
+    // There is no invite route in v1 (U3 deferred it on 2026-11-29), so this form
+    // does not pretend to add anyone: it says so instead of showing a success it
+    // did not earn.
+    setInviteSuccess(false);
+    setInviteNotice(
+      'Invitations are not part of this release. Roles and removal apply to people already in the workspace.',
+    );
+  };
+
+  // The workspace arrives asynchronously; render the page and let the fields fill in
+  // rather than dereferencing undefined on the first pass.
+  if (!currentWorkspace) {
+    return (
+      <div className="max-w-5xl">
+        <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Workspace settings
+        </h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          Loading your workspace…
+        </p>
+      </div>
+    );
+  }
+
+  const handleRename = (event) => {
+    event.preventDefault();
+    // Renaming a workspace has no route in v1, so the form says so instead of
+    // reporting a save that never happened.
+    setSavedName(
+      'Renaming a workspace is not available in this release. The name is fixed at creation.',
+    );
   };
 
   return (
@@ -84,10 +113,16 @@ export default function Settings() {
       {/* Tab 1: Members & Access Control */}
       {activeTab === 'members' && (
         <div className="space-y-6">
-          {/* Invite Box */}
+          {/* Invite Box - owner and admin only */}
+          {!canManageMembers ? (
+            <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+              Only an owner or an admin can invite people to this workspace.
+            </div>
+          ) : null}
+          {canManageMembers ? (
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-              Invite Member to {currentWorkspace.name}
+              Invite member to {currentWorkspace.name}
             </h2>
             <p className="text-xs text-slate-500 mb-4">
               Workspace data is completely isolated. Invited users can only access feedback within this workspace.
@@ -126,7 +161,14 @@ export default function Settings() {
                 <span>Invitation sent successfully. Workspace access role granted.</span>
               </div>
             )}
+
+            {inviteNotice && (
+              <p className="mt-3 rounded-lg bg-slate-100 p-2.5 text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-300" role="status">
+                {inviteNotice}
+              </p>
+            )}
           </div>
+          ) : null}
 
           {/* Members Table */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
@@ -207,7 +249,7 @@ export default function Settings() {
               <input
                 type="text"
                 readOnly
-                value={currentWorkspace.slug}
+                value={currentWorkspace.slug || ''}
                 className="w-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs"
               />
             </div>
@@ -217,7 +259,7 @@ export default function Settings() {
               </label>
               <textarea
                 rows={3}
-                defaultValue={currentWorkspace.description}
+                defaultValue={currentWorkspace.description || ''}
                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-brand-500"
               />
             </div>

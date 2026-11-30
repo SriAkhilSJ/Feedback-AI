@@ -1,157 +1,152 @@
-from fastapi import APIRouter, HTTPException, Query
-from typing import List, Optional
-from datetime import datetime
-from app.schemas.feedback import FeedbackSubmission, FeedbackRecordResponse, SentimentType, PriorityType
-from app.services.data_store import RECORDS_STORE
-from app.services.preprocessing import TextPreprocessor
-from app.services.sentiment import SentimentAnalyzer
-from app.services.categorization import CategoryClassifier
-from app.services.topic_extraction import TopicExtractor
-from app.services.priority_engine import PriorityEngine
-from app.database import get_db, is_supabase_connected
+"""The feedback routes: start a run, stream it, page the records (C1, WF2, WF4).
+
+Run analysis answers 202 at once and the client opens one progress stream. The
+stream pushes each change as soon as the run row changes, so the panel moves with
+the work instead of refreshing on a timer; a client that cannot stream falls back
+to polling the same payload. A second press while a run is live is refused with
+409; a member is refused with 403. The analysis set is every record without a
+result for the current run, so a crashed import is never left unanalysed (BR2.6).
+"""
+
+import json
+import time
+from typing import Any, Callable, Dict, Iterator, List
+
+from fastapi import APIRouter, Depends, File, Query, Request, UploadFile
+from fastapi.responses import StreamingResponse
+
+from app.config import settings
+from app.core.errors import AppError, invalid_input
+from app.core.session import assert_role, resolve_session
+from app.database import get_database
+from app.services import dashboard as dashboard_service
+from app.services import runs
+from app.services.analysis import get_provider_factory
 
 router = APIRouter(prefix="/feedback", tags=["Feedback"])
 
-@router.post("", response_model=FeedbackRecordResponse)
-async def submit_feedback(submission: FeedbackSubmission):
-    """
-    Direct feedback intake with instant AI sentiment, categorization,
-    topic extraction, and priority scoring.
-    """
-    cleaned = TextPreprocessor.clean_text(submission.text)
-    if not TextPreprocessor.is_valid_feedback(cleaned):
-        raise HTTPException(status_code=400, detail="Feedback text must contain at least 3 characters and alphanumeric content.")
+# How often the stream asks the database whether the run changed. The run writes
+# per record and per file, so half a second is the resolution the panel needs
+# without a query per millisecond.
+PROGRESS_INTERVAL_SECONDS = 0.4
+# A stream never outlives the stall window twice over: a run that far past its
+# last heartbeat is failed by the read, so the stream ends with that verdict.
+PROGRESS_MAX_SECONDS = 30 * 60
+PROGRESS_KEEPALIVE_SECONDS = 15.0
 
-    now = datetime.utcnow()
-    sent_res = SentimentAnalyzer.analyze(cleaned, rating=submission.rating)
-    final_cat = CategoryClassifier.classify(cleaned, override_category=submission.category)
-    topics = TopicExtractor.extract_topics(cleaned)
-    priority, score, reasoning = PriorityEngine.calculate_priority(
-        cleaned, sent_res["sentiment"], sent_res["score"]
-    )
 
-    record_dict = {
-        "id": f"fb-direct-{int(now.timestamp())}",
-        "workspace_id": submission.workspace_id,
-        "dataset_id": submission.dataset_id,
-        "original_text": submission.text,
-        "cleaned_text": cleaned,
-        "submission_date": now.isoformat(),
-        "rating": submission.rating,
-        "department": submission.department,
-        "product": submission.product,
-        "source_type": submission.source_type or "direct",
-        "sentiment": sent_res["sentiment"],
-        "sentiment_score": sent_res["score"],
-        "category": final_cat,
-        "extracted_topics": topics,
-        "priority": priority,
-        "priority_score": score,
-        "priority_reasoning": reasoning,
-        "created_at": now.isoformat()
-    }
+def _event(name: str, payload: Any) -> str:
+    """One server-sent event frame."""
+    return f"event: {name}\ndata: {json.dumps(payload, default=str)}\n\n"
 
-    db = get_db()
-    if is_supabase_connected() and db:
+
+def _progress_events(db: Any, session: Any, run_id: str) -> Iterator[str]:
+    """Yield the run's progress, one frame per change, ending on a terminal state."""
+    deadline = time.monotonic() + PROGRESS_MAX_SECONDS
+    last_frame: str | None = None
+    last_sent = time.monotonic()
+
+    while time.monotonic() < deadline:
         try:
-            db.table("feedback_records").insert({
-                "id": record_dict["id"],
-                "workspace_id": submission.workspace_id,
-                "dataset_id": submission.dataset_id,
-                "original_text": submission.text,
-                "cleaned_text": cleaned,
-                "submission_date": now.isoformat(),
-                "rating": submission.rating,
-                "department": submission.department,
-                "product": submission.product,
-                "source_type": submission.source_type or "direct",
-                "sentiment": sent_res["sentiment"],
-                "sentiment_score": float(sent_res["score"]),
-                "category": final_cat,
-                "extracted_topics": topics,
-                "priority": priority,
-                "priority_score": float(score),
-                "priority_reasoning": reasoning
-            }).execute()
-        except Exception:
-            pass
+            payload = runs.read_run(db, session, run_id, settings)
+        except AppError as exc:
+            # The run vanished or moved workspace mid-stream: say so and stop,
+            # rather than holding the connection open on a run that is gone.
+            yield _event("error", {"message": getattr(exc, "message", str(exc))})
+            return
 
-    RECORDS_STORE.append(record_dict)
+        frame = json.dumps(payload, sort_keys=True, default=str)
+        if frame != last_frame:
+            last_frame = frame
+            last_sent = time.monotonic()
+            yield _event("progress", payload)
+            if payload.get("state") in runs.TERMINAL_STATES:
+                return
+        elif time.monotonic() - last_sent >= PROGRESS_KEEPALIVE_SECONDS:
+            # A quiet run is still a live one; a comment keeps proxies from
+            # closing the connection while the provider thinks.
+            last_sent = time.monotonic()
+            yield ": keep-alive\n\n"
 
-    return FeedbackRecordResponse(
-        id=record_dict["id"],
-        workspace_id=record_dict["workspace_id"],
-        dataset_id=record_dict["dataset_id"],
-        original_text=record_dict["original_text"],
-        cleaned_text=record_dict["cleaned_text"],
-        submission_date=now,
-        rating=record_dict["rating"],
-        department=record_dict["department"],
-        product=record_dict["product"],
-        source_type=record_dict["source_type"],
-        sentiment=SentimentType(record_dict["sentiment"]),
-        sentiment_score=record_dict["sentiment_score"],
-        category=record_dict["category"],
-        extracted_topics=record_dict["extracted_topics"],
-        priority=PriorityType(record_dict["priority"]),
-        priority_score=record_dict["priority_score"],
-        priority_reasoning=record_dict["priority_reasoning"],
-        created_at=now
+        time.sleep(PROGRESS_INTERVAL_SECONDS)
+
+    yield _event(
+        "error",
+        {"message": "The progress stream closed before the run finished. Reload to see the result."},
     )
 
-@router.get("", response_model=List[FeedbackRecordResponse])
-async def list_feedback(
-    workspace_id: str,
-    dataset_id: Optional[str] = None,
-    sentiment: Optional[SentimentType] = None,
-    category: Optional[str] = None,
-    priority: Optional[PriorityType] = None,
-    search: Optional[str] = None,
-    limit: int = 50,
-    offset: int = 0
-):
-    """List filtered feedback records from the persistent store"""
-    results = RECORDS_STORE
 
-    if dataset_id:
-        results = [r for r in results if r.get("dataset_id") == dataset_id]
-    if sentiment:
-        results = [r for r in results if r.get("sentiment") == sentiment.value]
-    if category and category != "all":
-        results = [r for r in results if r.get("category") == category]
-    if priority:
-        results = [r for r in results if r.get("priority") == priority.value]
-    if search:
-        s_lower = search.lower()
-        results = [
-            r for r in results 
-            if s_lower in r.get("original_text", "").lower() 
-            or any(s_lower in t.lower() for t in r.get("extracted_topics", []))
-        ]
+@router.post("/run", status_code=202)
+async def start_analysis_run(
+    request: Request,
+    files: List[UploadFile] = File(default=[]),
+    db: Any = Depends(get_database),
+    provider_factory: Callable[[], Any] = Depends(get_provider_factory),
+    scheduler: Callable[[Callable[[], None]], None] = Depends(runs.get_run_scheduler),
+) -> Dict[str, Any]:
+    """Accept a set of CSV files and start one run for the session's workspace."""
+    session = resolve_session(request, db)
+    assert_role(session, ("owner", "admin"), "run analysis")
 
-    paginated = results[offset : offset + limit]
+    uploads = []
+    for upload in files:
+        content = await upload.read()
+        uploads.append((upload.filename or "unnamed.csv", content))
 
-    output = []
-    for r in paginated:
-        output.append(FeedbackRecordResponse(
-            id=r["id"],
-            workspace_id=r.get("workspace_id", workspace_id),
-            dataset_id=r.get("dataset_id"),
-            original_text=r["original_text"],
-            cleaned_text=r.get("cleaned_text"),
-            submission_date=datetime.fromisoformat(r["submission_date"]),
-            rating=r.get("rating"),
-            department=r.get("department"),
-            product=r.get("product"),
-            source_type=r.get("source_type", "upload"),
-            sentiment=SentimentType(r["sentiment"]),
-            sentiment_score=r["sentiment_score"],
-            category=r["category"],
-            extracted_topics=r.get("extracted_topics", []),
-            priority=PriorityType(r["priority"]),
-            priority_score=r.get("priority_score", 0.0),
-            priority_reasoning=r.get("priority_reasoning"),
-            created_at=datetime.fromisoformat(r.get("created_at", r["submission_date"]))
-        ))
+    if not uploads:
+        # BR1.6: an empty selection says so in words the person can act on,
+        # rather than surfacing a framework validation error.
+        raise invalid_input("files", "Choose a folder that contains CSV files.")
 
-    return output
+    return runs.start_run(db, session, uploads, provider_factory, scheduler, settings)
+
+
+@router.get("/runs/{run_id}")
+def get_run_status(
+    run_id: str,
+    request: Request,
+    db: Any = Depends(get_database),
+) -> Dict[str, Any]:
+    """Return the run's state, per-file results, counts and cause (poll fallback)."""
+    session = resolve_session(request, db)
+    return runs.read_run(db, session, run_id, settings)
+
+
+@router.get("/runs/{run_id}/stream")
+def stream_run_status(
+    run_id: str,
+    request: Request,
+    db: Any = Depends(get_database),
+) -> StreamingResponse:
+    """Stream the run's progress as server-sent events until it ends.
+
+    Opened with the same bearer token and workspace header as every other call,
+    which is why the client reads it with ``fetch`` rather than ``EventSource``:
+    a browser's EventSource cannot send an Authorization header.
+    """
+    session = resolve_session(request, db)
+    # Fail fast on an unknown run: a 404 here is a bug in the client's run id,
+    # and an empty stream would hide it until the connection timed out.
+    runs.read_run(db, session, run_id, settings)
+
+    return StreamingResponse(
+        _progress_events(db, session, run_id),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@router.get("")
+def list_feedback(
+    request: Request,
+    page: int = Query(1, ge=1),
+    size: int = Query(settings.FEEDBACK_PAGE_SIZE_DEFAULT, ge=1, le=200),
+    db: Any = Depends(get_database),
+) -> Dict[str, Any]:
+    """Page the workspace's records with the latest run's analysis attached."""
+    session = resolve_session(request, db)
+    return dashboard_service.record_page(db, session, page=page, size=size)

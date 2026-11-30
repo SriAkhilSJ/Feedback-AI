@@ -1,39 +1,42 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { WorkspaceProvider } from './context/WorkspaceContext';
+import { WorkspaceProvider, useWorkspace } from './context/WorkspaceContext';
 
 import DashboardLayout from './layouts/DashboardLayout';
-import Landing from './pages/Landing';
-import Login from './pages/Login';
+import SignIn from './pages/SignIn';
 import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import UploadDatasets from './pages/UploadDatasets';
-import Integrations from './pages/Integrations';
-import FeedbackCollection from './pages/FeedbackCollection';
+import Dashboard from './pages/DashboardNext';
+import Team from './pages/Team';
 import FeedbackAnalysis from './pages/FeedbackAnalysis';
-import IssueDetection from './pages/IssueDetection';
-import TrendAnalysis from './pages/TrendAnalysis';
-import Recommendations from './pages/Recommendations';
-import Chatbot from './pages/Chatbot';
-import Reports from './pages/Reports';
-import DatasetHistory from './pages/DatasetHistory';
+import UploadDatasets from './pages/UploadDatasets';
 import Settings from './pages/Settings';
+import ReportPanel from './components/ReportPanel';
+import PublicFeedbackForm from './pages/PublicFeedbackForm';
+import StateBlock from './components/StateBlock';
+
+// The 3D landing page is its own chunk: a signed-in person never downloads it (NFR13.6).
+const Landing = lazy(() => import('./pages/Landing'));
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
+  const { workspaces, workspacesLoaded } = useWorkspace();
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-400 text-xs">
-        <div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin mb-3"></div>
-        <span>Initializing Workspace Environment...</span>
+      <div className="min-h-screen bg-slate-950">
+        <StateBlock state="loading" loadingLabel="Starting your workspace…" minHeight="min-h-screen" />
       </div>
     );
   }
 
-  if (!user) {
-    return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/signin" replace />;
+
+  // A freshly registered account has no workspace yet; the sign-in screen is where the
+  // create-workspace step lives, so it is the honest destination rather than a
+  // dashboard whose first request would answer 403.
+  if (workspacesLoaded && Array.isArray(workspaces) && workspaces.length === 0) {
+    return <Navigate to="/signin" replace />;
   }
 
   return children;
@@ -44,38 +47,36 @@ export default function App() {
     <AuthProvider>
       <WorkspaceProvider>
         <BrowserRouter>
-          <Routes>
-            {/* Public Marketing Landing & Auth */}
-            <Route path="/" element={<Landing />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+          <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route path="/signin" element={<SignIn />} />
+              {/* The landing links to /login; an old link must not be a dead end. */}
+              <Route path="/login" element={<Navigate to="/signin" replace />} />
+              <Route path="/register" element={<Register />} />
+              {/* No shell, no session: a visitor is not a member (NFR13.11). */}
+              <Route path="/f/:slug" element={<PublicFeedbackForm />} />
 
-            {/* Authenticated & Protected Workspace Dashboard */}
-            <Route
-              path="/dashboard"
-              element={
-                <ProtectedRoute>
-                  <DashboardLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<Dashboard />} />
-              <Route path="collect" element={<FeedbackCollection />} />
-              <Route path="upload" element={<UploadDatasets />} />
-              <Route path="integrations" element={<Integrations />} />
-              <Route path="analysis" element={<FeedbackAnalysis />} />
-              <Route path="issues" element={<IssueDetection />} />
-              <Route path="trends" element={<TrendAnalysis />} />
-              <Route path="recommendations" element={<Recommendations />} />
-              <Route path="chatbot" element={<Chatbot />} />
-              <Route path="reports" element={<Reports />} />
-              <Route path="datasets" element={<DatasetHistory />} />
-              <Route path="settings" element={<Settings />} />
-            </Route>
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <DashboardLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<Dashboard />} />
+                <Route path="upload" element={<UploadDatasets />} />
+                <Route path="analysis" element={<FeedbackAnalysis />} />
+                <Route path="feedback" element={<FeedbackAnalysis />} />
+                <Route path="reports" element={<ReportPanel />} />
+                <Route path="team" element={<Team />} />
+                <Route path="settings" element={<Settings />} />
+              </Route>
 
-            {/* Fallback */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </WorkspaceProvider>
     </AuthProvider>

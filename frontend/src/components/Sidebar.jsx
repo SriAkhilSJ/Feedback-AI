@@ -2,58 +2,70 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
-  MessageSquarePlus,
   UploadCloud,
   Globe2,
   PieChart,
-  AlertTriangle,
-  TrendingUp,
-  Lightbulb,
-  Bot,
   FileBarChart2,
-  Database,
   Settings,
   ChevronDown,
   Building2,
   Sparkles,
   PlusCircle,
-  X
+  X,
+  Users,
 } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { useWorkspace } from '../context/WorkspaceContext';
+import { useApiHealth } from '../hooks/useApiHealth';
+import { APP_VERSION } from '../lib/version';
 
+// Every entry names a route the API backs. The demo screens (collect, issues,
+// trends, recommendations, chatbot, datasets) were removed with the demo store;
+// their replacements are U2–U5 and are added back with their endpoints.
 const NAV_ITEMS = [
   { label: 'Overview', path: '/dashboard', icon: LayoutDashboard },
-  { label: 'Collect Feedback', path: '/dashboard/collect', icon: MessageSquarePlus },
   { label: 'Upload Datasets', path: '/dashboard/upload', icon: UploadCloud },
-  { label: 'Website Integrations', path: '/dashboard/integrations', icon: Globe2 },
   { label: 'Feedback Analysis', path: '/dashboard/analysis', icon: PieChart },
-  { label: 'Issue Detection', path: '/dashboard/issues', icon: AlertTriangle },
-  { label: 'Trend Analysis', path: '/dashboard/trends', icon: TrendingUp },
-  { label: 'AI Recommendations', path: '/dashboard/recommendations', icon: Lightbulb },
-  { label: 'AI Chatbot', path: '/dashboard/chatbot', icon: Bot, badge: 'RAG' },
   { label: 'Reports', path: '/dashboard/reports', icon: FileBarChart2 },
-  { label: 'Dataset History', path: '/dashboard/datasets', icon: Database },
+  { label: 'Team', path: '/dashboard/team', icon: Users },
   { label: 'Settings', path: '/dashboard/settings', icon: Settings },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ open = false, onClose = () => {} }) {
+  const location = useLocation();
+  // A tapped destination must not stay covered by the drawer that opened it.
+  React.useEffect(() => {
+    onClose();
+  }, [location.pathname, onClose]);
   const { workspaces, currentWorkspace, selectWorkspace, createWorkspace } = useWorkspace();
+  const health = useApiHealth();
+  const canUpload = ['owner', 'admin', 'analyst'].includes(currentWorkspace?.role);
+  const canCreateWorkspace = ['owner', 'admin'].includes(currentWorkspace?.role);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [newWsName, setNewWsName] = useState('');
   const [newWsDesc, setNewWsDesc] = useState('');
+  const [createError, setCreateError] = useState('');
 
-  const handleCreateWorkspace = (e) => {
+  const handleCreateWorkspace = async (e) => {
     e.preventDefault();
     if (!newWsName.trim()) return;
-    createWorkspace(newWsName, newWsDesc);
-    setNewWsName('');
-    setNewWsDesc('');
-    setShowCreateModal(false);
+    setCreateError('');
+    try {
+      await createWorkspace(newWsName, newWsDesc);
+      setNewWsName('');
+      setNewWsDesc('');
+      setShowCreateModal(false);
+    } catch (err) {
+      // Keep the modal and what was typed; name the field the API refused.
+      setCreateError(
+        err.response?.data?.detail?.message || 'The workspace could not be created.',
+      );
+    }
   };
 
   return (
     <>
-      <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col h-screen fixed left-0 top-0 text-slate-300 z-30 select-none">
+      <aside className={`${open ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-40 flex w-64 transform flex-col border-r border-slate-800 bg-slate-900 transition-transform duration-200 ease-out lg:static lg:translate-x-0`}>
         {/* Brand Header */}
         <div className="h-16 px-5 flex items-center gap-3 border-b border-slate-800 bg-slate-950/40">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-glow">
@@ -61,7 +73,9 @@ export default function Sidebar() {
           </div>
           <div>
             <span className="font-bold text-white text-sm tracking-tight block">AI Feedback Intel</span>
-            <span className="text-[10px] text-brand-400 font-medium uppercase tracking-wider block">Lunetron Enterprise</span>
+            <span className="text-[10px] text-brand-400 font-medium uppercase tracking-wider block">
+              {currentWorkspace?.name || 'Your workspace'}
+            </span>
           </div>
         </div>
 
@@ -71,6 +85,7 @@ export default function Sidebar() {
             <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
               Active Workspace
             </label>
+            {canCreateWorkspace ? (
             <button
               onClick={() => setShowCreateModal(true)}
               className="text-[10px] text-brand-400 hover:text-brand-300 font-medium flex items-center gap-1"
@@ -79,6 +94,7 @@ export default function Sidebar() {
               <PlusCircle className="w-3 h-3" />
               <span>New</span>
             </button>
+            ) : null}
           </div>
           <div className="relative">
             <select
@@ -102,7 +118,7 @@ export default function Sidebar() {
 
         {/* Navigation List */}
         <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((item) => canUpload || item.path !== '/dashboard/upload').map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -134,10 +150,28 @@ export default function Sidebar() {
         {/* System Status Footer */}
         <div className="p-3 border-t border-slate-800 bg-slate-950/40 text-[11px] flex items-center justify-between text-slate-400">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>AI Engine Online</span>
+            <span
+              className={`h-2 w-2 rounded-full ${
+                health.status === 'healthy'
+                  ? 'bg-emerald-500'
+                  : health.status === 'degraded'
+                    ? 'bg-amber-500'
+                    : health.status === 'offline'
+                      ? 'bg-rose-500'
+                      : 'bg-slate-500'
+              }`}
+            />
+            <span>
+              {health.status === 'healthy'
+                ? 'API healthy'
+                : health.status === 'degraded'
+                  ? 'API degraded'
+                  : health.status === 'offline'
+                    ? 'API unreachable'
+                    : 'Checking API…'}
+            </span>
           </div>
-          <span className="text-[10px] text-slate-400">v1.0.0</span>
+          <span className="text-[10px] text-slate-400">v{APP_VERSION}</span>
         </div>
       </aside>
 
@@ -161,6 +195,11 @@ export default function Sidebar() {
               Create an isolated workspace for an educational institution, product division, or corporate department.
             </p>
             <form onSubmit={handleCreateWorkspace} className="space-y-4">
+              {createError && (
+                <div className="p-2.5 rounded-lg bg-rose-950/50 border border-rose-800/60 text-rose-300 text-[11px]">
+                  {createError}
+                </div>
+              )}
               <div>
                 <label className="text-xs font-semibold text-slate-300 block mb-1">
                   Workspace Name *

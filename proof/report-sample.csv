@@ -1,0 +1,66 @@
+﻿section,item,rank,label,value,unit,note
+summary,document_type,,Document,customer feedback report,,
+summary,workspace,,Workspace,Crusor AI,,
+summary,workspace_slug,,Slug,crusor-ai-f2f5e8,,
+summary,run_id,,Run,run-06fa7c3237f4,,
+summary,run_started_at,,Run started,2026-11-30T02:33:43.439474+00:00,,
+summary,run_finished_at,,Run finished,2026-11-30T02:34:44.034242+00:00,,
+summary,generated_at,,Generated,2026-11-30T03:18:49Z,,
+summary,files_read,,Files read,5,count,
+summary,rows_imported,,Rows imported,0,count,
+summary,rows_skipped,,Rows skipped,2,count,
+summary,duplicates_skipped,,Duplicates skipped,30,count,
+summary,records_analysed,,Records analysed,28,count,
+summary,workspace_records,,Records in this workspace,,count,
+summary,feedback_date_from,,Feedback from,,date,
+summary,feedback_date_to,,Feedback to,,date,
+summary,file_outcome,,app_store_reviews.csv,partial,,
+summary,file_rows_imported,,app_store_reviews.csv,0,count,
+summary,file_rows_skipped,,app_store_reviews.csv,2,count,
+summary,file_outcome,,duplicates_from_another_export.csv,ok,,
+summary,file_rows_imported,,duplicates_from_another_export.csv,0,count,
+summary,file_rows_skipped,,duplicates_from_another_export.csv,0,count,
+summary,file_outcome,,no_text_column.csv,unreadable,,no column could be read as the feedback text
+summary,file_rows_imported,,no_text_column.csv,0,count,
+summary,file_rows_skipped,,no_text_column.csv,0,count,
+summary,file_outcome,,pii_and_unicode.csv,ok,,
+summary,file_rows_imported,,pii_and_unicode.csv,0,count,
+summary,file_rows_skipped,,pii_and_unicode.csv,0,count,
+summary,file_outcome,,support_tickets.csv,ok,,
+summary,file_rows_imported,,support_tickets.csv,0,count,
+summary,file_rows_skipped,,support_tickets.csv,0,count,
+summary,file_outcome,,survey_export.csv,ok,,
+summary,file_rows_imported,,survey_export.csv,0,count,
+summary,file_rows_skipped,,survey_export.csv,0,count,
+satisfaction,csat,,CSAT (sentiment-derived proxy),32.1,%,"Sentiment-derived proxy, not a surveyed rating. CSAT = positive share of analysed records, one decimal (metrics.csat_percent)."
+satisfaction,nps,,NPS (sentiment-derived proxy),-32.1,score,"Sentiment-derived proxy, not a surveyed rating. NPS = positive share minus negative share, one decimal (metrics.nps_score)."
+satisfaction,sentiment,,Mean sentiment score,-0.186,score,"Sentiment-derived proxy, not a surveyed rating. Mean of the model's sentiment scores, three decimals (metrics.mean_sentiment)."
+satisfaction,positive,,Positive records,9,count,
+satisfaction,neutral,,Neutral records,1,count,
+satisfaction,negative,,Negative records,18,count,
+satisfaction,analysed,,Records analysed,28,count,
+satisfaction,satisfaction_note,,How these figures are derived,"Sentiment-derived proxy, not a surveyed rating.",,"CSAT is the share of positive records; NPS is the positive share minus the negative share, on a -100 to +100 scale; the sentiment score is the mean model score. None of them is a survey response."
+loved,theme,1,Fast delivery,2,count,category=Delivery; mean_intensity=0.80
+loved,theme,2,Fast support,2,count,category=Support; mean_intensity=0.80
+complained,theme,1,Checkout crash,3,count,category=Checkout; mean_intensity=0.83
+complained,theme,2,Slow support,3,count,category=Support; mean_intensity=0.73
+complained,theme,3,Login failure,2,count,category=Login; mean_intensity=0.65
+complained,theme,4,High pricing,2,count,category=Pricing; mean_intensity=0.60
+complained,theme,5,Mobile readability,2,count,category=Usability; mean_intensity=0.50
+recommendations,recommendation,1,Checkout crash,"Address ""Checkout crash"" in Checkout: 3 customer(s) raised it.",action,"3 negative mention(s) in the last run, average intensity 0.83."
+recommendations,recommendation,2,Slow support,"Address ""Slow support"" in Support: 3 customer(s) raised it.",action,"3 negative mention(s) in the last run, average intensity 0.73."
+recommendations,recommendation,3,Login failure,"Address ""Login failure"" in Login: 2 customer(s) raised it.",action,"2 negative mention(s) in the last run, average intensity 0.65."
+recommendations,recommendation,4,High pricing,"Address ""High pricing"" in Pricing: 2 customer(s) raised it.",action,"2 negative mention(s) in the last run, average intensity 0.60."
+recommendations,recommendation,5,Mobile readability,"Address ""Mobile readability"" in Usability: 2 customer(s) raised it.",action,"2 negative mention(s) in the last run, average intensity 0.50."
+trends,trend,,Dashboard clarity,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Dashboard export feature,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Helpful support,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Late damaged delivery,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Mobile readability,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Onboarding and docs,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Refund delay,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Slow checkout,100.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Late delivery,-50.0,percent_change,direction=down; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Missing refund,-50.0,percent_change,direction=down; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Slow support,50.0,percent_change,direction=up; computed_at=2026-11-30T02:34:41.77605+00:00
+trends,trend,,Smooth onboarding,-50.0,percent_change,direction=down; computed_at=2026-11-30T02:34:41.77605+00:00

@@ -1,0 +1,195 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-team-and-data",
+  "upstream_ids": [
+    "NFR11.1",
+    "NFR11.2",
+    "NFR11.3",
+    "NFR11.4",
+    "NFR11.5",
+    "NFR11.9",
+    "NFR11.10",
+    "NFR11.13",
+    "NFR11.18",
+    "NFR11.21",
+    "NFR11.22",
+    "NFR11.23",
+    "NFR11.24",
+    "NFR11.31",
+    "NFR11.36",
+    "NFR9",
+    "FR7.1",
+    "FR7.2",
+    "C6",
+    "C7",
+    "NFR11.6",
+    "NFR11.7",
+    "NFR11.11",
+    "NFR11.17",
+    "NFR11.46"
+  ],
+  "coverage": [
+    {
+      "id": "NFR11.6",
+      "status": "OK",
+      "target": "infrastructure-specification.md > The short answer (both routes run on the existing host, behind the existing session)"
+    },
+    {
+      "id": "NFR11.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md > the role-refusal test in the gate"
+    },
+    {
+      "id": "NFR11.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md > the neutralisation tests in the gate"
+    },
+    {
+      "id": "NFR11.17",
+      "status": "OK",
+      "target": "monitoring-design.md > the deploy check's confirmation assertion"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Capacity (one page at a time, no new instance)"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Capacity (≤ ~10 MB over baseline)"
+    },
+    {
+      "id": "NFR11.3",
+      "status": "Deferred",
+      "target": "cicd-pipeline.md > the two tests that cannot run in CI yet (the 160 s ceiling is unmeasurable here)"
+    },
+    {
+      "id": "NFR11.4",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Migration 006 (idx_feedback_records_workspace_id)"
+    },
+    {
+      "id": "NFR11.5",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Rollback (additive indexes, no data change)"
+    },
+    {
+      "id": "NFR11.9",
+      "status": "OK",
+      "target": "monitoring-design.md > the deploy check's confirmation assertion"
+    },
+    {
+      "id": "NFR11.10",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Migration 006 (the per-row cascade legs)"
+    },
+    {
+      "id": "NFR11.13",
+      "status": "OK",
+      "target": "monitoring-design.md > Log lines (the confirmation never appears)"
+    },
+    {
+      "id": "NFR11.18",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Capacity and the ceiling's deployment note"
+    },
+    {
+      "id": "NFR11.21",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Why nine and not fewer"
+    },
+    {
+      "id": "NFR11.22",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Migration 006 (it does not duplicate 001)"
+    },
+    {
+      "id": "NFR11.23",
+      "status": "OK",
+      "target": "monitoring-design.md > the deploy check (the delete at volume)"
+    },
+    {
+      "id": "NFR11.24",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Deployment order"
+    },
+    {
+      "id": "NFR11.31",
+      "status": "OK",
+      "target": "infrastructure-specification.md > The short answer (no new secret, no new service)"
+    },
+    {
+      "id": "NFR11.36",
+      "status": "OK",
+      "target": "monitoring-design.md > /health (unchanged, and why)"
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "monitoring-design.md > What a deploy check should assert (five assertions)"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md > What this Unit's tests must prove"
+    },
+    {
+      "id": "FR7.2",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Migration 006 (the cascade indexes the delete needs)"
+    },
+    {
+      "id": "C6",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Why nine and not fewer (the cascade's legs)"
+    },
+    {
+      "id": "C7",
+      "status": "OK",
+      "target": "infrastructure-specification.md > The short answer (two routes on the existing host)"
+    },
+    {
+      "id": "NFR11.46",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Migration 006 (the nine indexes are the whole deployment step)"
+    }
+  ],
+  "new_infrastructure": [
+    {
+      "resource": "migration 006",
+      "kind": "indexes",
+      "note": "nine indexes: three for the export's order and the cascade's per-row legs, six for the workspace legs; additive and idempotent"
+    }
+  ],
+  "not_needed": [
+    {
+      "resource": "object store for the export",
+      "why": "the file is streamed, never stored"
+    },
+    {
+      "resource": "background job",
+      "why": "the delete is one statement; the export is one request"
+    },
+    {
+      "resource": "cache",
+      "why": "nothing is read twice"
+    },
+    {
+      "resource": "new secret",
+      "why": "the routes use the session the API already resolves"
+    },
+    {
+      "resource": "CDN",
+      "why": "the file is generated per request"
+    }
+  ],
+  "deploy_gate": [
+    "/health is healthy (U2's rule still holds)",
+    "an export with no completed run returns 200 with two empty columns, not a 409",
+    "a member's export answers 403 naming the role",
+    "a wrong ?confirm= answers 400 with field confirm and the workspace survives",
+    "a workspace of a few thousand records deletes in seconds — the only assertion that proves migration 006 is applied"
+  ],
+  "rollback": "git revert and push; the indexes stay (additive, harmless); no data change, so no data rollback"
+}

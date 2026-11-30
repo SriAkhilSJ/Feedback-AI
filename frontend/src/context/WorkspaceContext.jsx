@@ -1,122 +1,99 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { workspaceApi } from '../services/api';
-import { supabase, isSupabaseConfigured } from '../services/supabaseClient';
+import { useAuth } from './AuthContext';
 
 const WorkspaceContext = createContext({});
 
-const INITIAL_WORKSPACES = [
-  {
-    id: 'ws-enterprise-01',
-    name: 'Lunetron Enterprise Workspace',
-    slug: 'lunetron-enterprise',
-    description: 'Corporate customer feedback & product telemetry',
-    role: 'owner',
-    membersCount: 4
-  },
-  {
-    id: 'ws-campus-02',
-    name: 'ABC University Campus Life',
-    slug: 'abc-university-campus',
-    description: 'Student academic, hostel, and canteen feedback',
-    role: 'admin',
-    membersCount: 8
-  },
-  {
-    id: 'ws-saas-03',
-    name: 'CloudCore SaaS Platform',
-    slug: 'cloudcore-saas',
-    description: 'User onboarding & software performance complaints',
-    role: 'analyst',
-    membersCount: 3
-  }
-];
+const ACTIVE_WORKSPACE_KEY = 'active_workspace_id';
 
-const INITIAL_MEMBERS = [
-  { id: 'm-1', email: 'director@lunetron.com', fullName: 'Dr. Robert Vance', role: 'owner', joinedAt: '2024-08-15' },
-  { id: 'm-2', email: 'analyst@lunetron.com', fullName: 'Lunetron Analyst (You)', role: 'admin', joinedAt: '2024-09-01' },
-  { id: 'm-3', email: 'data.science@lunetron.com', fullName: 'Priya Sharma', role: 'analyst', joinedAt: '2024-10-10' },
-  { id: 'm-4', email: 'observer@client.com', fullName: 'Audit Viewer', role: 'viewer', joinedAt: '2024-11-01' },
-];
-
+// The workspace list is the person's memberships, read from the API. There are
+// no seed rows and no demo tenant: an account with no workspace sees an empty
+// list, which is what makes the "create your business" step necessary.
 export const WorkspaceProvider = ({ children }) => {
-  const [workspaces, setWorkspaces] = useState(INITIAL_WORKSPACES);
-  const [currentWorkspace, setCurrentWorkspace] = useState(INITIAL_WORKSPACES[0]);
-  const [members, setMembers] = useState(INITIAL_MEMBERS);
+  const { user, loading: authLoading } = useAuth();
+  const [workspaces, setWorkspaces] = useState([]);
+  const [currentWorkspace, setCurrentWorkspace] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  // The id whose list has actually been read. A boolean would be true from the
+  // signed-out first render, which is what bounced signed-in people to /signin.
+  const [loadedFor, setLoadedFor] = useState(null);
+
+  const refresh = useCallback(async () => {
+    if (!user) {
+      setWorkspaces([]);
+      setCurrentWorkspace(null);
+      setLoadedFor(null);
+      return;
+    }
+    setLoadedFor(null);
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await workspaceApi.list();
+      const list = Array.isArray(response.data) ? response.data : [];
+      setWorkspaces(list);
+      const savedId = localStorage.getItem(ACTIVE_WORKSPACE_KEY);
+      const chosen = list.find((workspace) => workspace.id === savedId) || list[0] || null;
+      setCurrentWorkspace(chosen);
+      if (chosen) {
+        localStorage.setItem(ACTIVE_WORKSPACE_KEY, chosen.id);
+      }
+    } catch (err) {
+      // A 401 means the session is not established yet; the sign-in screen
+      // handles that. Anything else is a real failure and stays visible.
+      if (err.response?.status !== 401) {
+        setError(err.response?.data?.detail?.message || 'Could not load your workspaces.');
+      }
+    } finally {
+      setLoading(false);
+      setLoadedFor(user.id);
+    }
+  }, [user]);
 
   useEffect(() => {
-    const savedWsId = localStorage.getItem('active_workspace_id');
-    if (savedWsId) {
-      const match = workspaces.find((w) => w.id === savedWsId);
-      if (match) setCurrentWorkspace(match);
+    if (!authLoading) {
+      refresh();
     }
-  }, [workspaces]);
+  }, [authLoading, refresh]);
 
-  const selectWorkspace = (ws) => {
-    setCurrentWorkspace(ws);
-    localStorage.setItem('active_workspace_id', ws.id);
+  const selectWorkspace = (workspace) => {
+    setCurrentWorkspace(workspace);
+    if (workspace) {
+      localStorage.setItem(ACTIVE_WORKSPACE_KEY, workspace.id);
+    }
   };
 
   const createWorkspace = async (name, description) => {
-    const newWs = {
-      id: `ws-${Date.now()}`,
-      name,
-      slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      description: description || 'New organizational feedback workspace',
-      role: 'owner',
-      membersCount: 1
-    };
-
-    // Attempt to persist to Supabase if configured
-    if (isSupabaseConfigured) {
-      try {
-        await supabase.from('workspaces').insert([
-          { name: newWs.name, slug: newWs.slug, description: newWs.description }
-        ]);
-      } catch (err) {
-        console.warn('Supabase workspace persistence note:', err);
-      }
-    }
-
-    setWorkspaces((prev) => [newWs, ...prev]);
-    selectWorkspace(newWs);
-    return newWs;
+    const response = await workspaceApi.create({ name, description });
+    const created = response.data;
+    setWorkspaces((previous) => [...previous, created]);
+    selectWorkspace(created);
+    return created;
   };
 
-  const addMember = (email, role = 'analyst', fullName = '') => {
-    const newMember = {
-      id: `m-${Date.now()}`,
-      email,
-      fullName: fullName || email.split('@')[0],
-      role,
-      joinedAt: new Date().toISOString().split('T')[0]
-    };
-    setMembers((prev) => [...prev, newMember]);
-    return newMember;
-  };
-
-  const updateMemberRole = (memberId, newRole) => {
-    setMembers((prev) =>
-      prev.map((m) => (m.id === memberId ? { ...m, role: newRole } : m))
-    );
-  };
-
-  const removeMember = (memberId) => {
-    setMembers((prev) => prev.filter((m) => m.id !== memberId));
-  };
+  // Members are U3's surface. Until it ships, the list is empty and an attempt
+  // says so rather than inventing a teammate who does not exist.
+  const memberFeature = () => ({
+    ok: false,
+    message: 'Member management ships with the team unit; no member was added.',
+  });
 
   return (
     <WorkspaceContext.Provider
       value={{
         workspaces,
+        workspacesLoaded: Boolean(user) && loadedFor === user.id,
         currentWorkspace,
         selectWorkspace,
         createWorkspace,
-        members,
-        addMember,
-        updateMemberRole,
-        removeMember,
-        loading
+        refresh,
+        loading,
+        error,
+        members: [],
+        addMember: memberFeature,
+        updateMemberRole: memberFeature,
+        removeMember: memberFeature,
       }}
     >
       {children}

@@ -1,0 +1,46 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-public-form",
+  "version": 1,
+  "writes": [
+    {
+      "path": "backend/database/migrations/005_public_form.sql"
+    },
+    {
+      "path": "backend/app/services/public_form.py"
+    },
+    {
+      "path": "backend/app/routes/public.py"
+    },
+    {
+      "path": "backend/app/middleware/body_ceiling.py"
+    },
+    {
+      "path": "backend/app/main.py"
+    },
+    {
+      "path": "backend/app/config.py"
+    },
+    {
+      "path": "backend/app/core/errors.py"
+    },
+    {
+      "path": "backend/tests/test_public_form.py"
+    },
+    {
+      "path": "backend/tests/test_public_sql.py"
+    },
+    {
+      "path": "backend/tests/conftest.py"
+    },
+    {
+      "path": "backend/.env.example"
+    },
+    {
+      "path": "render.yaml"
+    },
+    {
+      "path": "check.ps1"
+    }
+  ]
+}

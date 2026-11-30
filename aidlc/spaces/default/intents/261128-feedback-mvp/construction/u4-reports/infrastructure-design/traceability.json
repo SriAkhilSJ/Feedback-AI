@@ -1,0 +1,309 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-reports",
+  "upstream_ids": [
+    "NFR12.1",
+    "NFR12.7",
+    "NFR12.11",
+    "NFR12.12",
+    "NFR12.14",
+    "NFR12.20",
+    "NFR12.21",
+    "NFR12.30",
+    "NFR12.31",
+    "NFR12.32",
+    "NFR12.33",
+    "NFR12.34",
+    "NFR12.35",
+    "NFR12.36",
+    "NFR12.42",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR12.5",
+    "NFR12.6",
+    "NFR12.8",
+    "NFR12.9",
+    "NFR12.10",
+    "NFR12.13",
+    "NFR12.15",
+    "NFR12.16",
+    "NFR12.17",
+    "NFR12.18",
+    "NFR12.19",
+    "NFR12.22",
+    "NFR12.23",
+    "NFR12.24",
+    "NFR12.25",
+    "NFR12.26",
+    "NFR12.27",
+    "NFR12.28",
+    "NFR12.29",
+    "NFR12.37",
+    "NFR12.38",
+    "NFR12.39",
+    "NFR12.40",
+    "NFR12.41",
+    "NFR12.43",
+    "NFR12.44",
+    "NFR12.45"
+  ],
+  "coverage": [
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md > The three runtime facts: 512 MB, one worker, the cold-start cost of the reportlab import"
+    },
+    {
+      "id": "NFR12.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md > assertion 1: both routes answer for a signed-in workspace, and refusals are asserted in the suite"
+    },
+    {
+      "id": "NFR12.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md > assertion 3: the two hostile titles, and no &amp; in the CSV"
+    },
+    {
+      "id": "NFR12.12",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Configuration: no new setting, so no header can be configured wrongly"
+    },
+    {
+      "id": "NFR12.14",
+      "status": "OK",
+      "target": "cicd-pipeline.md > assertion 2: a produced file must start with %PDF and carry the CSV header"
+    },
+    {
+      "id": "NFR12.20",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Rollback: no table, no migration, no stored file"
+    },
+    {
+      "id": "NFR12.21",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Rollback and Deployment path: nothing stateful to lose on restart"
+    },
+    {
+      "id": "NFR12.30",
+      "status": "OK",
+      "target": "monitoring-design.md > What is watched, and with what: the rendered line and its fields"
+    },
+    {
+      "id": "NFR12.31",
+      "status": "OK",
+      "target": "monitoring-design.md > What to do with each line: a rising glyph count means a script the font does not cover"
+    },
+    {
+      "id": "NFR12.32",
+      "status": "OK",
+      "target": "monitoring-design.md > What to do with each line: render versus stream"
+    },
+    {
+      "id": "NFR12.33",
+      "status": "OK",
+      "target": "monitoring-design.md > What is watched, and with what: the fixed vocabulary in one table"
+    },
+    {
+      "id": "NFR12.34",
+      "status": "OK",
+      "target": "infrastructure-specification.md > Configuration: /health gains no field"
+    },
+    {
+      "id": "NFR12.35",
+      "status": "OK",
+      "target": "monitoring-design.md > What to do with each line: the operator's six questions"
+    },
+    {
+      "id": "NFR12.36",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: reportlab is pure Python, adds ~15 MB, no native toolchain"
+    },
+    {
+      "id": "NFR12.42",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: the only artefact that changes is the reportlab wheel"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.5",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.6",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.8",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.9",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.10",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.13",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.15",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.16",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.17",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.18",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.19",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.22",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.23",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.24",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.25",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.26",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.27",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.28",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.29",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.37",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.38",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.39",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.40",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.41",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.43",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.44",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    },
+    {
+      "id": "NFR12.45",
+      "status": "OK",
+      "target": "infrastructure-specification.md > No new infrastructure: this requirement is unchanged by what is deployed, and the design that meets it is in ../nfr-design/"
+    }
+  ],
+  "deployables": [
+    {
+      "id": "api",
+      "target": "Render free web service",
+      "change": "two routes and one import; no new service"
+    },
+    {
+      "id": "spa",
+      "target": "Vercel",
+      "change": "none from this Unit; U5 adds the controls"
+    },
+    {
+      "id": "data",
+      "target": "Supabase Postgres",
+      "change": "none: no table, no index, no policy, no migration"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "what": "lint, build, compileall, pytest with the 80% floor, /health - the existing check.ps1 gate"
+    },
+    {
+      "id": "G2",
+      "what": "three new report assertions: hostile titles, a produced %PDF, and one scoped count read"
+    },
+    {
+      "id": "G3",
+      "what": "post-deploy: /health, then one real PDF and one real CSV"
+    }
+  ]
+}

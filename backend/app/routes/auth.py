@@ -1,70 +1,41 @@
-from fastapi import APIRouter, HTTPException, Depends
-from typing import Dict, Any
-from app.schemas.auth import UserRegister, UserLogin, UserProfile
-from app.database import get_db, is_supabase_connected
+"""Session-resolved identity (BR7.1, BR7.6).
+
+Credentials are held by Supabase Auth; the SPA signs in directly and sends the
+resulting token. The API's job is to say who that token belongs to and which
+workspace it is acting in — nothing here receives or stores a password.
+"""
+
+from typing import Any, Dict
+
+from fastapi import APIRouter, Depends, Request
+
+from app.core.session import memberships_for_user, resolve_session
+from app.database import get_database
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
-@router.post("/register")
-async def register(user_data: UserRegister):
-    """Register a new user account with Supabase Auth"""
-    db = get_db()
-    if is_supabase_connected() and db:
-        try:
-            res = db.auth.sign_up({
-                "email": user_data.email,
-                "password": user_data.password,
-                "options": {
-                    "data": {
-                        "full_name": user_data.full_name,
-                        "company_name": user_data.company_name
-                    }
-                }
-            })
-            return {"status": "success", "user": res.user, "session": res.session}
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=str(e))
-    # Local fallback for instant onboarding
-    return {
-        "status": "success",
-        "message": "User registered (offline dev mode)",
-        "user": {
-            "id": "mock-user-123",
-            "email": user_data.email,
-            "full_name": user_data.full_name
-        }
-    }
-
-@router.post("/login")
-async def login(credentials: UserLogin):
-    """Authenticate existing user"""
-    db = get_db()
-    if is_supabase_connected() and db:
-        try:
-            res = db.auth.sign_in_with_password({
-                "email": credentials.email,
-                "password": credentials.password
-            })
-            return {"status": "success", "user": res.user, "session": res.session}
-        except Exception as e:
-            raise HTTPException(status_code=401, detail="Invalid credentials or authentication error")
-    return {
-        "status": "success",
-        "message": "Login successful (dev mode)",
-        "user": {
-            "id": "mock-user-123",
-            "email": credentials.email,
-            "full_name": "Demo Analyst"
-        },
-        "token": "dev-jwt-token-sample"
-    }
 
 @router.get("/me")
-async def get_current_user():
-    """Retrieve logged in user profile"""
+def get_current_user(request: Request, db: Any = Depends(get_database)) -> Dict[str, Any]:
+    """Return the caller, the workspace the session resolved, and their memberships."""
+    session = resolve_session(request, db)
+    memberships = memberships_for_user(db, session.user_id)
+
     return {
-        "id": "mock-user-123",
-        "email": "analyst@lunetron.com",
-        "full_name": "Lunetron Analyst",
-        "role": "owner"
+        "user": {"id": session.user_id, "email": session.email},
+        "workspace": {
+            "id": session.workspace_id,
+            "name": session.workspace_name,
+            "slug": session.workspace_slug,
+            "role": session.role,
+        },
+        "memberships": [
+            {
+                "workspaceId": item["workspace_id"],
+                "name": item["workspace_name"],
+                "slug": item["workspace_slug"],
+                "role": item["role"],
+            }
+            for item in memberships
+        ],
     }

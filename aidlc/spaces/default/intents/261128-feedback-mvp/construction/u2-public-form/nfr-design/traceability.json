@@ -1,0 +1,334 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-public-form",
+  "upstream_ids": [
+    "NFR10.1",
+    "NFR10.2",
+    "NFR10.3",
+    "NFR10.4",
+    "NFR10.5",
+    "NFR10.6",
+    "NFR10.7",
+    "NFR10.8",
+    "NFR10.9",
+    "NFR10.10",
+    "NFR10.11",
+    "NFR10.12",
+    "NFR10.13",
+    "NFR10.14",
+    "NFR10.15",
+    "NFR10.16",
+    "NFR10.17",
+    "NFR10.18",
+    "NFR10.19",
+    "NFR10.20",
+    "NFR10.21",
+    "NFR10.22",
+    "NFR10.23",
+    "NFR10.24",
+    "NFR10.25",
+    "NFR10.26",
+    "NFR10.27",
+    "NFR10.28",
+    "NFR10.29",
+    "NFR10.30",
+    "NFR10.31",
+    "NFR10.32",
+    "NFR10.33",
+    "NFR10.34",
+    "NFR10.35",
+    "NFR10.36",
+    "NFR10.37",
+    "NFR10.38",
+    "NFR10.39",
+    "NFR10.40",
+    "NFR10.41",
+    "NFR10.42"
+  ],
+  "coverage": [
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "performance-design.md > Measurement, honestly (withdrawn as a target; recorded as a measurement)"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "performance-design.md > Indexes; security-design.md > The admission function"
+    },
+    {
+      "id": "NFR10.3",
+      "status": "OK",
+      "target": "performance-design.md > Why the sweep is cheap"
+    },
+    {
+      "id": "NFR10.4",
+      "status": "OK",
+      "target": "performance-design.md > Why the body ceiling is the performance control"
+    },
+    {
+      "id": "NFR10.5",
+      "status": "OK",
+      "target": "performance-design.md > Indexes"
+    },
+    {
+      "id": "NFR10.6",
+      "status": "OK",
+      "target": "scalability-design.md > Concurrency arithmetic"
+    },
+    {
+      "id": "NFR10.7",
+      "status": "OK",
+      "target": "security-design.md > Refusal shapes; logical-components.md > PublicRoute"
+    },
+    {
+      "id": "NFR10.8",
+      "status": "OK",
+      "target": "security-design.md > The caller key; observability-design.md > the log schema"
+    },
+    {
+      "id": "NFR10.9",
+      "status": "OK",
+      "target": "security-design.md > The caller key (cookie dropped, stated with its cost)"
+    },
+    {
+      "id": "NFR10.10",
+      "status": "OK",
+      "target": "security-design.md > The message is data"
+    },
+    {
+      "id": "NFR10.11",
+      "status": "OK",
+      "target": "security-design.md > The message is data (intake guard); logical-components.md > SubmissionValidator"
+    },
+    {
+      "id": "NFR10.12",
+      "status": "OK",
+      "target": "security-design.md > Refusal shapes; logical-components.md > DoorResolver"
+    },
+    {
+      "id": "NFR10.13",
+      "status": "OK",
+      "target": "security-design.md > Address resolution; logical-components.md > CallerKeyResolver"
+    },
+    {
+      "id": "NFR10.14",
+      "status": "OK",
+      "target": "security-design.md > The admission function; scalability-design.md > Concurrency arithmetic"
+    },
+    {
+      "id": "NFR10.15",
+      "status": "OK",
+      "target": "security-design.md > The admission function (INVOKER + REVOKE + GRANT)"
+    },
+    {
+      "id": "NFR10.16",
+      "status": "OK",
+      "target": "security-design.md > Secrets and configuration"
+    },
+    {
+      "id": "NFR10.17",
+      "status": "OK",
+      "target": "security-design.md > Refusal shapes; observability-design.md > the log schema"
+    },
+    {
+      "id": "NFR10.18",
+      "status": "OK",
+      "target": "security-design.md > Refusal shapes (404 for closed); scalability-design.md > The closed door is the steady state"
+    },
+    {
+      "id": "NFR10.19",
+      "status": "OK",
+      "target": "security-design.md > Body ceiling"
+    },
+    {
+      "id": "NFR10.20",
+      "status": "OK",
+      "target": "security-design.md > The admission function (workspace predicates and the two exemptions)"
+    },
+    {
+      "id": "NFR10.21",
+      "status": "OK",
+      "target": "security-design.md > The caller key (/64 aggregation)"
+    },
+    {
+      "id": "NFR10.22",
+      "status": "OK",
+      "target": "scalability-design.md > Why no scheduled sweep; security-design.md > the sweep before the count"
+    },
+    {
+      "id": "NFR10.23",
+      "status": "OK",
+      "target": "performance-design.md > Indexes; security-design.md > Body ceiling"
+    },
+    {
+      "id": "NFR10.24",
+      "status": "OK",
+      "target": "scalability-design.md > What grows, and what bounds it"
+    },
+    {
+      "id": "NFR10.25",
+      "status": "OK",
+      "target": "scalability-design.md > Why no scheduled sweep"
+    },
+    {
+      "id": "NFR10.26",
+      "status": "OK",
+      "target": "scalability-design.md > Concurrency arithmetic"
+    },
+    {
+      "id": "NFR10.27",
+      "status": "OK",
+      "target": "reliability-design.md > One transaction, one answer"
+    },
+    {
+      "id": "NFR10.28",
+      "status": "OK",
+      "target": "reliability-design.md > One transaction, one answer (repeat row)"
+    },
+    {
+      "id": "NFR10.29",
+      "status": "OK",
+      "target": "functional-design/functional-spec.md > The record as data; reliability-design.md > One transaction, one answer"
+    },
+    {
+      "id": "NFR10.30",
+      "status": "OK",
+      "target": "reliability-design.md > Status enumeration"
+    },
+    {
+      "id": "NFR10.31",
+      "status": "OK",
+      "target": "reliability-design.md > Degradation order"
+    },
+    {
+      "id": "NFR10.32",
+      "status": "OK",
+      "target": "reliability-design.md > One transaction, one answer"
+    },
+    {
+      "id": "NFR10.33",
+      "status": "OK",
+      "target": "reliability-design.md > Restart and sleep"
+    },
+    {
+      "id": "NFR10.34",
+      "status": "OK",
+      "target": "reliability-design.md > Cascade"
+    },
+    {
+      "id": "NFR10.35",
+      "status": "OK",
+      "target": "observability-design.md > One line per outcome"
+    },
+    {
+      "id": "NFR10.36",
+      "status": "OK",
+      "target": "observability-design.md > One line per outcome (absent fields)"
+    },
+    {
+      "id": "NFR10.37",
+      "status": "OK",
+      "target": "observability-design.md > One line per outcome (workspace + at)"
+    },
+    {
+      "id": "NFR10.38",
+      "status": "OK",
+      "target": "observability-design.md > /health"
+    },
+    {
+      "id": "NFR10.39",
+      "status": "OK",
+      "target": "observability-design.md > What the six outcomes mean"
+    },
+    {
+      "id": "NFR10.40",
+      "status": "OK",
+      "target": "observability-design.md > What the six outcomes mean (repeat_suppressed)"
+    },
+    {
+      "id": "NFR10.41",
+      "status": "OK",
+      "target": "observability-design.md > Reading an incident from these lines alone"
+    },
+    {
+      "id": "NFR10.42",
+      "status": "OK",
+      "target": "observability-design.md > What is deliberately not instrumented"
+    }
+  ],
+  "components": [
+    {
+      "name": "PublicRoute",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "RequestGate",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "DoorResolver",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "CallerKeyResolver",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "SubmissionValidator",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "AdmissionService",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "AcknowledgementBuilder",
+      "file": "logical-components.md"
+    },
+    {
+      "name": "PublicFormHealthProbe",
+      "file": "logical-components.md"
+    }
+  ],
+  "contract_amendments_carried": [
+    {
+      "contract": "C2",
+      "change": "the fb_src cookie fallback is dropped; the limit is per network, and 201/429 no longer set Set-Cookie",
+      "carried_from": "nfr-requirements review-02 R-19; amended in functional-design/rules.md BR9.7"
+    },
+    {
+      "contract": "C2 / C9",
+      "change": "public form client timeout is 45 s",
+      "carried_from": "D4"
+    },
+    {
+      "contract": "C2 / U1",
+      "change": "slug suffix is 64 bits; existing workspaces closed until regenerated",
+      "carried_from": "D2"
+    },
+    {
+      "contract": "C5",
+      "change": "Intake.submit is not used; RateLimited moves to C2",
+      "carried_from": "functional-design"
+    }
+  ],
+  "requires_u1_changes": [
+    {
+      "id": "D6",
+      "file": "backend/app/core/errors.py",
+      "change": "AppError gains an optional headers map passed through by _app_error_handler, so a 429 can carry Retry-After"
+    },
+    {
+      "id": "D6",
+      "file": "backend/app/main.py",
+      "change": "CORSMiddleware gains expose_headers=[\"Retry-After\"] (app-wide, not per-router)"
+    }
+  ],
+  "requirement_corrections": [
+    {
+      "id": "NFR10.14",
+      "correction": "ten concurrent submissions yield 5 records and 5 'admitted' rows, plus 10 'request' rows from the metered gate; the requirement said '5 events' before the gate existed"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-walking-slice",
+  "upstream_ids": ["NFR3.1", "NFR3.2", "NFR3.3", "NFR4.3", "NFR6.2", "NFR6.4", "NFR6.6", "NFR9.1", "NFR9.2"],
+  "coverage": [
+    { "id": "NFR3.1", "status": "OK", "target": "infrastructure-specification.md (single worker, no cache, free tier sized for this load)" },
+    { "id": "NFR3.2", "status": "OK", "target": "infrastructure-specification.md (sleeps after 15 minutes; the UI states the wake)" },
+    { "id": "NFR3.3", "status": "OK", "target": "infrastructure-specification.md (one worker; the run executes off the request thread in-process)" },
+    { "id": "NFR4.3", "status": "OK", "target": "infrastructure-specification.md (provider keys set in the host dashboard, never in the pipeline)" },
+    { "id": "NFR6.2", "status": "OK", "target": "monitoring-design.md (stalled run detected by heartbeat, 15 minutes)" },
+    { "id": "NFR6.4", "status": "OK", "target": "monitoring-design.md (run outcome surfaced; dashboard reads the last completed run)" },
+    { "id": "NFR6.6", "status": "OK", "target": "infrastructure-specification.md (a missing provider key refuses runs only)" },
+    { "id": "NFR9.1", "status": "OK", "target": "monitoring-design.md and check.ps1 (the health probe proves a query; CI has no live instance, so it runs locally)" },
+    { "id": "NFR9.2", "status": "OK", "target": "monitoring-design.md (status and database_connected, computed)" }
+  ]
+}

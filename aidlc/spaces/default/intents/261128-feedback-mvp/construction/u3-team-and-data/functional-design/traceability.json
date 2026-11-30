@@ -1,0 +1,278 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-team-and-data",
+  "upstream_ids": [
+    "FR1.3",
+    "FR1.4",
+    "FR7.1",
+    "FR7.2",
+    "AC1.6.1",
+    "AC1.6.2",
+    "AC1.6.3",
+    "AC1.6.4",
+    "BR10.1",
+    "BR10.2",
+    "BR10.3",
+    "BR10.4",
+    "BR10.5",
+    "BR10.6",
+    "BR10.7",
+    "BR10.8",
+    "BR10.9",
+    "BR10.10",
+    "BR10.11",
+    "C6",
+    "C7",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.3",
+    "AC1.2.4",
+    "AC1.2.5",
+    "AC4.2.1",
+    "AC4.2.2",
+    "AC4.2.3",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC4.5.1",
+    "BR7.2",
+    "BR7.3",
+    "BR7.6"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.3",
+      "status": "Deferred",
+      "target": "rules.md > BR10.1–BR10.4 and The deferral this Unit carries: the invite half is out of v1 by the person's decision of 2026-11-29, so a v1 workspace has one member (partial: the role matrix is built, the invite is not)"
+    },
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "rules.md > BR10.5; every read goes through core/scope.py"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "functional-spec.md > WF7; rules.md > BR10.6, BR10.7, BR10.8"
+    },
+    {
+      "id": "FR7.2",
+      "status": "OK",
+      "target": "functional-spec.md > WF8; rules.md > BR10.9, BR10.10, BR10.11"
+    },
+    {
+      "id": "AC1.6.1",
+      "status": "OK",
+      "target": "rules.md > BR10.6, BR10.7 and BR10.8: the eight columns, the role gate and the neutraliser"
+    },
+    {
+      "id": "AC1.6.2",
+      "status": "OK",
+      "target": "functional-spec.md > WF8 and rules.md > BR10.10 (one row, cascade)"
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "OK",
+      "target": "rules.md > BR10.6, BR10.9 (a member is refused both)"
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "OK",
+      "target": "rules.md > BR10.9 (an admin is refused 403 with a visible message)"
+    },
+    {
+      "id": "BR10.1",
+      "status": "OK",
+      "target": "rules.md > BR10.1"
+    },
+    {
+      "id": "BR10.2",
+      "status": "OK",
+      "target": "rules.md > BR10.2"
+    },
+    {
+      "id": "BR10.3",
+      "status": "OK",
+      "target": "rules.md > BR10.3"
+    },
+    {
+      "id": "BR10.4",
+      "status": "OK",
+      "target": "rules.md > BR10.4"
+    },
+    {
+      "id": "BR10.5",
+      "status": "OK",
+      "target": "rules.md > BR10.5"
+    },
+    {
+      "id": "BR10.6",
+      "status": "OK",
+      "target": "rules.md > BR10.6"
+    },
+    {
+      "id": "BR10.7",
+      "status": "OK",
+      "target": "rules.md > BR10.7; entities.md > RecordsExport"
+    },
+    {
+      "id": "BR10.8",
+      "status": "OK",
+      "target": "rules.md > BR10.8; entities.md > RecordsExport > Neutralisation"
+    },
+    {
+      "id": "BR10.9",
+      "status": "OK",
+      "target": "rules.md > BR10.9"
+    },
+    {
+      "id": "BR10.10",
+      "status": "OK",
+      "target": "rules.md > BR10.10; entities.md > WorkspaceDeletion"
+    },
+    {
+      "id": "BR10.11",
+      "status": "OK",
+      "target": "rules.md > BR10.11"
+    },
+    {
+      "id": "C6",
+      "status": "OK",
+      "role": "obeys",
+      "target": "rules.md > BR10.10 and BR10.11: one row, the cascade, and no event"
+    },
+    {
+      "id": "C7",
+      "status": "OK",
+      "role": "serves",
+      "target": "rules.md > BR10.6 and BR10.7: the export this Unit owns"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "Deferred",
+      "target": "US1.2's invite criterion; the invite capability is deferred (S1), so the admin role it creates is unreachable in v1 — rules.md > BR10.1–BR10.5"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "Deferred",
+      "target": "US1.2's duplicate-invite criterion; deferred with invites (S1) — rules.md > BR10.1–BR10.5"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "N/A",
+      "target": "the read-only Team screen for a member is U5's surface; the API refusal it relies on is BR10.2 — rules.md > BR10.1–BR10.5"
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "N/A",
+      "target": "an admin seeing the invite form and Run analysis is U5's surface; the capability is BR10.2 — rules.md > BR10.1–BR10.5"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "N/A",
+      "target": "a member reading dashboards, feedback and reports is U1's and U5's; this Unit adds no read path — rules.md > BR10.1–BR10.5"
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "OK",
+      "target": "rules.md > BR10.5 and functional-spec.md > Data this Unit touches: every read is workspace-scoped"
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "OK",
+      "target": "rules.md > BR10.6 and BR10.9: both routes resolve the session before the role gate"
+    },
+    {
+      "id": "AC4.2.3",
+      "status": "OK",
+      "target": "rules.md > BR10.5: a membership or workspace outside the caller's workspace answers 404, never 403"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "N/A",
+      "target": "this Unit makes no provider call, so it has no provider failure to surface"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "rules.md > BR10.7 and BR10.8: the export writes the chosen columns, nothing else"
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "rules.md > BR10.9: the only input is the slug the caller already knows"
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "rules.md > BR10.9: every refusal names the field and echoes no value"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "N/A",
+      "target": "the accessibility baseline is U5's and the coverage floor is Build and Test's"
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "rules.md > BR7.2, called through BR10.2: the role refusal is U1 assert_role, never re-decided"
+    },
+    {
+      "id": "BR7.3",
+      "status": "OK",
+      "target": "rules.md > BR7.3, applied in BR10.5: a foreign membership or workspace is 404, never 403"
+    },
+    {
+      "id": "BR7.6",
+      "status": "OK",
+      "target": "rules.md > BR7.6, relied on by BR10.5: every read goes through core/scope.py"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "S1",
+      "decision": "No invite in v1: FR1.3's invite capability is deferred; a workspace has one member, its owner",
+      "made_by": "the person",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "S2",
+      "decision": "The export's eight columns are id, text, submitted_at, rating, customer_name, source, category, sentiment",
+      "made_by": "the person",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "S3",
+      "decision": "Workspace deletion is implemented as C6 describes: owner only, confirmed by slug, one row, cascade, no event",
+      "made_by": "the person",
+      "date": "2026-11-29"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "X1",
+      "what": "The first revision of this file cited AC7.1.1, AC7.1.2, AC7.1.3, AC7.2.1, AC7.2.2 and AC7.2.3 — six ids that do not exist in stories.md. They are replaced by the four real criteria under US1.6 (AC1.6.1–AC1.6.4). Recorded because a fabricated id is worse than a missing one: it makes the record look complete.",
+      "from": "review-01 R-02"
+    },
+    {
+      "id": "X2",
+      "what": "AC1.3.1–AC1.3.9 and AC1.4.4 were mapped to role and membership rules. US1.3 is folder choice and US1.4 is what a run did; the role criteria are AC1.2.1–AC1.2.5, two of which are the invite story this Unit defers.",
+      "from": "review-02 R-16"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q1",
+      "question": "A 50,000-record export on a 512 MB instance: stream row by row, or buffer?",
+      "status": "Resolved in nfr-requirements (NFR11.18–NFR11.23: keyset pages of 200, streamed, 50,000-record ceiling, 413 past it)",
+      "target": "nfr-requirements/scalability-requirements.md"
+    },
+    {
+      "id": "Q2",
+      "question": "Where does a person land after deleting their only workspace?",
+      "status": "U5's surface; this Unit guarantees the next delete is refused (403 create_workspace once the membership has cascaded; BR10.11 amended)",
+      "target": "functional-spec.md > Open questions"
+    }
+  ]
+}

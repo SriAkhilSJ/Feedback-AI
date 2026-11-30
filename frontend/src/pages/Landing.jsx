@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -19,7 +19,7 @@ import {
   Building2,
   ArrowUpRight
 } from 'lucide-react';
-import Canvas3D from '../components/Canvas3D';
+const Canvas3D = lazy(() => import('../components/Canvas3D'));
 
 export default function Landing() {
   return (
@@ -36,20 +36,18 @@ export default function Landing() {
           </div>
           <div>
             <span className="font-bold text-white text-base tracking-tight block">AI Feedback Intelligence</span>
-            <span className="text-[10px] text-brand-400 font-semibold tracking-wider block">LUNETRON WEB SERVICES</span>
+            <span className="text-[10px] text-brand-400 font-semibold tracking-wider block">FEEDBACK AI</span>
           </div>
         </div>
 
         <div className="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-400">
           <a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a>
           <a href="#features" className="hover:text-white transition-colors">Platform Features</a>
-          <a href="#integrations" className="hover:text-white transition-colors">Data Ingestion</a>
-          <a href="#preview" className="hover:text-white transition-colors">Live Preview</a>
         </div>
 
         <div className="flex items-center gap-4">
           <Link
-            to="/login"
+            to="/signin"
             className="text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 transition-colors"
           >
             Sign In
@@ -69,7 +67,7 @@ export default function Landing() {
         <div className="lg:w-1/2 space-y-6 text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-950/80 border border-brand-800/60 text-brand-300 text-xs font-medium">
             <Sparkles className="w-3.5 h-3.5 text-brand-400 animate-pulse" />
-            <span>Internship Project for Lunetron Web Services</span>
+            <span>Customer feedback intelligence, end to end</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
@@ -80,7 +78,7 @@ export default function Landing() {
           </h1>
 
           <p className="text-base text-slate-400 max-w-xl leading-relaxed">
-            An AI-powered feedback intelligence platform that transforms multi-channel customer, student, and employee feedback into meaningful insights, detects critical issues, and recommends smarter actions.
+            Turn a folder of customer feedback into themes, sentiment-derived figures, ranked complaints and six sections you can hand to a client. One workspace, one run, one report.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -104,11 +102,11 @@ export default function Landing() {
           <div className="pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-left">
             <div>
               <div className="text-xl font-bold text-white">Multi-Source</div>
-              <div className="text-[11px] text-slate-500">CSV, Excel, URLs, Webhooks</div>
+              <div className="text-[11px] text-slate-500">A folder of CSV files</div>
             </div>
             <div>
               <div className="text-xl font-bold text-brand-400">pgvector RAG</div>
-              <div className="text-[11px] text-slate-500">Grounded AI Chatbot</div>
+              <div className="text-[11px] text-slate-500">A six-section PDF report</div>
             </div>
             <div>
               <div className="text-xl font-bold text-emerald-400">Supabase DB</div>
@@ -128,7 +126,9 @@ export default function Landing() {
               <span className="text-[10px] font-mono text-brand-400">3D R3F Core</span>
             </div>
             <div className="flex-1 w-full h-full">
-              <Canvas3D />
+              <Suspense fallback={null}>
+          <Canvas3D />
+        </Suspense>
             </div>
             <div className="text-center text-[10px] text-slate-500 py-1 border-t border-slate-800">
               Interactive 3D AI Core • Drag to Rotate Neural Graph
@@ -143,7 +143,7 @@ export default function Landing() {
           <span className="text-xs font-bold text-brand-400 uppercase tracking-wider">End-to-End Pipeline</span>
           <h2 className="text-3xl font-extrabold text-white mt-2">How AI Feedback Intelligence Works</h2>
           <p className="text-xs text-slate-400 mt-2">
-            From raw, unstructured multi-channel text to clustered issues and validated improvements.
+            From a folder of exported feedback to the two questions a business asks: what did they love, and what went wrong.
           </p>
         </div>
 
@@ -154,7 +154,7 @@ export default function Landing() {
             </div>
             <h3 className="text-sm font-bold text-white mb-2">Ingest Feedback</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Upload multiple CSV/Excel files (Sep, Oct, Nov cohorts), scrape public feedback URLs, or receive live webhook submissions.
+              Choose a folder of CSV exports, or share a public feedback link that collects submissions directly into the same workspace.
             </p>
           </div>
 
@@ -172,9 +172,9 @@ export default function Landing() {
             <div className="w-10 h-10 rounded-xl bg-purple-950 border border-purple-800/60 text-purple-400 flex items-center justify-center font-bold text-sm mb-4">
               03
             </div>
-            <h3 className="text-sm font-bold text-white mb-2">Cluster Repeated Issues</h3>
+            <h3 className="text-sm font-bold text-white mb-2">See both views at once</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Groups semantically similar complaints into trackable issues and assigns transparent priority scores (Critical, High, Medium, Low).
+              Every run ranks what customers complained about, with mention counts and mean intensity, next to what they loved — neither side is hidden by the other.
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export default function Landing() {
             <Building2 className="w-6 h-6 text-brand-400 mb-3" />
             <h3 className="text-sm font-bold text-white mb-2">Multi-Workspace Isolation</h3>
             <p className="text-xs text-slate-400">
-              Each organization (e.g. ABC College, XYZ Business) maintains completely isolated datasets, issues, and AI conversations via Supabase RLS.
+              Each workspace sees only its own records, themes and reports: every read is scoped to the signed-in session, and a member never sees another business.
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export default function Landing() {
 
           <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all">
             <Shield className="w-6 h-6 text-purple-400 mb-3" />
-            <h3 className="text-sm font-bold text-white mb-2">Transparent Priority Algorithm</h3>
+            <h3 className="text-sm font-bold text-white mb-2">Sentiment-derived, and it says so</h3>
             <p className="text-xs text-slate-400">
               No black-box mystery. Severity is transparently computed based on complaint frequency, negative polarity intensity, and severity.
             </p>
@@ -257,7 +257,6 @@ export default function Landing() {
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-brand-400" />
             <span className="font-semibold text-slate-300">AI Feedback Intelligence System</span>
-            <span>• Developed for Lunetron Web Services Internship</span>
           </div>
           <div>
             Built with React, Vite, Tailwind CSS, FastAPI, and Supabase PostgreSQL.

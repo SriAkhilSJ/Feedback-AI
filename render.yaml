@@ -23,3 +23,9 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      # The public feedback form. The salt is a secret (set in the dashboard); the
+      # trust flag is a value, and the route refuses to serve without either.
+      - key: PUBLIC_RATE_LIMIT_SALT
+        sync: false
+      - key: TRUST_PROXY_HEADERS
+        value: "1"

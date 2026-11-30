@@ -1,0 +1,525 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u3-team-and-data",
+  "upstream_ids": [
+    "FR1.3",
+    "FR1.4",
+    "FR7.1",
+    "FR7.2",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR9",
+    "BR10.1",
+    "BR10.2",
+    "BR10.3",
+    "BR10.4",
+    "BR10.5",
+    "BR10.6",
+    "BR10.7",
+    "BR10.8",
+    "BR10.9",
+    "BR10.10",
+    "BR10.11",
+    "C6",
+    "C7",
+    "AC1.6.1",
+    "AC1.6.2",
+    "AC1.6.3",
+    "AC1.6.4",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.3",
+    "AC1.2.4",
+    "AC1.2.5"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.3",
+      "status": "Deferred",
+      "target": "Deferred, partial: security-requirements.md > NFR-S2 (NFR11.7) enforces the matrix for a membership that exists (BR10.1); the invite half is deferred by the person's decision of 2026-11-29, so a v1 workspace has one member, its owner"
+    },
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S12 (NFR11.17) every statement is workspace-filtered, NFR-S4 (NFR11.9) a foreign row and no row are one answer; BR10.5"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S6 (NFR11.11), NFR-S7 (NFR11.12); scalability-requirements.md > NFR-SC1 (NFR11.18); reliability-requirements.md > NFR-RL5 (NFR11.28), NFR-RL6 (NFR11.29); BR10.7"
+    },
+    {
+      "id": "FR7.2",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL1 (NFR11.24), NFR-RL2 (NFR11.25), NFR-RL3 (NFR11.26), NFR-RL4 (NFR11.27); scalability-requirements.md > NFR-SC4 (NFR11.21); BR10.10"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S1 (NFR11.6): both routes answer 401 before any read, asserted with a query-counting double rather than leaning on NFR10.7 of u2-public-form; BR10.6"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S12 (NFR11.17) and NFR-S4 (NFR11.9): every select and delete carries the session's workspace, with the two named exemptions; scalability-requirements.md > NFR-SC4 (NFR11.21); BR10.5"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "N/A — NFR3 measures the dashboard's 5 s p95 render, which U1 serves and this Unit does not touch. The export's own wall-clock target is recorded separately and is explicitly not NFR3: performance-requirements.md > NFR-P3 (NFR11.3)"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S9 (NFR11.14) no personal data in a log line, NFR-S10 (NFR11.15) a refusal reflects nothing typed; observability-requirements.md > NFR-O3 (NFR11.34). The second clause ('only masked text leaves the system') bounds the analysis call, not a read surface — recorded clause by clause in security-requirements.md > NFR4, clause by clause"
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "N/A — keyboard operation, focus rings, contrast and colour-independence belong to U5's screens; this Unit serves JSON and a file and renders nothing. Owner: u5-web-client"
+    },
+    {
+      "id": "NFR6",
+      "status": "N/A",
+      "target": "N/A — NFR6 governs a failed analysis call and its retry, which U1 owns. The same principle ('never substitute plausible data') is applied to the export by NFR-RL5 (NFR11.28) and claimed as NFR-RL5, not as NFR6. Owner: u1-walking-slice"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "Every requirement in these six files names the test that proves it, and that suite is the Unit's contribution to the whole-repository 80% floor in project.md > Mandated; nothing here weakens the floor. Verified at Build and Test"
+    },
+    {
+      "id": "NFR8",
+      "status": "N/A",
+      "target": "N/A — 320-1440px layout is U5's surface and this Unit has no view. Owner: u5-web-client"
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O5 (NFR11.36): /health gains no field and no setting this Unit adds can make a route dead behind a healthy report; the query behind database_connected stays U1's check_database_connection"
+    },
+    {
+      "id": "BR10.1",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S2 (NFR11.7): the owner is the only role the delete admits, and the matrix that cannot demote them lives in assert_role"
+    },
+    {
+      "id": "BR10.2",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S2 (NFR11.7), NFR-S3 (NFR11.8)"
+    },
+    {
+      "id": "BR10.3",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S2 (NFR11.7): leave is the same matrix call, and the owner branch is the one asserted to be refused"
+    },
+    {
+      "id": "BR10.4",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S2 (NFR11.7) is the enforcement point the role change calls; the allowed-value rule itself is functional, needs no NFR, and is BR10.4 in rules.md"
+    },
+    {
+      "id": "BR10.5",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S4 (NFR11.9), NFR-S5 (NFR11.10): 404 never 403, and the same answer for an absent row"
+    },
+    {
+      "id": "BR10.6",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S2 (NFR11.7), NFR-S3 (NFR11.8); observability-requirements.md > NFR-O1 (NFR11.32)"
+    },
+    {
+      "id": "BR10.7",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S7 (NFR11.12); reliability-requirements.md > NFR-RL5 (NFR11.28), NFR-RL6 (NFR11.29)"
+    },
+    {
+      "id": "BR10.8",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S6 (NFR11.11); tech-stack-decisions.md > TS5 (NFR11.41)"
+    },
+    {
+      "id": "BR10.9",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL2 (NFR11.25), NFR-RL3 (NFR11.26); security-requirements.md > NFR-S10 (NFR11.15)"
+    },
+    {
+      "id": "BR10.10",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL1 (NFR11.24); scalability-requirements.md > NFR-SC4 (NFR11.21); tech-stack-decisions.md > TS6 (NFR11.42)"
+    },
+    {
+      "id": "BR10.11",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL3 (NFR11.26), NFR-RL4 (NFR11.27); observability-requirements.md > NFR-O2 (NFR11.33)"
+    },
+    {
+      "id": "C6",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL1 (NFR11.24) one statement, cascade, no event; tech-stack-decisions.md > TS6 (NFR11.42), TS7 (NFR11.43)"
+    },
+    {
+      "id": "C7",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S1 (NFR11.6): the membership and export reads this Unit serves are session-resolved and role-checked before they touch a row"
+    },
+    {
+      "id": "AC1.6.1",
+      "status": "OK",
+      "target": "performance-requirements.md > the export's shape; security-requirements.md > the eight columns and the neutraliser (owner or admin only)"
+    },
+    {
+      "id": "AC1.6.2",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL1 and NFR-RL2 (one delete, the cascade, the failed delete)"
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S1–NFR-S3 (a member is refused export and delete)"
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S3 (an admin's delete is refused with a visible message)"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "Deferred",
+      "target": "US1.2's invite criterion; the invite capability is deferred (S1), so the admin role it creates is unreachable in v1 — security-requirements.md > NFR-S1–NFR-S3"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "Deferred",
+      "target": "US1.2's duplicate-invite criterion; deferred with invites (S1) — security-requirements.md > NFR-S1–NFR-S3"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "N/A",
+      "target": "the read-only Team screen for a member is U5's surface; the API refusal it relies on is BR10.2 — security-requirements.md > NFR-S1–NFR-S3"
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "N/A",
+      "target": "an admin seeing the invite form and Run analysis is U5's surface; the capability is BR10.2 — security-requirements.md > NFR-S1–NFR-S3"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "N/A",
+      "target": "a member reading dashboards, feedback and reports is U1's and U5's; this Unit adds no read path — security-requirements.md > NFR-S1–NFR-S3"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "NFR-P1",
+      "file": "performance-requirements.md",
+      "kind": "performance"
+    },
+    {
+      "id": "NFR-P2",
+      "file": "performance-requirements.md",
+      "kind": "performance"
+    },
+    {
+      "id": "NFR-P3",
+      "file": "performance-requirements.md",
+      "kind": "performance"
+    },
+    {
+      "id": "NFR-P4",
+      "file": "performance-requirements.md",
+      "kind": "performance"
+    },
+    {
+      "id": "NFR-P5",
+      "file": "performance-requirements.md",
+      "kind": "performance"
+    },
+    {
+      "id": "NFR-S1",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S2",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S3",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S4",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S5",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S6",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S7",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S8",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S9",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S10",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S11",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-S12",
+      "file": "security-requirements.md",
+      "kind": "security"
+    },
+    {
+      "id": "NFR-SC1",
+      "file": "scalability-requirements.md",
+      "kind": "scalability"
+    },
+    {
+      "id": "NFR-SC2",
+      "file": "scalability-requirements.md",
+      "kind": "scalability"
+    },
+    {
+      "id": "NFR-SC3",
+      "file": "scalability-requirements.md",
+      "kind": "scalability"
+    },
+    {
+      "id": "NFR-SC4",
+      "file": "scalability-requirements.md",
+      "kind": "scalability"
+    },
+    {
+      "id": "NFR-SC5",
+      "file": "scalability-requirements.md",
+      "kind": "scalability"
+    },
+    {
+      "id": "NFR-SC6",
+      "file": "scalability-requirements.md",
+      "kind": "scalability"
+    },
+    {
+      "id": "NFR-RL1",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-RL2",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-RL3",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-RL4",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-RL5",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-RL6",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-RL7",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-RL8",
+      "file": "reliability-requirements.md",
+      "kind": "reliability"
+    },
+    {
+      "id": "NFR-O1",
+      "file": "observability-requirements.md",
+      "kind": "observability"
+    },
+    {
+      "id": "NFR-O2",
+      "file": "observability-requirements.md",
+      "kind": "observability"
+    },
+    {
+      "id": "NFR-O3",
+      "file": "observability-requirements.md",
+      "kind": "observability"
+    },
+    {
+      "id": "NFR-O4",
+      "file": "observability-requirements.md",
+      "kind": "observability"
+    },
+    {
+      "id": "NFR-O5",
+      "file": "observability-requirements.md",
+      "kind": "observability"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "TS1",
+      "file": "tech-stack-decisions.md",
+      "decision": "The CSV streams through StreamingResponse over a page generator; it is never buffered whole and never stored"
+    },
+    {
+      "id": "TS2",
+      "file": "tech-stack-decisions.md",
+      "decision": "EXPORT_PAGE_ROWS = 200, matching the 200-id budget the repository already uses for an in_ filter"
+    },
+    {
+      "id": "TS3",
+      "file": "tech-stack-decisions.md",
+      "decision": "Keyset pagination on a total order (id ASC), not OFFSET; the PostgREST or-grammar encoding hazard and the OFFSET fallback are named"
+    },
+    {
+      "id": "TS4",
+      "file": "tech-stack-decisions.md",
+      "decision": "The stdlib csv module, one buffer per page, one BOM at the head of the file rather than per page"
+    },
+    {
+      "id": "TS5",
+      "file": "tech-stack-decisions.md",
+      "decision": "One neutraliser, moved to app/core/csv_safety.py and re-exported from services/public_form.py so U2's call sites are unchanged"
+    },
+    {
+      "id": "TS6",
+      "file": "tech-stack-decisions.md",
+      "decision": "Migration 006: nine indexes — five workspace_id cascade indexes, three per-record parent-key indexes (theme_mentions(feedback_id) above all), and the export's composite ordering index. Additive, idempotent, correctness-independent"
+    },
+    {
+      "id": "TS7",
+      "file": "tech-stack-decisions.md",
+      "decision": "The delete's 404 comes from the pre-read the confirmation needs, never from postgrest-py's returning=representation default"
+    },
+    {
+      "id": "TS8",
+      "file": "tech-stack-decisions.md",
+      "decision": "No new dependency: stdlib csv, io and datetime; requirements.txt is unchanged"
+    },
+    {
+      "id": "TS9",
+      "file": "tech-stack-decisions.md",
+      "decision": "EXPORT_PAGE_ROWS (200) and EXPORT_MAX_RECORDS (50000) join the named thresholds in config.py, both with working defaults"
+    },
+    {
+      "id": "TS10",
+      "file": "tech-stack-decisions.md",
+      "decision": "The size refusal is 413 export_too_large on the existing AppError envelope, not invalid_input and not 409"
+    },
+    {
+      "id": "A1",
+      "file": "scalability-requirements.md",
+      "decision": "Amendment to functional-spec.md > WF7: one failure path is added by this stage — over EXPORT_MAX_RECORDS the route answers 413 before the first byte. Recorded here rather than appearing in the code as a surprise"
+    },
+    {
+      "id": "A2",
+      "file": "security-requirements.md",
+      "decision": "U2's carried dependency D5 assigned CSV neutralisation to u4-reports; for the per-record export this Unit owns it (NFR-S6), and U4 keeps it for the report CSV"
+    },
+    {
+      "id": "A3",
+      "file": "security-requirements.md",
+      "decision": "unit-of-work.md:42 describes deletion cascading through a WorkspaceDeleted event; it is one statement and the database cascade, as C6 settles (NFR-RL1)"
+    },
+    {
+      "id": "A4",
+      "file": "security-requirements.md",
+      "decision": "unit-of-work.md:81 says U3's export calls U4's export contract; it is composed here and the permission is U1's assert_role (NFR-S2)"
+    }
+  ],
+  "carried_dependencies": [
+    {
+      "id": "D6",
+      "owner": "u4-reports",
+      "requirement": "A reports table must declare workspace_id REFERENCES public.workspaces(id) ON DELETE CASCADE, or a report outlives the workspace it describes and BR10.10's 'nothing left orphaned' is false. No reports table exists in backend/database today (grep for public.reports returns nothing), and C6 lists Report among the cascades",
+      "status": "Open"
+    },
+    {
+      "id": "D7",
+      "owner": "u5-web-client",
+      "requirement": "Render the 413 export_too_large refusal (the count and the limit are in the message) and show the export control only to owner and admin; do not retry a 413, and do not offer a partial download after one",
+      "status": "Open"
+    },
+    {
+      "id": "D8",
+      "owner": "u1-walking-slice",
+      "requirement": "GET /api/feedback selects the workspace's records with no limit and sorts in Python (backend/app/services/dashboard.py:168-222), so at tens of thousands of records it either truncates at the project's PostgREST max-rows ceiling or holds the workspace's text in memory. The person reaches the Export button through that screen; the export does not depend on it, but the screen may not get them there",
+      "status": "Open, recorded not fixed"
+    },
+    {
+      "id": "D9",
+      "owner": "whoever applies migrations",
+      "requirement": "Migration 006_export_and_cascade_indexes.sql is applied by hand in the Supabase SQL editor, before or after this Unit's code ships — correctness never depends on it, only NFR-P5's 5 s and the lock time of a large delete",
+      "status": "Open"
+    }
+  ],
+  "resolved_questions": [
+    {
+      "id": "Q1",
+      "question": "A 50,000-record export on a 512 MB instance: stream row by row, or buffer?",
+      "status": "Answered",
+      "answer": "Stream, 200 records per page: scalability-requirements.md > NFR-SC1 (NFR11.18), NFR-SC2 (NFR11.19); performance-requirements.md > NFR-P1 (NFR11.1); tech-stack-decisions.md > TS1-TS4"
+    },
+    {
+      "id": "Q2",
+      "question": "Where does a person land after deleting their only workspace?",
+      "status": "Unchanged",
+      "answer": "U5's surface; this Unit guarantees the API answers the session's own refusal afterwards (reliability-requirements.md > What this Unit does not promise)"
+    }
+  ],
+  "reverse": [],
+  "corrections": [
+    {
+      "id": "X1",
+      "what": "The first revision cited AC7.1.1–AC7.1.3 and AC7.2.1–AC7.2.3, which do not exist in stories.md, and omitted AC1.6.1–AC1.6.4, which do. Replaced.",
+      "from": "review-01 R-01"
+    },
+    {
+      "id": "X2",
+      "what": "AC1.3.1–AC1.3.9 and AC1.4.4 were mapped to role and membership rules. US1.3 is folder choice and US1.4 is what a run did; the role criteria are AC1.2.1–AC1.2.5, two of which are the invite story this Unit defers.",
+      "from": "review-02 R-16"
+    }
+  ]
+}

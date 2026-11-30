@@ -1,0 +1,569 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u5-web-client",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR1.3",
+    "FR1.4",
+    "FR2.7",
+    "FR4.6",
+    "FR5.1",
+    "FR5.4",
+    "FR6.1",
+    "FR6.2",
+    "FR7.1",
+    "FR7.2",
+    "FR8.1",
+    "FR8.2",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR9",
+    "AC1.1.1",
+    "AC1.2.3",
+    "AC1.2.5",
+    "AC1.3.5",
+    "AC1.6.3",
+    "AC1.6.4",
+    "AC2.4.3",
+    "AC2.5.1",
+    "AC2.5.4",
+    "AC3.1.1",
+    "AC3.1.4",
+    "AC4.2.2",
+    "AC4.5.1",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C9",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR13.5",
+    "NFR13.6",
+    "NFR13.7",
+    "NFR13.8",
+    "NFR13.9",
+    "NFR13.10",
+    "NFR13.11",
+    "NFR13.12",
+    "NFR13.13",
+    "NFR13.14",
+    "NFR13.15",
+    "NFR13.16",
+    "NFR13.17",
+    "NFR13.18",
+    "NFR13.19",
+    "NFR13.20",
+    "NFR13.21",
+    "NFR13.22",
+    "NFR13.23",
+    "NFR13.24",
+    "NFR13.25",
+    "NFR13.26",
+    "NFR13.27",
+    "NFR13.28",
+    "NFR13.29",
+    "NFR13.30",
+    "NFR13.31",
+    "NFR13.32",
+    "NFR13.33",
+    "NFR13.34",
+    "NFR13.35",
+    "NFR13.36",
+    "NFR13.37",
+    "NFR13.38",
+    "NFR13.39",
+    "NFR13.40",
+    "NFR13.41",
+    "NFR13.42",
+    "NFR13.43",
+    "NFR13.44",
+    "NFR7",
+    "NFR8",
+    "NFR13.45",
+    "NFR13.46"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR1.2",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR1.3",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR1.4",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR2.7",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR4.6",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR5.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR5.4",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR6.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR6.2",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR7.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR7.2",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR8.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "FR8.2",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR2",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR4",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR6",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR9",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC1.1.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC1.3.5",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC2.4.3",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC2.5.4",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "C1",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "C2",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "C3",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "C4",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "C9",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.6",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.8",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.9",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.10",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.11",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.12",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.13",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.14",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.15",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.16",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.17",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.18",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.19",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.20",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.21",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.22",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.23",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.24",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.25",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.26",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.27",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.28",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.29",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.30",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.31",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.32",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.33",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.34",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.35",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.36",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.37",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.38",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.39",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.40",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.41",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.42",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.43",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.44",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR7",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR8",
+      "status": "N/A",
+      "target": "functional-spec.md > unchanged by what is deployed: this Unit is static files on the CDN"
+    },
+    {
+      "id": "NFR13.45",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    },
+    {
+      "id": "NFR13.46",
+      "status": "OK",
+      "target": "infrastructure-specification.md > the deployable, the configuration, and the build the gate runs"
+    }
+  ],
+  "deployables": [
+    {
+      "id": "spa",
+      "target": "Vercel",
+      "change": "the whole app; static output from frontend/dist"
+    },
+    {
+      "id": "api",
+      "target": "Render",
+      "change": "none"
+    },
+    {
+      "id": "data",
+      "target": "Supabase",
+      "change": "none"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "what": "oxlint and vite build, as before"
+    },
+    {
+      "id": "G2",
+      "what": "vitest with @vitest/coverage-v8 at 80% lines and functions — new"
+    },
+    {
+      "id": "G3",
+      "what": "the per-chunk gzip budget — new"
+    },
+    {
+      "id": "G4",
+      "what": "the backend suite and its 80% floor, unchanged"
+    },
+    {
+      "id": "G5",
+      "what": "the post-deploy walkthrough: landing, dashboard, report, 320 px, keyboard"
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u4-reports",
+  "upstream_ids": [
+    "FR6.1",
+    "FR6.2",
+    "FR4.6",
+    "BR11.1",
+    "BR11.2",
+    "BR11.3",
+    "BR11.4",
+    "BR11.5",
+    "BR11.6",
+    "BR11.7",
+    "BR11.8",
+    "BR11.9",
+    "BR11.10",
+    "BR11.11",
+    "BR11.12",
+    "BR11.13",
+    "BR11.14",
+    "BR11.15",
+    "BR11.16",
+    "BR11.17",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR6",
+    "NFR9",
+    "C4",
+    "C7",
+    "NFR12.1",
+    "NFR12.2",
+    "NFR12.3",
+    "NFR12.4",
+    "NFR12.5",
+    "NFR12.6",
+    "NFR12.7",
+    "NFR12.8",
+    "NFR12.9",
+    "NFR12.10",
+    "NFR12.11",
+    "NFR12.12",
+    "NFR12.13",
+    "NFR12.14",
+    "NFR12.15",
+    "NFR12.16",
+    "NFR12.17",
+    "NFR12.18",
+    "NFR12.19",
+    "NFR12.20",
+    "NFR12.21",
+    "NFR12.22",
+    "NFR12.23",
+    "NFR12.24",
+    "NFR12.25",
+    "NFR12.26",
+    "NFR12.27",
+    "NFR12.28",
+    "NFR12.29",
+    "NFR12.30",
+    "NFR12.31",
+    "NFR12.32",
+    "NFR12.33",
+    "NFR12.34",
+    "NFR12.35",
+    "NFR12.36",
+    "NFR12.37",
+    "NFR12.38",
+    "NFR12.39",
+    "NFR12.40",
+    "NFR12.41",
+    "NFR12.42",
+    "NFR12.43",
+    "NFR12.44",
+    "NFR12.45",
+    "NFR5",
+    "NFR7",
+    "NFR8"
+  ],
+  "coverage": [
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P1 and NFR-P2; security-requirements.md > NFR-S3: the six sections, composed in the request, with no record text"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P4; tech-stack-decisions.md > TS-U4-3: the CSV is streamed row by row and carries the same facts"
+    },
+    {
+      "id": "FR4.6",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC2: no top-N cut and no truncation, whatever the theme count"
+    },
+    {
+      "id": "BR11.1",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S1 and NFR-S2: the session resolves first, and the role set is a call, not a default"
+    },
+    {
+      "id": "BR11.2",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL1: one dashboard read decides both the document and the 409"
+    },
+    {
+      "id": "BR11.3",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL2: absence is never rendered as a measurement"
+    },
+    {
+      "id": "BR11.4",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P1: composed in the request, never stored"
+    },
+    {
+      "id": "BR11.5",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S3: no record text, name, email or address in either document"
+    },
+    {
+      "id": "BR11.6",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-9: the derivation sentences are this Unit's constants quoting metrics.py"
+    },
+    {
+      "id": "BR11.7",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL2: a null figure prints n/a, never zero"
+    },
+    {
+      "id": "BR11.8",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-4: one composed fact list feeds both formats"
+    },
+    {
+      "id": "BR11.9",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC2: every item printed, in the read's order"
+    },
+    {
+      "id": "BR11.10",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S6: distinct names, types and headers, with a filename pattern asserted"
+    },
+    {
+      "id": "BR11.11",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S5 and tech-stack-decisions.md > TS-U4-5: formula neutralisation is imported from core/csv_safety"
+    },
+    {
+      "id": "BR11.12",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL3: the three empty cases of section 6 are distinguishable"
+    },
+    {
+      "id": "BR11.13",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O2: a substitution names a section and a count, never a character"
+    },
+    {
+      "id": "BR11.14",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL4 and NFR-RL7: a failed render is a named 500; a database failure is a 503"
+    },
+    {
+      "id": "BR11.15",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S6: the filename and the document text both identify the run"
+    },
+    {
+      "id": "BR11.16",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S5 and tech-stack-decisions.md > TS-U4-2: every string is escaped once before a Paragraph"
+    },
+    {
+      "id": "BR11.17",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P1: figures print at their source precision through one formatter"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S1: the session is resolved before any read"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S9: every statement carries the session's workspace"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P1: 10 s p95 for a 1,500-record run, inherited from PR-7"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S7: no personal data in a log line, the substitution counter included"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL4 and NFR-RL7: a named failure, never a partial document"
+    },
+    {
+      "id": "NFR9",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O5: /health gains no field, because no setting can make this route dead"
+    },
+    {
+      "id": "C4",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-6: one route with a format enum, which is what makes the 422 real"
+    },
+    {
+      "id": "C7",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-8: the dashboard read is consumed as it is; this Unit adds no field to it"
+    },
+    {
+      "id": "NFR12.1",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P1: p95 <= 10 s at 1,500 records, asserted in shape and deferred in wall clock"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P2: peak < 64 MB for a 500-theme document"
+    },
+    {
+      "id": "NFR12.3",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P3: one count read and two one-row date reads, no unbounded select"
+    },
+    {
+      "id": "NFR12.4",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P4: the CSV streams, peak < 32 MB"
+    },
+    {
+      "id": "NFR12.5",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P5: composition <= 50 ms with a 10x regression guard"
+    },
+    {
+      "id": "NFR12.6",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P6: no retry, no sleep, a 60 s client timeout"
+    },
+    {
+      "id": "NFR12.7",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S1: 401 before any read, asserted with a recording double"
+    },
+    {
+      "id": "NFR12.8",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S2: assert_role with the three roles, and a test of the call site"
+    },
+    {
+      "id": "NFR12.9",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S3: an email-as-text fixture appears in neither file"
+    },
+    {
+      "id": "NFR12.10",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S4: the 403 body is three keys, no id and no @, on every refused path"
+    },
+    {
+      "id": "NFR12.11",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S5: one corpus for both formats, and no &amp; in the CSV"
+    },
+    {
+      "id": "NFR12.12",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S6: a hostile workspace name cannot split a header; nosniff and no-store asserted"
+    },
+    {
+      "id": "NFR12.13",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S7: no marker, name or token in any captured log line"
+    },
+    {
+      "id": "NFR12.14",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S8 and reliability-requirements.md > NFR-RL4: a failed render is refused, never a file"
+    },
+    {
+      "id": "NFR12.15",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S9: no writes, every read scoped, exemptions counted"
+    },
+    {
+      "id": "NFR12.16",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL1: the run is resolved once and names both the status and the content"
+    },
+    {
+      "id": "NFR12.17",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL2: three payloads, exact strings, never 0 for not-measured"
+    },
+    {
+      "id": "NFR12.18",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL3: the three sentences of section 6"
+    },
+    {
+      "id": "NFR12.19",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL4: the PDF is composed before the response; a streamed CSV failure is logged as reason=stream"
+    },
+    {
+      "id": "NFR12.20",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL5: nothing stored, asserted by a double whose writes raise"
+    },
+    {
+      "id": "NFR12.21",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL6: no state survives the request"
+    },
+    {
+      "id": "NFR12.22",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL7: a failing dashboard read is 503, a failing metadata read prints n/a and still answers 200, a raising renderer is 500"
+    },
+    {
+      "id": "NFR12.23",
+      "status": "OK",
+      "target": "reliability-requirements.md > NFR-RL8: composing twice from one fixture yields equal fact lists"
+    },
+    {
+      "id": "NFR12.24",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC1: the document follows the theme count, not the record count"
+    },
+    {
+      "id": "NFR12.25",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC2: no top-N cut"
+    },
+    {
+      "id": "NFR12.26",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC3: the extreme is named with its mitigation"
+    },
+    {
+      "id": "NFR12.27",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC4: no lock, no queue, no job"
+    },
+    {
+      "id": "NFR12.28",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC5: three bounded reads at any size"
+    },
+    {
+      "id": "NFR12.29",
+      "status": "OK",
+      "target": "scalability-requirements.md > NFR-SC6: the two shapes that would raise the ceiling are named"
+    },
+    {
+      "id": "NFR12.30",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O1: one line per outcome in the fixed shape"
+    },
+    {
+      "id": "NFR12.31",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O2: the substitution line names a section and a count"
+    },
+    {
+      "id": "NFR12.32",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O3: reason carries a fixed token or the exception type"
+    },
+    {
+      "id": "NFR12.33",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O4: the fixed, greppable vocabulary"
+    },
+    {
+      "id": "NFR12.34",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O5: log fields only, /health unchanged"
+    },
+    {
+      "id": "NFR12.35",
+      "status": "OK",
+      "target": "observability-requirements.md > NFR-O6: the operator's question list is the acceptance test"
+    },
+    {
+      "id": "NFR12.36",
+      "status": "Deferred",
+      "target": "tech-stack-decisions.md > TS-U4-1: reportlab chosen; the render itself is built in code generation, so the decision is stated and not yet exercised"
+    },
+    {
+      "id": "NFR12.37",
+      "status": "Deferred",
+      "target": "tech-stack-decisions.md > TS-U4-2: the escaper is designed here and built in code generation"
+    },
+    {
+      "id": "NFR12.38",
+      "status": "Deferred",
+      "target": "tech-stack-decisions.md > TS-U4-3: the csv writer choice, exercised in code generation"
+    },
+    {
+      "id": "NFR12.39",
+      "status": "Deferred",
+      "target": "tech-stack-decisions.md > TS-U4-4: one fact list, two renderers, implemented in code generation"
+    },
+    {
+      "id": "NFR12.40",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-5: neutralise_for_export is imported from core/csv_safety, which already exists"
+    },
+    {
+      "id": "NFR12.41",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-6: one route with a format enum, matching C4"
+    },
+    {
+      "id": "NFR12.42",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-7: no dependency added; reportlab is already pinned"
+    },
+    {
+      "id": "NFR12.43",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-8: scope's count passthrough and two one-row reads, both already supported"
+    },
+    {
+      "id": "NFR12.44",
+      "status": "Deferred",
+      "target": "tech-stack-decisions.md > TS-U4-9: the derivation constants and their drift test are written in code generation"
+    },
+    {
+      "id": "NFR12.45",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-10: no configuration surface added; THEME_MIN_MENTIONS is read from the existing settings"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "security-requirements.md > NFR-S6 and functional-spec.md Layout: headings in order, a repeated table header, legible in greyscale"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "performance-requirements.md > NFR-P1: the only latency target this Unit owns; NFR-P3 to NFR-P6 are its bounds"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "tech-stack-decisions.md > TS-U4-4: one composer, one fact list, two renderers"
+    }
+  ],
+  "tests": {
+    "passed": 0,
+    "note": "NFR Requirements defines targets; no U4 code exists yet, so no test from this stage can pass. The suite's current state is 264 passed, 8 skipped (U1-U3)."
+  }
+}

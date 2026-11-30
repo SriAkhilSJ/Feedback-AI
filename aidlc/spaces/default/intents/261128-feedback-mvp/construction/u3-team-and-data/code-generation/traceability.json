@@ -1,0 +1,680 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-team-and-data",
+  "upstream_ids": [
+    "FR1.3",
+    "FR1.4",
+    "FR7.1",
+    "FR7.2",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.3",
+    "AC1.2.4",
+    "AC1.2.5",
+    "AC1.6.1",
+    "AC1.6.2",
+    "AC1.6.3",
+    "AC1.6.4",
+    "AC4.2.1",
+    "AC4.2.2",
+    "AC4.2.3",
+    "AC4.3.1",
+    "AC4.3.2",
+    "AC4.3.3",
+    "AC4.3.4",
+    "AC4.5.1",
+    "BR7.2",
+    "BR7.3",
+    "BR7.6",
+    "BR10.1",
+    "BR10.2",
+    "BR10.3",
+    "BR10.4",
+    "BR10.5",
+    "BR10.6",
+    "BR10.7",
+    "BR10.8",
+    "BR10.9",
+    "BR10.10",
+    "BR10.11",
+    "NFR10.7",
+    "NFR10.22",
+    "NFR10.25",
+    "NFR10.34",
+    "NFR11.1",
+    "NFR11.2",
+    "NFR11.3",
+    "NFR11.4",
+    "NFR11.5",
+    "NFR11.6",
+    "NFR11.7",
+    "NFR11.8",
+    "NFR11.9",
+    "NFR11.10",
+    "NFR11.11",
+    "NFR11.12",
+    "NFR11.13",
+    "NFR11.14",
+    "NFR11.15",
+    "NFR11.16",
+    "NFR11.17",
+    "NFR11.18",
+    "NFR11.19",
+    "NFR11.20",
+    "NFR11.21",
+    "NFR11.22",
+    "NFR11.23",
+    "NFR11.24",
+    "NFR11.25",
+    "NFR11.26",
+    "NFR11.27",
+    "NFR11.28",
+    "NFR11.29",
+    "NFR11.30",
+    "NFR11.31",
+    "NFR11.32",
+    "NFR11.33",
+    "NFR11.34",
+    "NFR11.35",
+    "NFR11.36",
+    "NFR11.37",
+    "NFR11.38",
+    "NFR11.39",
+    "NFR11.40",
+    "NFR11.41",
+    "NFR11.42",
+    "NFR11.43",
+    "NFR11.44",
+    "NFR11.45",
+    "NFR11.46",
+    "C6",
+    "C7"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.3",
+      "status": "Deferred",
+      "target": "backend/app/routes/members.py > the role matrix and the owner rules are built and tested; the invite flow is out of v1 by the person's decision of 2026-11-29, so no reachable flow creates a second member"
+    },
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "backend/app/routes/members.py",
+      "note": "backend/app/routes/members.py > every membership read goes through scope(); a foreign membership is 404"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > stream_records; backend/app/routes/records.py > export_records"
+    },
+    {
+      "id": "FR7.2",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > delete_workspace, owner plus ?confirm=<slug>, cascade doing the rest"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "Deferred",
+      "target": "backend/app/routes/members.py > invite as admin is out of v1 with FR1.3"
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "Deferred",
+      "target": "backend/app/routes/members.py > a duplicate invite is out of v1 with FR1.3"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "OK",
+      "target": "backend/tests/test_members.py",
+      "note": "backend/tests/test_members.py > test_a_member_may_read_the_list, test_a_member_may_not_change_a_role, test_a_member_may_not_remove_anyone"
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "N/A",
+      "target": "backend/app/routes/members.py > the invite form is deferred; Run analysis is U1's route and U5's control"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "N/A",
+      "target": "backend/app/routes/records.py > this Unit adds no read gate; a member still reads the workspace's data through U1's routes"
+    },
+    {
+      "id": "AC1.6.1",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_owner_downloads_with_the_session_slug_as_the_filename, test_the_analysis_of_the_last_completed_run_fills_the_last_two_columns"
+    },
+    {
+      "id": "AC1.6.2",
+      "status": "OK",
+      "target": "backend/tests/test_contract.py",
+      "note": "backend/tests/test_contract.py > test_the_owner_can_delete_their_workspace, test_a_second_delete_finds_no_workspace_left"
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_a_member_is_refused_before_a_byte_is_written; the UI half is U5's"
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "OK",
+      "target": "backend/tests/test_contract.py",
+      "note": "backend/tests/test_contract.py > test_an_admin_is_logged_as_denied_and_leaves_the_workspace_alone; the UI half is U5's"
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_every_statement_this_route_issues_is_workspace_scoped, test_both_routes_together_issue_exactly_two_unscoped_statements"
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_no_session_is_refused; backend/tests/test_contract.py > test_a_delete_with_no_session_is_401"
+    },
+    {
+      "id": "AC4.2.3",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_an_absent_member_and_a_foreign_member_answer_identically"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "N/A",
+      "target": "backend/app/services/records_export.py > this Unit makes no provider call, so it has no provider failure to surface"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_no_personal_data_reaches_a_log_line; backend/tests/test_contract.py > test_the_confirmation_refusal_echoes_nothing_and_logs_nothing"
+    },
+    {
+      "id": "AC4.3.3",
+      "status": "OK",
+      "target": "backend/app/routes/records.py",
+      "note": "backend/app/routes/records.py > the export's URL is a constant; the only input is ?confirm, which is the workspace's own slug"
+    },
+    {
+      "id": "AC4.3.4",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_refusal_body_names_roles_and_no_identifier"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "N/A",
+      "target": "backend/app/routes/records.py > the accessibility baseline is U5's; the whole-repository coverage floor is Build and Test's"
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "backend/app/core/session.py",
+      "note": "backend/app/core/session.py > assert_role is called at every route in this Unit, never re-decided"
+    },
+    {
+      "id": "BR7.3",
+      "status": "OK",
+      "target": "backend/app/core/scope.py",
+      "note": "backend/app/core/scope.py > scope() is the only filter; a foreign row is 404 through not_found"
+    },
+    {
+      "id": "BR7.6",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_both_routes_together_issue_exactly_two_unscoped_statements"
+    },
+    {
+      "id": "BR10.1",
+      "status": "OK",
+      "target": "backend/app/routes/members.py",
+      "note": "backend/app/routes/members.py > _refuse_the_owner, called on change, removal and leave"
+    },
+    {
+      "id": "BR10.2",
+      "status": "OK",
+      "target": "backend/app/routes/members.py",
+      "note": "backend/app/routes/members.py > assert_role with owner and admin on change and removal; a member reads only"
+    },
+    {
+      "id": "BR10.3",
+      "status": "OK",
+      "target": "backend/app/routes/members.py",
+      "note": "backend/app/routes/members.py > leave_workspace; the owner is refused"
+    },
+    {
+      "id": "BR10.4",
+      "status": "OK",
+      "target": "backend/app/routes/members.py",
+      "note": "backend/app/routes/members.py > ASSIGNABLE_ROLES"
+    },
+    {
+      "id": "BR10.5",
+      "status": "OK",
+      "target": "backend/app/routes/members.py",
+      "note": "backend/app/routes/members.py > _membership uses scope(); a foreign id and an invented id answer the same 404"
+    },
+    {
+      "id": "BR10.6",
+      "status": "OK",
+      "target": "backend/app/routes/records.py",
+      "note": "backend/app/routes/records.py > assert_role with owner and admin, action 'export the records'"
+    },
+    {
+      "id": "BR10.7",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > COLUMNS and the empty analysis cells"
+    },
+    {
+      "id": "BR10.8",
+      "status": "OK",
+      "target": "backend/app/core/csv_safety.py",
+      "note": "backend/app/core/csv_safety.py > neutralise_for_export, applied to every cell"
+    },
+    {
+      "id": "BR10.9",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > delete_workspace: owner, session workspace, slug, then one statement"
+    },
+    {
+      "id": "BR10.10",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > one DELETE on workspaces; migration 001's ON DELETE CASCADE and SET NULL legs are the rest"
+    },
+    {
+      "id": "BR10.11",
+      "status": "OK",
+      "target": "backend/tests/test_contract.py",
+      "note": "backend/tests/test_contract.py > test_a_second_delete_finds_no_workspace_left; amendment A5 records that the retry answers 403 create_workspace because the membership cascaded"
+    },
+    {
+      "id": "NFR10.7",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_no_session_is_refused; backend/tests/test_contract.py > test_a_delete_with_no_session_is_401"
+    },
+    {
+      "id": "NFR10.22",
+      "status": "N/A",
+      "target": "backend/app/services/records_export.py > the public ledger's sweep is U2's; this Unit adds no ledger"
+    },
+    {
+      "id": "NFR10.25",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > no job, no queue, no cache and no stored file added"
+    },
+    {
+      "id": "NFR10.34",
+      "status": "N/A",
+      "target": "backend/app/services/records_export.py > the ledger's bound is U2's; this Unit writes nothing there"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_every_page_read_asks_for_at_most_the_page_size, test_peak_memory_does_not_follow_the_record_count"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "Deferred",
+      "target": "backend/app/services/records_export.py > the 25 ms per-page benchmark and its regression guard are not written"
+    },
+    {
+      "id": "NFR11.3",
+      "status": "Deferred",
+      "target": "backend/app/services/records_export.py > whole-file p95 is not measured: no seeded test database and no deployed timing harness"
+    },
+    {
+      "id": "NFR11.4",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_count_is_one_read_with_no_row_body, test_a_refusal_reads_no_records, test_a_count_the_driver_cannot_report_is_503; the latency half is deferred with NFR11.3"
+    },
+    {
+      "id": "NFR11.5",
+      "status": "Deferred",
+      "target": "backend/database/migrations/006_export_and_cascade_indexes.sql > the indexes are applied and confirmed in pg_indexes; the 5 s delete-at-volume figure is not measured"
+    },
+    {
+      "id": "NFR11.6",
+      "status": "OK",
+      "target": "backend/app/routes/records.py",
+      "note": "backend/app/routes/records.py > the session resolves before any workspace read; backend/tests/test_contract.py > test_a_delete_with_no_session_is_401"
+    },
+    {
+      "id": "NFR11.7",
+      "status": "OK",
+      "target": "backend/app/core/session.py",
+      "note": "backend/app/core/session.py > assert_role decides every capability; no route in this Unit compares session.role, they read it only to write the role= field NFR-O1 and NFR-O2 require"
+    },
+    {
+      "id": "NFR11.8",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_refusal_body_names_roles_and_no_identifier"
+    },
+    {
+      "id": "NFR11.9",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_an_absent_member_and_a_foreign_member_answer_identically"
+    },
+    {
+      "id": "NFR11.10",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_role_check_runs_before_any_target_lookup"
+    },
+    {
+      "id": "NFR11.11",
+      "status": "Deferred",
+      "target": "backend/app/core/csv_safety.py > one definition, re-exported by backend/app/services/public_form.py; the automated corpus runs, the manual Excel and LibreOffice open is not done"
+    },
+    {
+      "id": "NFR11.12",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_header_is_the_eight_columns_in_order, test_the_email_column_is_never_exported"
+    },
+    {
+      "id": "NFR11.13",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_owner_downloads_with_the_session_slug_as_the_filename, test_a_hostile_slug_cannot_split_the_response_header"
+    },
+    {
+      "id": "NFR11.14",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_no_personal_data_reaches_a_log_line"
+    },
+    {
+      "id": "NFR11.15",
+      "status": "OK",
+      "target": "backend/tests/test_contract.py",
+      "note": "backend/tests/test_contract.py > test_the_confirmation_refusal_echoes_nothing_and_logs_nothing"
+    },
+    {
+      "id": "NFR11.16",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_the_export_writes_nothing"
+    },
+    {
+      "id": "NFR11.17",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_every_statement_this_route_issues_is_workspace_scoped, test_both_routes_together_issue_exactly_two_unscoped_statements"
+    },
+    {
+      "id": "NFR11.18",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > refuse_if_too_large; backend/tests/test_records_export.py > test_over_the_ceiling_is_413_and_no_csv"
+    },
+    {
+      "id": "NFR11.19",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_peak_memory_does_not_follow_the_record_count"
+    },
+    {
+      "id": "NFR11.20",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > count_records, one count=exact read with limit 1"
+    },
+    {
+      "id": "NFR11.21",
+      "status": "Deferred",
+      "target": "backend/database/migrations/006_export_and_cascade_indexes.sql > the nine indexes are applied and confirmed; no EXPLAIN plan is captured"
+    },
+    {
+      "id": "NFR11.22",
+      "status": "OK",
+      "target": "backend/app/routes/records.py",
+      "note": "backend/app/routes/records.py > no lock, no queue and no job: two exports are two page buffers"
+    },
+    {
+      "id": "NFR11.23",
+      "status": "OK",
+      "target": "backend/app/config.py",
+      "note": "backend/app/config.py > EXPORT_MAX_RECORDS is a deliberate knob; the two shapes that would raise it are named in scalability-requirements.md and neither is built"
+    },
+    {
+      "id": "NFR11.24",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > one DELETE; the cascade runs inside it"
+    },
+    {
+      "id": "NFR11.25",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > a database failure answers 503 database_unavailable and leaves the workspace; backend/tests/test_contract.py > test_a_database_failure_on_the_delete_is_503_and_keeps_the_workspace"
+    },
+    {
+      "id": "NFR11.26",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > 204 is answered only after the statement returns; a lost response surfaces as a refusal on retry"
+    },
+    {
+      "id": "NFR11.27",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > the 404 comes from the pre-read, never from what DELETE returned"
+    },
+    {
+      "id": "NFR11.28",
+      "status": "OK",
+      "target": "backend/tests/test_records_export.py",
+      "note": "backend/tests/test_records_export.py > test_no_completed_run_still_streams_with_two_empty_columns"
+    },
+    {
+      "id": "NFR11.29",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > the run id is read once before the first page and every analysis lookup is filtered to it"
+    },
+    {
+      "id": "NFR11.30",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > the loop ends on an empty page; an exception mid-stream is logged and re-raised"
+    },
+    {
+      "id": "NFR11.31",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > no stored file, no exports table, no tombstone and no job in this Unit's writes"
+    },
+    {
+      "id": "NFR11.32",
+      "status": "OK",
+      "target": "backend/app/routes/records.py",
+      "note": "backend/app/routes/records.py > one [export] line per outcome; backend/tests/test_records_export.py > test_the_stream_logs_one_line_with_rows_and_bytes, test_a_member_is_refused_before_a_byte_is_written"
+    },
+    {
+      "id": "NFR11.33",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > one [delete] line per outcome: deleted, denied, refused, absent"
+    },
+    {
+      "id": "NFR11.34",
+      "status": "OK",
+      "target": "backend/app/core/logfields.py",
+      "note": "backend/app/core/logfields.py > reason= carries a fixed token or the exception's type name; no exception text and no row is logged"
+    },
+    {
+      "id": "NFR11.35",
+      "status": "OK",
+      "target": "backend/app/core/logfields.py",
+      "note": "backend/app/core/logfields.py > the vocabulary is outcome, workspace, role, rows, bytes, ms, records, limit, reason, at"
+    },
+    {
+      "id": "NFR11.36",
+      "status": "OK",
+      "target": "backend/app/main.py",
+      "note": "backend/app/main.py > log fields only; /health gained nothing and both export settings have working defaults"
+    },
+    {
+      "id": "NFR11.37",
+      "status": "OK",
+      "target": "backend/app/routes/records.py",
+      "note": "backend/app/routes/records.py > StreamingResponse over the page generator in records_export.stream_records"
+    },
+    {
+      "id": "NFR11.38",
+      "status": "OK",
+      "target": "backend/app/config.py",
+      "note": "backend/app/config.py > EXPORT_PAGE_ROWS defaults to 200 and is read at call time"
+    },
+    {
+      "id": "NFR11.39",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > keyset on id ASC via .gt('id', cursor) and .order('id')"
+    },
+    {
+      "id": "NFR11.40",
+      "status": "OK",
+      "target": "backend/app/services/records_export.py",
+      "note": "backend/app/services/records_export.py > csv.writer with lineterminator CRLF, one buffer per page"
+    },
+    {
+      "id": "NFR11.41",
+      "status": "OK",
+      "target": "backend/app/core/csv_safety.py",
+      "note": "backend/app/core/csv_safety.py > owns FORMULA_LEADERS and neutralise_for_export; backend/app/services/public_form.py re-exports them"
+    },
+    {
+      "id": "NFR11.42",
+      "status": "OK",
+      "target": "backend/database/migrations/006_export_and_cascade_indexes.sql",
+      "note": "backend/database/migrations/006_export_and_cascade_indexes.sql > applied and verified"
+    },
+    {
+      "id": "NFR11.43",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > pre-read then delete; 204 after the statement, not from its result"
+    },
+    {
+      "id": "NFR11.44",
+      "status": "OK",
+      "target": "backend/requirements.txt",
+      "note": "backend/requirements.txt > no dependency added: csv, io, re, time and datetime are stdlib"
+    },
+    {
+      "id": "NFR11.45",
+      "status": "OK",
+      "target": "backend/app/config.py",
+      "note": "backend/app/config.py > EXPORT_PAGE_ROWS and EXPORT_MAX_RECORDS, documented in backend/.env.example"
+    },
+    {
+      "id": "NFR11.46",
+      "status": "OK",
+      "target": "backend/app/core/errors.py",
+      "note": "backend/app/core/errors.py > too_large, the 413 export_too_large with field records"
+    },
+    {
+      "id": "C6",
+      "status": "OK",
+      "target": "backend/app/routes/workspaces.py",
+      "note": "backend/app/routes/workspaces.py > one DELETE on workspaces; no event, no compensating delete, no tombstone"
+    },
+    {
+      "id": "C7",
+      "status": "OK",
+      "target": "backend/app/routes/records.py",
+      "note": "backend/app/routes/records.py > the export lives in this Unit; C7 note 6's assignment to U4 is superseded and must be amended before U4 is built"
+    }
+  ],
+  "tests": {
+    "passed": 264,
+    "skipped": 8,
+    "files_added": [
+      "backend/tests/test_records_export.py",
+      "backend/tests/test_members.py"
+    ],
+    "files_changed": [
+      "backend/tests/test_contract.py",
+      "backend/tests/support/fake_db.py"
+    ],
+    "coverage_backend": "96%",
+    "unproven": [
+      "NFR11.2 per-page benchmark (no benchmark written)",
+      "NFR11.3 and NFR11.5 whole-file and delete-at-volume timings (no test database, no seeded workspace)",
+      "NFR11.11 the manual Excel/LibreOffice open of a produced file",
+      "NFR11.21 the EXPLAIN plan behind the delete (the indexes themselves are confirmed)"
+    ]
+  },
+  "applied_to_live": [
+    "migration 006: nine indexes, confirmed by querying pg_indexes (nine of nine)",
+    "export of ws-ee13a9034ddd through the live PostgREST: 28 records, 8 columns, 28 of 28 rows with category and sentiment, zero executable cells",
+    "the refusal at the same workspace with EXPORT_MAX_RECORDS below its count: 413 export_too_large, field records",
+    "/health 200 healthy after the restart"
+  ],
+  "amendments": [
+    {
+      "id": "A1",
+      "what": "the export gains a 413 ceiling that WF7 did not list"
+    },
+    {
+      "id": "A2",
+      "what": "D5's CSV neutralisation belongs to this Unit for the per-record export, not to u4-reports alone"
+    },
+    {
+      "id": "A3",
+      "what": "no WorkspaceDeleted event: one statement and the database's cascade"
+    },
+    {
+      "id": "A4",
+      "what": "the export calls nothing in U4; it composes its own read behind assert_role"
+    },
+    {
+      "id": "A5",
+      "what": "BR10.11's second-delete 404 is unreachable: the membership cascades, so a retry answers 403 create_workspace"
+    },
+    {
+      "id": "X1",
+      "what": "AC7.1.x/AC7.2.x were cited and do not exist; the real criteria are AC1.6.1 through AC1.6.4"
+    },
+    {
+      "id": "X2",
+      "what": "AC1.3.1-1.3.9 and AC1.4.4 were cited for the role matrix and tenancy; they are US1.3's folder run and the no-date dedupe rule. The real ones are AC1.2.3 and AC4.2.3"
+    }
+  ],
+  "follow_ups": [
+    {
+      "id": "C7",
+      "owner": "contract-design",
+      "what": "amend note 6 so U4 does not also claim GET /api/records/export"
+    },
+    {
+      "id": "NFR11.2",
+      "owner": "build-and-test",
+      "what": "write the per-page benchmark and its regression guard"
+    },
+    {
+      "id": "DB",
+      "owner": "this intent",
+      "what": "SUPABASE_TEST_URL so NFR11.3, NFR11.5 and the U2 concurrency claim stop being unproven"
+    },
+    {
+      "id": "A-11",
+      "owner": "u5-web-client",
+      "what": "a frontend test runner, without which the whole-repository coverage floor cannot be met"
+    }
+  ]
+}

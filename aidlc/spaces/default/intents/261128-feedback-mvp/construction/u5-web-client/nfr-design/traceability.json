@@ -1,0 +1,575 @@
+{
+  "stage": "nfr-design",
+  "unit": "u5-web-client",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR1.3",
+    "FR1.4",
+    "FR2.7",
+    "FR4.6",
+    "FR5.1",
+    "FR5.4",
+    "FR6.1",
+    "FR6.2",
+    "FR7.1",
+    "FR7.2",
+    "FR8.1",
+    "FR8.2",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR9",
+    "AC1.1.1",
+    "AC1.2.3",
+    "AC1.2.5",
+    "AC1.3.5",
+    "AC1.6.3",
+    "AC1.6.4",
+    "AC2.4.3",
+    "AC2.5.1",
+    "AC2.5.4",
+    "AC3.1.1",
+    "AC3.1.4",
+    "AC4.2.2",
+    "AC4.5.1",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C9",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR13.3",
+    "NFR13.4",
+    "NFR13.5",
+    "NFR13.6",
+    "NFR13.7",
+    "NFR13.8",
+    "NFR13.9",
+    "NFR13.10",
+    "NFR13.11",
+    "NFR13.12",
+    "NFR13.13",
+    "NFR13.14",
+    "NFR13.15",
+    "NFR13.16",
+    "NFR13.17",
+    "NFR13.18",
+    "NFR13.19",
+    "NFR13.20",
+    "NFR13.21",
+    "NFR13.22",
+    "NFR13.23",
+    "NFR13.24",
+    "NFR13.25",
+    "NFR13.26",
+    "NFR13.27",
+    "NFR13.28",
+    "NFR13.29",
+    "NFR13.30",
+    "NFR13.31",
+    "NFR13.32",
+    "NFR13.33",
+    "NFR13.34",
+    "NFR13.35",
+    "NFR13.36",
+    "NFR13.37",
+    "NFR13.38",
+    "NFR13.39",
+    "NFR13.40",
+    "NFR13.41",
+    "NFR13.42",
+    "NFR13.43",
+    "NFR13.44",
+    "NFR7",
+    "NFR8",
+    "NFR13.45",
+    "NFR13.46"
+  ],
+  "coverage": [
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "performance-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "performance-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "performance-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "performance-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.6",
+      "status": "OK",
+      "target": "performance-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.45",
+      "status": "OK",
+      "target": "performance-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.46",
+      "status": "OK",
+      "target": "performance-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.8",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.9",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.10",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.11",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.12",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.13",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.14",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.15",
+      "status": "OK",
+      "target": "security-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.16",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.17",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.18",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.19",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.20",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.21",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.22",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.23",
+      "status": "OK",
+      "target": "reliability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.24",
+      "status": "OK",
+      "target": "scalability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.25",
+      "status": "OK",
+      "target": "scalability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.26",
+      "status": "OK",
+      "target": "scalability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.27",
+      "status": "OK",
+      "target": "scalability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.28",
+      "status": "OK",
+      "target": "scalability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.29",
+      "status": "OK",
+      "target": "observability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.30",
+      "status": "OK",
+      "target": "observability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.31",
+      "status": "OK",
+      "target": "observability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.32",
+      "status": "OK",
+      "target": "observability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.33",
+      "status": "OK",
+      "target": "observability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.34",
+      "status": "OK",
+      "target": "observability-design.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.35",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.36",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.37",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.38",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.39",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.40",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.41",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.42",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.43",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "NFR13.44",
+      "status": "OK",
+      "target": "logical-components.md > the design that meets it"
+    },
+    {
+      "id": "FR1.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR1.2",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR1.3",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR1.4",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR2.7",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR4.6",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR5.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR5.4",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR6.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR6.2",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR7.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR7.2",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR8.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "FR8.2",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR2",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR3",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR4",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR5",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR6",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR9",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC1.1.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC1.3.5",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC1.6.3",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC1.6.4",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC2.4.3",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC2.5.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC2.5.4",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC3.1.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC4.2.2",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "AC4.5.1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "C1",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "C2",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "C3",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "C4",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "C9",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "logical-components.md > the seams: four of five layers test in jsdom, and `vitest --coverage` with @vitest/coverage-v8 gates the whole repository floor"
+    },
+    {
+      "id": "NFR8",
+      "status": "N/A",
+      "target": "the NFR requirement it belongs to is designed here"
+    }
+  ],
+  "components": [
+    {
+      "id": "web.shell",
+      "module": "frontend/src/App.jsx",
+      "owns": "router, session guard, theme"
+    },
+    {
+      "id": "web.api",
+      "module": "frontend/src/lib/api.js",
+      "owns": "the one network path, timeouts, the error envelope"
+    },
+    {
+      "id": "web.resource",
+      "module": "frontend/src/hooks/useResource.js",
+      "owns": "one fetch, one state, one Retry"
+    },
+    {
+      "id": "web.primitives",
+      "module": "frontend/src/components",
+      "owns": "Panel, Table, WindowedList, StateBlock, Toast"
+    },
+    {
+      "id": "web.screens",
+      "module": "frontend/src/pages",
+      "owns": "S1-S7, each one state value"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-U5-1",
+      "what": "running is the first state: a run replaces the panels (BR12.14)"
+    },
+    {
+      "id": "D-U5-2",
+      "what": "the entry chunk is the shell plus six screens; the 3D landing is lazy"
+    },
+    {
+      "id": "D-U5-3",
+      "what": "one useResource hook means a screen cannot forget a state"
+    },
+    {
+      "id": "D-U5-4",
+      "what": "the API's sentence is rendered, never paraphrased"
+    }
+  ]
+}

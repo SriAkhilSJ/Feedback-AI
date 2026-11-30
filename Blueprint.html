@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback AI — Blueprint</title>
+<style>
+  :root{
+    --canvas:#f9fafb; --surface:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#7c3aed; --positive:#059669; --negative:#dc2626; --warning:#b45309;
+    --badge-pos-bg:#ecfdf5; --badge-neg-bg:#fef2f2;
+    --badge-pos-ink:#065f46; --badge-neg-ink:#991b1b;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  }
+  [data-theme="dark"]{
+    --canvas:#030712; --surface:#111827; --ink:#f3f4f6; --muted:#9ca3af; --line:#1f2937;
+    --accent:#6d28d9; --positive:#34d399; --negative:#f87171; --warning:#fbbf24;
+    --badge-pos-bg:#064e3b; --badge-neg-bg:#7f1d1d;
+    --badge-pos-ink:#a7f3d0; --badge-neg-ink:#fecaca;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--canvas);color:var(--ink);line-height:1.55;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--surface);padding:10px 14px;border-radius:0 0 8px 0;z-index:60}
+  .skip:focus{left:0}
+
+  header.top{
+    position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);
+  }
+  .top-in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
+  .ws{font-weight:700;font-size:.94rem;letter-spacing:-.01em}
+  .ws small{display:block;font-weight:500;color:var(--muted);font-size:.75rem;letter-spacing:0}
+  nav{display:flex;gap:4px;margin-left:auto}
+  nav button{
+    appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;
+    font-size:.88rem;padding:8px 14px;border-radius:10px;cursor:pointer;
+  }
+  nav button:hover{background:rgba(124,58,237,.08);color:var(--ink)}
+  nav button[aria-current="page"]{
+    color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;
+    background:rgba(124,58,237,.10);
+  }
+  .switch{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;
+    color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer;
+  }
+  .switch:hover{background:rgba(124,58,237,.06)}
+  .switch:focus-visible,nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(124,58,237,.45);outline-offset:2px;
+  }
+
+  main{max-width:1240px;margin:0 auto;padding:28px 24px 72px}
+  .eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+  h1{font-size:1.75rem;letter-spacing:-.02em;margin:.15rem 0 .2rem}
+  h2{font-size:.94rem;margin:0 0 14px}
+  .sub{color:var(--muted);font-size:.88rem;margin:0}
+  .banner{
+    display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--surface);
+    border-radius:12px;padding:12px 16px;font-size:.82rem;color:var(--muted);margin-bottom:22px;
+  }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pad{padding:20px}
+
+  .runbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 20px;margin:18px 0 20px}
+  .runbar .meta strong{display:block;font-size:.9rem}
+  .runbar .meta span{font-size:.8rem;color:var(--muted)}
+  .btn{
+    appearance:none;border:1px solid transparent;border-radius:10px;font:inherit;font-weight:650;font-size:.86rem;
+    padding:10px 16px;cursor:pointer;background:var(--accent);color:#fff;
+  }
+  .btn:hover{filter:brightness(1.05)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
+  .btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.secondary:hover{background:rgba(124,58,237,.06)}
+  .btn.danger{background:var(--negative);color:#fff}
+  .status{margin-left:auto;font-size:.82rem;color:var(--muted)}
+  .status b{color:var(--ink)}
+
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+  .metric{padding:18px 20px}
+  .metric .label{font-size:.8rem;color:var(--muted);font-weight:650}
+  .metric .value{font-size:2rem;font-weight:750;letter-spacing:-.03em;margin-top:6px}
+  .metric .note{font-size:.72rem;color:var(--muted);margin-top:2px}
+
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  .panel{padding:20px}
+  .panel-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .dot{width:9px;height:9px;border-radius:3px}
+  .dot.good{background:var(--positive)} .dot.bad{background:var(--negative)}
+  .panel-head h2{margin:0}
+  .panel-head .count{margin-left:auto;font-size:.75rem;color:var(--muted)}
+  ol.themes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  ol.themes li{
+    display:grid;grid-template-columns:22px 1fr auto auto;align-items:center;gap:10px;
+    padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  }
+  .rank{font-weight:700;color:var(--muted);font-size:.8rem}
+  .theme-name{font-weight:600;font-size:.9rem}
+  .badge{font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+  .badge.good{background:var(--badge-pos-bg);color:var(--badge-pos-ink);border-color:var(--badge-pos-ink)}
+  .badge.bad{background:var(--badge-neg-bg);color:var(--badge-neg-ink);border-color:var(--badge-neg-ink)}
+  .mentions{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);white-space:nowrap}
+
+  .split{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:20px}
+  .rec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .rec-head h2{margin:0}
+  .rec-head .actions{margin-left:auto;display:flex;gap:8px}
+  .recs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .recs li{display:flex;gap:12px}
+  .num{width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:rgba(124,58,237,.12);color:var(--accent);display:grid;place-items:center;font-size:.72rem;font-weight:800}
+  .rec-body strong{display:block;font-size:.9rem}
+  .rec-body span{font-size:.8rem;color:var(--muted)}
+  .trend{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;border:1px solid var(--line)}
+  .trend .arrow{font-weight:800}
+  .trend.up .arrow{color:var(--negative)} .trend.down .arrow{color:var(--positive)}
+  .trend small{display:block;color:var(--muted);font-size:.75rem}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  tbody tr:last-child td{border-bottom:0}
+  .tag{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:transparent}
+  .tag.ok{background:var(--badge-pos-bg);color:var(--badge-pos-ink);border-color:var(--badge-pos-ink)}
+  .tag.warn{color:var(--warning);border-color:var(--warning)}
+  .muted{color:var(--muted)}
+
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  .field label{font-size:.82rem;font-weight:600}
+  .field input,.field select,.field textarea{
+    font:inherit;font-size:.88rem;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+    background:var(--surface);color:var(--ink);width:100%;
+  }
+  .field textarea{min-height:112px;resize:vertical}
+  .hint{font-size:.76rem;color:var(--muted);margin:8px 0 0}
+  .row{display:grid;grid-template-columns:1fr 180px;gap:12px}
+  .actions-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+
+  .view{display:none}
+  .view.active{display:block}
+  .public-wrap{max-width:640px;margin:0 auto}
+  .public-head{text-align:center;margin-bottom:22px}
+  footer{color:var(--muted);font-size:.76rem;text-align:center;margin-top:40px}
+
+  .modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;place-items:center;z-index:80;padding:20px}
+  .modal.open{display:grid}
+  .modal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);max-width:460px;width:100%;padding:22px}
+  .modal-card h2{margin:0 0 10px;font-size:1.05rem}
+  .modal-card p{margin:0 0 18px;font-size:.88rem;color:var(--muted)}
+  .modal-card .actions-row{justify-content:flex-end}
+
+  @media (max-width:900px){
+    .metrics{grid-template-columns:1fr}
+    .panels{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .top-in{gap:10px}
+    nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--surface);border-top:1px solid var(--line);padding:8px;justify-content:space-around;z-index:40}
+    main{padding-bottom:100px}
+    .runbar .status{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="ws">Acme Inc<small>Feedback AI</small></div>
+    <nav aria-label="Primary">
+      <button data-view="dashboard" aria-current="page">Dashboard</button>
+      <button data-view="feedback">Feedback</button>
+      <button data-view="team">Team</button>
+      <button data-view="public">Public form</button>
+    </nav>
+    <button class="switch" id="theme-toggle" type="button" aria-label="Dark theme" role="switch" aria-checked="false">
+      <span id="theme-label">Light</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="banner" role="note">
+    <span aria-hidden="true">◈</span>
+    <div><strong>Blueprint preview.</strong> The refined mockups, clickable — light and dark, comfortable density, structure only. Nothing is connected to data.</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section class="view active" id="view-dashboard" aria-labelledby="dash-title">
+    <p class="eyebrow">Workspace</p>
+    <h1 id="dash-title">Dashboard</h1>
+    <p class="sub">Last analysis 14:02 · 1,540 records</p>
+
+    <div class="card runbar">
+      <div class="meta">
+        <strong>Feedback folder</strong>
+        <span id="folder-summary">No folder chosen yet</span>
+      </div>
+      <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+      <button class="btn secondary" id="choose-folder" type="button">Choose folder</button>
+      <button class="btn" id="run-analysis" type="button" disabled>Run analysis</button>
+      <div class="status">Status: <b id="run-status">Idle</b></div>
+    </div>
+
+    <div class="metrics">
+      <div class="card metric"><div class="label">CSAT</div><div class="value" style="color:var(--positive)">72%</div><div class="note">sentiment-derived</div></div>
+      <div class="card metric"><div class="label">NPS</div><div class="value">+18</div><div class="note">sentiment-derived</div></div>
+      <div class="card metric"><div class="label">Sentiment score</div><div class="value">0.31</div><div class="note">positive-leaning</div></div>
+    </div>
+
+    <div class="panels">
+      <section class="card panel" aria-labelledby="good-title">
+        <div class="panel-head"><span class="dot good" aria-hidden="true"></span><h2 id="good-title">What customers loved</h2><span class="count">3 themes</span></div>
+        <ol class="themes">
+          <li><span class="rank">1</span><span class="theme-name">Fast support</span><span class="badge good">Support</span><span class="mentions">24 mentions</span></li>
+          <li><span class="rank">2</span><span class="theme-name">Easy setup</span><span class="badge good">Product</span><span class="mentions">18 mentions</span></li>
+          <li><span class="rank">3</span><span class="theme-name">Friendly staff</span><span class="badge good">Support</span><span class="mentions">12 mentions</span></li>
+        </ol>
+      </section>
+      <section class="card panel" aria-labelledby="bad-title">
+        <div class="panel-head"><span class="dot bad" aria-hidden="true"></span><h2 id="bad-title">What customers complained about</h2><span class="count">3 themes</span></div>
+        <ol class="themes">
+          <li><span class="rank">1</span><span class="theme-name">Slow checkout</span><span class="badge bad">Checkout</span><span class="mentions">31 mentions</span></li>
+          <li><span class="rank">2</span><span class="theme-name">Missing refunds</span><span class="badge bad">Billing</span><span class="mentions">27 mentions</span></li>
+          <li><span class="rank">3</span><span class="theme-name">Login issues</span><span class="badge bad">Login</span><span class="mentions">19 mentions</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="card pad" aria-labelledby="rec-title">
+        <div class="rec-head">
+          <h2 id="rec-title">Recommendations</h2>
+          <div class="actions">
+            <button class="btn secondary" type="button">Download PDF</button>
+            <button class="btn secondary" type="button">Download CSV</button>
+          </div>
+        </div>
+        <ul class="recs">
+          <li><span class="num" aria-hidden="true">1</span><div class="rec-body"><strong>Add a retry step to checkout</strong><span>31 mentions, strongly negative · addresses “Slow checkout”</span></div></li>
+          <li><span class="num" aria-hidden="true">2</span><div class="rec-body"><strong>Publish refund timelines</strong><span>27 mentions, strongly negative · addresses “Missing refunds”</span></div></li>
+          <li><span class="num" aria-hidden="true">3</span><div class="rec-body"><strong>Surface a password-reset hint on login</strong><span>19 mentions, negative · addresses “Login issues”</span></div></li>
+        </ul>
+      </section>
+      <section class="card pad" aria-labelledby="trend-title">
+        <h2 id="trend-title">Emerging trends</h2>
+        <div class="trend up"><span class="arrow" aria-hidden="true">▲</span><div><strong>“checkout”</strong><small>up 40% this period · 31 mentions</small></div></div>
+        <div class="trend down" style="margin-top:10px"><span class="arrow" aria-hidden="true">▼</span><div><strong>“delivery speed”</strong><small>down 12% this period · 9 mentions</small></div></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="view" id="view-feedback" aria-labelledby="fb-title">
+    <p class="eyebrow">Ingestion</p>
+    <h1 id="fb-title">Feedback</h1>
+    <p class="sub" id="fb-sub">Choose a folder of CSV files, then press Run analysis</p>
+
+    <div class="card pad" style="margin-top:18px">
+      <h2>Files in the chosen folder</h2>
+      <table>
+        <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">Result</th></tr></thead>
+        <tbody id="files-body">
+          <tr><td colspan="3" class="muted">No folder chosen yet. Press “Choose folder” to pick a folder of CSV files.</td></tr>
+        </tbody>
+      </table>
+      <div class="actions-row" style="margin-top:16px">
+        <input id="folder-input-2" type="file" webkitdirectory directory multiple hidden>
+        <button class="btn secondary" id="choose-folder-2" type="button">Choose folder</button>
+        <button class="btn" id="run-analysis-2" type="button" disabled>Run analysis</button>
+        <span class="muted" style="font-size:.8rem">One press reads every CSV in the folder.</span>
+      </div>
+    </div>
+
+    <div class="card pad" style="margin-top:16px">
+      <h2>Recent submissions</h2>
+      <table>
+        <thead><tr><th scope="col">Time</th><th scope="col">Message</th><th scope="col">Sentiment</th></tr></thead>
+        <tbody>
+          <tr><td class="muted">14:01</td><td>“Checkout took three tries.”</td><td><span class="badge bad">negative</span></td></tr>
+          <tr><td class="muted">13:47</td><td>“Support answered in two minutes.”</td><td><span class="badge good">positive</span></td></tr>
+          <tr><td class="muted">13:20</td><td>“Still waiting on my refund.”</td><td><span class="tag">not analysed yet</span></td></tr>
+        </tbody>
+      </table>
+      <p class="hint">New submissions appear immediately and join the dashboard on the next run.</p>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="view" id="view-team" aria-labelledby="team-title">
+    <p class="eyebrow">Access and data</p>
+    <h1 id="team-title">Team</h1>
+    <p class="sub">3 members · one workspace</p>
+
+    <div class="card pad" style="margin-top:18px">
+      <h2>Members</h2>
+      <table>
+        <thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Actions</th></tr></thead>
+        <tbody>
+          <tr><td>owner@acme.com</td><td><span class="tag">Owner</span></td><td class="muted">—</td></tr>
+          <tr>
+            <td>sam@acme.com</td>
+            <td><select aria-label="Role for sam@acme.com" style="font:inherit;font-size:.82rem;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"><option>Admin</option><option>Member</option></select></td>
+            <td><button class="btn secondary" type="button">Remove</button></td>
+          </tr>
+          <tr>
+            <td>ada@acme.com</td>
+            <td><select aria-label="Role for ada@acme.com" style="font:inherit;font-size:.82rem;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"><option>Member</option><option>Admin</option></select></td>
+            <td><button class="btn secondary" type="button">Remove</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card pad" style="margin-top:16px;max-width:680px">
+      <h2>Invite a team member</h2>
+      <div class="row">
+        <div class="field" style="margin-bottom:0"><label for="invite-email">Email</label><input id="invite-email" type="email" autocomplete="email" placeholder="name@company.com"></div>
+        <div class="field" style="margin-bottom:0"><label for="invite-role">Role</label><select id="invite-role"><option>Admin</option><option>Member</option></select></div>
+      </div>
+      <div class="actions-row"><button class="btn" type="button">Send invite</button></div>
+      <p class="hint">Admins manage members and run analysis. Members read dashboards, feedback and reports.</p>
+    </div>
+
+    <div class="card pad" style="margin-top:16px;max-width:680px">
+      <h2>Workspace data</h2>
+      <p class="sub" style="margin-bottom:14px">The per-record export. Different from the report's CSV, which carries the report's own rows.</p>
+      <div class="actions-row">
+        <button class="btn secondary" type="button">Export records (CSV)</button>
+        <button class="btn danger" id="open-delete" type="button">Delete workspace</button>
+      </div>
+      <p class="hint">Columns: record id, submitted date, feedback text, sentiment, sentiment score, category, theme, source.</p>
+    </div>
+  </section>
+
+  <!-- PUBLIC -->
+  <section class="view" id="view-public" aria-labelledby="pub-title">
+    <div class="public-wrap">
+      <div class="public-head">
+        <p class="eyebrow">Acme Inc</p>
+        <h1 id="pub-title">Tell us how we did</h1>
+        <p class="sub">No account needed.</p>
+      </div>
+      <div class="card pad">
+        <div class="field"><label for="pub-msg">Your feedback</label><textarea id="pub-msg" placeholder="What worked, what didn’t, what you expected…"></textarea></div>
+        <div class="field"><label for="pub-name">Your name (optional)</label><input id="pub-name" autocomplete="name"></div>
+        <div class="field"><label for="pub-email">Email (optional)</label><input id="pub-email" type="email" autocomplete="email"></div>
+        <div class="actions-row"><button class="btn" type="button">Send feedback</button></div>
+        <p class="hint">Your name and email are optional and are never sent for analysis.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Blueprint · refined mockups · 2026-11-28</footer>
+</main>
+
+<div class="modal" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+  <div class="modal-card">
+    <h2 id="delete-title">Delete this workspace?</h2>
+    <p>This removes the workspace's feedback records, issues, recommendations and reports. It cannot be undone.</p>
+    <div class="actions-row">
+      <button class="btn secondary" id="cancel-delete" type="button">Cancel</button>
+      <button class="btn danger" id="confirm-delete" type="button">Delete workspace</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  var label = document.getElementById('theme-label');
+  function apply(theme){
+    root.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
+    label.textContent = theme === 'dark' ? 'Dark' : 'Light';
+    try { localStorage.setItem('bp-theme', theme); } catch(e){}
+  }
+  var stored = null;
+  try { stored = localStorage.getItem('bp-theme'); } catch(e){}
+  apply(stored === 'dark' ? 'dark' : 'light');
+  toggle.addEventListener('click', function(){
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+
+(function(){
+  var buttons = document.querySelectorAll('nav button[data-view]');
+  var views = {
+    dashboard: document.getElementById('view-dashboard'),
+    feedback: document.getElementById('view-feedback'),
+    team: document.getElementById('view-team'),
+    public: document.getElementById('view-public')
+  };
+  function show(name){
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle('active', k === name); });
+    buttons.forEach(function(b){
+      if (b.dataset.view === name) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
+    window.scrollTo({top:0});
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.view); }); });
+})();
+
+(function(){
+  var state = { files: [] };
+  var input = document.getElementById('folder-input');
+  var input2 = document.getElementById('folder-input-2');
+  var summary = document.getElementById('folder-summary');
+  var filesBody = document.getElementById('files-body');
+  var fbSub = document.getElementById('fb-sub');
+  var status = document.getElementById('run-status');
+  var run1 = document.getElementById('run-analysis');
+  var run2 = document.getElementById('run-analysis-2');
+
+  function kb(n){ return n < 1024 ? n + ' B' : (n/1024).toFixed(1) + ' KB'; }
+  function esc(s){ return String(s).replace(/[<>&"]/g, ''); }
+
+  function apply(files){
+    var csv = Array.prototype.filter.call(files, function(f){ return /\.csv$/i.test(f.name); });
+    var root = (csv.length && csv[0].webkitRelativePath) ? csv[0].webkitRelativePath.split('/')[0] : 'Selected folder';
+    state.files = csv;
+    summary.textContent = root + ' · ' + csv.length + ' CSV file' + (csv.length === 1 ? '' : 's');
+    fbSub.textContent = root + ' · ' + csv.length + ' file' + (csv.length === 1 ? '' : 's');
+    filesBody.innerHTML = '';
+    if (!csv.length) {
+      filesBody.innerHTML = '<tr><td colspan="3" class="muted">That folder has no CSV files. Choose another.</td></tr>';
+    } else {
+      csv.forEach(function(f){
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + esc(f.name) + '</td><td>' + kb(f.size) + '</td><td><span class="tag ok">ready</span></td>';
+        filesBody.appendChild(tr);
+      });
+    }
+    run1.disabled = csv.length === 0;
+    run2.disabled = csv.length === 0;
+    status.textContent = csv.length ? 'Folder ready' : 'No CSV files in that folder';
+  }
+
+  function run(){
+    if (run1.disabled) return;
+    run1.disabled = true; run2.disabled = true;
+    status.textContent = 'Reading files…';
+    setTimeout(function(){ status.textContent = 'Analysing… (a cold start can take about 30s)'; }, 900);
+    setTimeout(function(){
+      status.textContent = 'Done · ' + state.files.length + ' file' + (state.files.length === 1 ? '' : 's') + ' processed';
+      run1.disabled = false; run2.disabled = false;
+    }, 2600);
+  }
+
+  if (!input) return;
+  input.addEventListener('change', function(){ if (input.files.length) apply(input.files); });
+  input2.addEventListener('change', function(){ if (input2.files.length) apply(input2.files); });
+  document.getElementById('choose-folder').addEventListener('click', function(){ input.click(); });
+  document.getElementById('choose-folder-2').addEventListener('click', function(){ input2.click(); });
+  run1.addEventListener('click', run);
+  run2.addEventListener('click', run);
+})();
+
+(function(){
+  var modal = document.getElementById('delete-modal');
+  var open = document.getElementById('open-delete');
+  var cancel = document.getElementById('cancel-delete');
+  var confirm = document.getElementById('confirm-delete');
+  if (!modal) return;
+  function openModal(){
+    modal.classList.add('open');
+    cancel.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    open.focus();
+  }
+  open.addEventListener('click', openModal);
+  cancel.addEventListener('click', closeModal);
+  confirm.addEventListener('click', function(){
+    closeModal();
+    document.querySelector('nav button[data-view="dashboard"]').click();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+</script>
+</body>
+</html>

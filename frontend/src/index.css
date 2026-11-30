@@ -2,6 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* ---------------------------------------------------------------------------
+   The text palette, taken from Blueprint.html.
+   One token per meaning, both themes: ink (body), muted (labels, captions,
+   meta), accent (eyebrows and links), and the three semantic colours a figure
+   or a trend can carry. A screen uses these instead of picking a slate shade,
+   which is why the product reads in more than black and white.
+   --------------------------------------------------------------------------- */
+:root {
+  --canvas: #f9fafb;
+  --surface: #ffffff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #7c3aed;
+  --positive: #059669;
+  --negative: #dc2626;
+  --warning: #b45309;
+  --badge-pos-bg: #ecfdf5;
+  --badge-neg-bg: #fef2f2;
+  --badge-pos-ink: #065f46;
+  --badge-neg-ink: #991b1b;
+}
+
+.dark {
+  --canvas: #030712;
+  --surface: #111827;
+  --ink: #f3f4f6;
+  --muted: #9ca3af;
+  --line: #1f2937;
+  --accent: #a78bfa;
+  --positive: #34d399;
+  --negative: #f87171;
+  --warning: #fbbf24;
+  --badge-pos-bg: #064e3b;
+  --badge-neg-bg: #7f1d1d;
+  --badge-pos-ink: #a7f3d0;
+  --badge-neg-ink: #fecaca;
+}
+
+@layer utilities {
+  .t-ink { color: var(--ink); }
+  .t-muted { color: var(--muted); }
+  .t-accent { color: var(--accent); }
+  .t-pos { color: var(--positive); }
+  .t-neg { color: var(--negative); }
+  .t-warn { color: var(--warning); }
+
+  .bg-surface { background-color: var(--surface); }
+  .border-line { border-color: var(--line); }
+
+  .chip-pos {
+    background: var(--badge-pos-bg);
+    color: var(--badge-pos-ink);
+    border: 1px solid var(--badge-pos-ink);
+  }
+  .chip-neg {
+    background: var(--badge-neg-bg);
+    color: var(--badge-neg-ink);
+    border: 1px solid var(--badge-neg-ink);
+  }
+}
+
 @layer base {
   body {
     @apply bg-slate-50 text-slate-900 antialiased selection:bg-brand-500 selection:text-white min-h-screen;

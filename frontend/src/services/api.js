@@ -1,92 +1,144 @@
 import axios from 'axios';
+import { supabase } from './supabaseClient';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+// The base URL is the API host plus /api. A trailing slash here produces double
+// slashes on every route, so it is normalised once, here.
+const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+const API_BASE_URL = configuredBaseUrl.replace(/\/+$/, '');
+
+//: C1's SPA-to-API ceiling. A report download is the one call allowed longer,
+//: and it passes its own value rather than this one.
+export const DEFAULT_TIMEOUT_MS = 30000;
+export const REPORT_TIMEOUT_MS = 60000;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  timeout: DEFAULT_TIMEOUT_MS,
+  headers: { 'Content-Type': 'application/json' },
 });
 
-// Interceptor to attach Supabase JWT or local auth token
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('supabase_auth_token') || localStorage.getItem('auth_token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+/**
+ * The one error the screens ever see: the API's own sentence, or a fallback that
+ * names the action and the status. A screen never parses a response shape twice.
+ */
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    // The screens written before this client read `err.response.data.detail.message`,
+    // and they still do. One shape, one place: the envelope is attached here so no
+    // screen has to branch on which kind of error it caught.
+    this.response = { status, data: { detail: { message } } };
   }
-  return config;
-}, (error) => Promise.reject(error));
+}
 
-// Auth & Workspaces API
+export function describeFailure(action, status) {
+  return status === 0 || status === undefined
+    ? `${action} failed. Check your connection and try again.`
+    : `${action} failed (${status}). Try again.`;
+}
+
+function toApiError(error, action) {
+  const status = error?.response?.status;
+  const body = error?.response?.data?.detail;
+  const message =
+    (body && typeof body === 'object' && body.message) ||
+    (typeof body === 'string' ? body : null) ||
+    (error?.code === 'ECONNABORTED'
+      ? 'That took too long. Try again.'
+      : describeFailure(action, status));
+  return new ApiError(status ?? 0, message);
+}
+
+/**
+ * The bearer comes from the Supabase client's own session — never from a key this
+ * code wrote (NFR13.7). The workspace comes from the session the person chose.
+ */
+api.interceptors.request.use(async (config) => {
+  const { data } = await supabase.auth.getSession();
+  const token = data?.session?.access_token;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  const workspaceId = config.workspaceId || localStorage.getItem('active_workspace_id');
+  if (workspaceId) config.headers['X-Workspace-Id'] = workspaceId;
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => Promise.reject(toApiError(error, error?.config?.action || 'That request')),
+);
+
+/** Every call goes through here, so every failure is one shape. */
+async function call(action, request) {
+  try {
+    const response = await request();
+    return response;
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw toApiError(error, action);
+  }
+}
+
 export const authApi = {
-  login: (data) => api.post('/auth/login', data),
-  register: (data) => api.post('/auth/register', data),
-  getMe: () => api.get('/auth/me'),
+  getMe: () => call('load your account', () => api.get('/auth/me')),
 };
 
 export const workspaceApi = {
-  list: () => api.get('/workspaces'),
-  create: (data) => api.post('/workspaces', data),
+  list: () => call('load your workspaces', () => api.get('/workspaces')),
+  create: (data) => call('create the workspace', () => api.post('/workspaces', data)),
+  remove: (workspaceId, slug) =>
+    call('delete the workspace', () =>
+      api.delete(`/workspaces/${workspaceId}`, { params: { confirm: slug } }),
+    ),
 };
 
-// Upload & Dataset API
-export const uploadApi = {
-  uploadFiles: (formData) => api.post('/upload/files', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  }),
-  getDatasets: (workspaceId) => api.get('/upload/datasets', { params: { workspace_id: workspaceId } }),
-  mapColumns: (data) => api.post('/upload/column-mapping', data),
+export const runApi = {
+  start: (formData) =>
+    call('start the analysis', () =>
+      api.post('/feedback/run', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+    ),
+  get: (runId) => call('load the run', () => api.get(`/feedback/runs/${runId}`)),
+  listRecords: (params) => call('load feedback', () => api.get('/feedback', { params })),
 };
 
-// Feedback Collection & Records
+export const dashboardApi = {
+  get: () => call('load the dashboard', () => api.get('/dashboard')),
+};
+
 export const feedbackApi = {
-  submit: (data) => api.post('/feedback', data),
-  list: (params) => api.get('/feedback', { params }),
+  list: (params) => call('load feedback', () => api.get('/feedback', { params })),
 };
 
-// Analysis & Dashboard Statistics
-export const analysisApi = {
-  getOverview: (workspaceId, params) => api.get('/analysis/overview', { params: { workspace_id: workspaceId, ...params } }),
-  getCategories: (workspaceId, params) => api.get('/analysis/categories', { params: { workspace_id: workspaceId, ...params } }),
-  getSentiments: (workspaceId, params) => api.get('/analysis/sentiments', { params: { workspace_id: workspaceId, ...params } }),
+export const memberApi = {
+  list: (workspaceId) => call('load the team', () => api.get(`/workspaces/${workspaceId}/members`)),
+  changeRole: (workspaceId, memberId, role) =>
+    call('save the role', () => api.patch(`/workspaces/${workspaceId}/members/${memberId}`, { role })),
+  remove: (workspaceId, memberId) =>
+    call('remove the member', () => api.delete(`/workspaces/${workspaceId}/members/${memberId}`)),
+  leave: (workspaceId) =>
+    call('leave the workspace', () => api.delete(`/workspaces/${workspaceId}/members/me`)),
 };
 
-// Trends & Historical Comparisons
-export const trendsApi = {
-  getMonthly: (workspaceId) => api.get('/trends/monthly', { params: { workspace_id: workspaceId } }),
-  compareDatasets: (workspaceId, datasetA, datasetB) => api.get('/trends/compare', {
-    params: { workspace_id: workspaceId, dataset_a: datasetA, dataset_b: datasetB },
-  }),
-};
+/** The server's filename, never one the client composed (NFR13.12). */
+export function filenameFromDisposition(header, fallback = 'report') {
+  if (!header) return fallback;
+  const match = /filename="?([^";]+)"?/i.exec(header);
+  return match ? match[1] : fallback;
+}
 
-// Issues & Resolution Tracking
-export const issuesApi = {
-  list: (workspaceId, status) => api.get('/issues', { params: { workspace_id: workspaceId, status } }),
-  update: (issueId, data) => api.patch(`/issues/${issueId}`, data),
-};
-
-// Recommendations Engine
-export const recommendationsApi = {
-  list: (workspaceId, status) => api.get('/recommendations', { params: { workspace_id: workspaceId, status } }),
-  update: (recId, data) => api.patch(`/recommendations/${recId}`, data),
-};
-
-// AI Chatbot Assistant (RAG)
-export const chatbotApi = {
-  query: (data) => api.post('/chatbot/query', data),
-  getConversations: (workspaceId) => api.get('/chatbot/conversations', { params: { workspace_id: workspaceId } }),
-};
-
-// Integrations (URL Crawlers, Webhooks, Embedded Forms)
-export const integrationsApi = {
-  list: (workspaceId) => api.get('/integrations', { params: { workspace_id: workspaceId } }),
-  create: (data) => api.post('/integrations', data),
-};
-
-// Reports
-export const reportsApi = {
-  generate: (data) => api.post('/reports/generate', data),
+export const reportApi = {
+  download: async (format) => {
+    const response = await api.get(`/reports/${format}`, {
+      responseType: 'blob',
+      timeout: REPORT_TIMEOUT_MS,
+    });
+    const name = filenameFromDisposition(
+      response.headers['content-disposition'],
+      `report.${format}`,
+    );
+    return { blob: response.data, name };
+  },
 };
 
 export default api;

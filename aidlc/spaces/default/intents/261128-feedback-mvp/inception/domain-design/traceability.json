@@ -1,0 +1,25 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": ["US1.1", "US1.2", "US1.3", "US1.4", "US1.5", "US1.6", "US2.1", "US2.2", "US2.3", "US2.4", "US2.5", "US3.1", "US3.2", "US3.3", "US4.1", "US4.2", "US4.3", "US4.4", "US4.5"],
+  "coverage": [
+    { "id": "US1.1", "status": "OK", "target": "IdentityAccess" },
+    { "id": "US1.2", "status": "OK", "target": "IdentityAccess, Membership" },
+    { "id": "US1.3", "status": "OK", "target": "FeedbackIntake, ImportRun" },
+    { "id": "US1.4", "status": "OK", "target": "FeedbackIntake, ImportRun" },
+    { "id": "US1.5", "status": "OK", "target": "IssueTracking, RecommendationEngine, ReportingExport" },
+    { "id": "US1.6", "status": "OK", "target": "ReportingExport, IdentityAccess" },
+    { "id": "US2.1", "status": "OK", "target": "IssueTracking, Theme" },
+    { "id": "US2.2", "status": "OK", "target": "RecommendationEngine, Recommendation" },
+    { "id": "US2.3", "status": "OK", "target": "TrendAnalysis, TrendPoint" },
+    { "id": "US2.4", "status": "OK", "target": "ReportingExport, Report" },
+    { "id": "US2.5", "status": "OK", "target": "WebClient, IssueTracking" },
+    { "id": "US3.1", "status": "OK", "target": "FeedbackIntake, FeedbackRecord" },
+    { "id": "US3.2", "status": "OK", "target": "TextAnalysis, FeedbackIntake" },
+    { "id": "US3.3", "status": "OK", "target": "FeedbackIntake" },
+    { "id": "US4.1", "status": "OK", "target": "IdentityAccess" },
+    { "id": "US4.2", "status": "OK", "target": "IdentityAccess" },
+    { "id": "US4.3", "status": "OK", "target": "TextAnalysis, FeedbackIntake" },
+    { "id": "US4.4", "status": "OK", "target": "WebClient" },
+    { "id": "US4.5", "status": "Deferred", "target": "build-and-test" }
+  ]
+}
