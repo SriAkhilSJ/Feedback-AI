@@ -102,6 +102,25 @@ export default function UploadDatasets() {
           Only .csv files are read. A file with no feedback text column is reported as unreadable and
           the rest of the folder is still processed.
         </p>
+        <p className="mb-4 text-xs text-slate-500">
+          No files handy?{' '}
+          <a href="/samples/september-2026.csv" download className="text-brand-600 underline dark:text-brand-400">
+            September
+          </a>
+          {' · '}
+          <a href="/samples/october-2026.csv" download className="text-brand-600 underline dark:text-brand-400">
+            October
+          </a>
+          {' · '}
+          <a href="/samples/november-2026.csv" download className="text-brand-600 underline dark:text-brand-400">
+            November
+          </a>
+          {' — or '}
+          <a href="/samples/feedback-sample.zip" download className="text-brand-600 underline dark:text-brand-400">
+            all three as a zip
+          </a>
+          . On a phone, pick all three in one go; the picker accepts several files.
+        </p>
 
         {/* `sr-only` rather than `hidden`: a display:none input is unreachable by
             keyboard, so the folder picker could only be opened with a mouse. */}
