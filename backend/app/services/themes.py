@@ -147,13 +147,19 @@ def recommendations_for(themes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     actions: List[Dict[str, Any]] = []
     for theme in rank_themes([t for t in themes if t.get("polarity") == "complained"]):
         mentions = int(theme.get("mentionCount", 0))
+        intensity = float(theme.get("meanIntensity", 0.0))
+        mention_word = "mention" if mentions == 1 else "mentions"
         actions.append(
             {
                 "themeId": theme["themeId"],
-                "action": f"Address \"{theme['title']}\" in {theme['category']}: {mentions} customer(s) raised it.",
+                # The action names the theme; the evidence carries the counts. The
+                # two used to repeat each other ("6 customer(s) raised it." followed
+                # by "6 negative mention(s)"), which read like a template and made a
+                # phone-width row overflow its box.
+                "action": f'Fix "{theme["title"]}" ({theme["category"]})',
                 "evidence": (
-                    f"{mentions} negative mention(s) in the last run, average intensity "
-                    f"{float(theme.get('meanIntensity', 0.0)):.2f}."
+                    f"{mentions} negative {mention_word} in the last run · "
+                    f"mean intensity {intensity:.2f}"
                 ),
             }
         )

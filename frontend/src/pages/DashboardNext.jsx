@@ -213,16 +213,34 @@ export default function Dashboard() {
 
             <Panel eyebrow="Next steps" title="Recommended actions">
               <ErrorBoundary>
-                <WindowedList
-                  items={payload?.recommendations || []}
-                  label="Recommended actions"
-                  renderRow={(item) => (
-                    <div className="flex h-full flex-col justify-center border-b border-slate-800/60 px-1 text-xs">
-                      <span className="text-slate-800 dark:text-slate-200">{item.action}</span>
-                      <span className="text-[10px] text-slate-600 dark:text-slate-400">{item.evidence}</span>
-                    </div>
-                  )}
-                />
+                {(payload?.recommendations || []).length === 0 ? (
+                  <p className="t-muted text-xs">No complaints in this run, so nothing to act on.</p>
+                ) : (
+                  <div
+                    role="list"
+                    aria-label="Recommended actions"
+                    className="max-h-[28rem] overflow-y-auto focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    tabIndex={0}
+                  >
+                    {(payload?.recommendations || []).map((item) => (
+                      // A plain list, not WindowedList: these rows hold two lines and
+                      // wrap on a phone, so a fixed 44 px window made each row collide
+                      // with the next row's border. There are only a handful of them.
+                      <div
+                        key={item.themeId}
+                        role="listitem"
+                        className="border-b border-slate-100 px-1 py-2 last:border-b-0 dark:border-slate-800/60"
+                      >
+                        <p className="text-xs font-medium text-slate-800 dark:text-slate-200">
+                          {item.action}
+                        </p>
+                        <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+                          {item.evidence}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </ErrorBoundary>
             </Panel>
 
