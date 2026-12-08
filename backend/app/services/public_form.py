@@ -98,9 +98,11 @@ def caller_hash_for(address: str, salt: str) -> str:
 def caller_address(request: Any, config: Settings) -> str:
     """The address to key on: the platform's own forwarded hop, else the peer.
 
-    Only the **last** `X-Forwarded-For` entry is considered, and only when
-    `TRUST_PROXY_HEADERS=1`: the first entry is whatever the caller typed, and
-    trusting it would give every request a fresh bucket.
+    Only the **right-most public** `X-Forwarded-For` entry is considered, and only
+    when `TRUST_PROXY_HEADERS=1`. Entries to its left are whatever the caller typed,
+    and trusting them would give every request a fresh bucket. The platform's own
+    hop sits to the right of the caller and is private, so it is skipped: keying on
+    it would make the bucket rotate per request (the production defect this fixes).
     """
     peer = getattr(getattr(request, "client", None), "host", None) or "0.0.0.0"
     if not _is_ip(peer):
@@ -114,11 +116,34 @@ def caller_address(request: Any, config: Settings) -> str:
     hops = [hop.strip() for hop in forwarded.split(",") if hop.strip()]
     if not hops:
         return peer
+    # Take the right-most *public* hop. A platform proxy (Render, Fly, Cloudflare)
+    # appends its own address, and that address is private and changes per request:
+    # keying on it gives every submission a fresh bucket, so the rate limit and the
+    # repeat check never fire (observed in production). Skipping the proxy's private
+    # hop leaves the caller's public address, and any forged left-hand entry stays
+    # ignored.
+    for hop in reversed(hops):
+        if _is_public_ip(hop):
+            return hop
+    return peer
+
+
+def _is_public_ip(value: str) -> bool:
+    """True for a routable address; private, loopback, CGNAT and reserved are not."""
     try:
-        ipaddress.ip_address(hops[-1])
+        ip = ipaddress.ip_address(value)
     except ValueError:
-        return peer
-    return hops[-1]
+        return False
+    if ip.version == 6 and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    return not (
+        ip.is_private
+        or ip.is_loopback
+        or ip.is_link_local
+        or ip.is_multicast
+        or ip.is_reserved
+        or ip.is_unspecified
+    )
 
 
 def open_door(db: Any, slug: str) -> Optional[str]:

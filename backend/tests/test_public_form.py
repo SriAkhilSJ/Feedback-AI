@@ -115,17 +115,38 @@ def test_the_key_is_a_hash_and_never_the_address():
     assert "203.0.113.5" not in key and len(key) == 64
 
 
-def test_the_forwarded_hop_is_the_last_one_not_the_forged_first():
+def test_the_forwarded_hop_is_the_public_one_not_the_forged_first():
     class Req:
-        headers = {"x-forwarded-for": "1.1.1.1, 203.0.113.9"}
+        headers = {"x-forwarded-for": "1.1.1.1, 8.8.8.8"}
         client = type("C", (), {"host": "10.0.0.1"})()
 
-    assert public_form.caller_address(Req(), settings) == "203.0.113.9"
+    assert public_form.caller_address(Req(), settings) == "8.8.8.8"
 
 
-def test_an_unparseable_last_hop_falls_back_to_the_peer():
+def test_the_platform_hop_is_skipped_so_the_bucket_does_not_rotate():
+    """Regression: Render appends a private hop that changes per request.
+
+    Keying on the last entry gave two requests 0.4 s apart two different caller
+    hashes, so the 5/hour cap and the repeat check never fired.
+    """
     class Req:
-        headers = {"x-forwarded-for": "203.0.113.9, not-an-ip"}
+        headers = {"x-forwarded-for": "1.1.1.1, 8.8.8.8, 10.0.0.5"}
+        client = type("C", (), {"host": "10.0.0.5"})()
+
+    assert public_form.caller_address(Req(), settings) == "8.8.8.8"
+
+
+def test_an_unparseable_hop_does_not_hide_the_callers_address():
+    class Req:
+        headers = {"x-forwarded-for": "8.8.8.8, not-an-ip"}
+        client = type("C", (), {"host": "10.0.0.1"})()
+
+    assert public_form.caller_address(Req(), settings) == "8.8.8.8"
+
+
+def test_all_private_hops_fall_back_to_the_peer():
+    class Req:
+        headers = {"x-forwarded-for": "10.1.2.3, 10.0.0.5"}
         client = type("C", (), {"host": "10.0.0.1"})()
 
     assert public_form.caller_address(Req(), settings) == "10.0.0.1"
