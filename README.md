@@ -1,139 +1,187 @@
-# AI FEEDBACK INTELLIGENCE SYSTEM
-### Commercial-Quality AI SaaS Platform developed for Lunetron Web Services Internship Project
+# AI Feedback Intelligence System
+
+Multi-tenant feedback analytics: ingest feedback, analyse it with a language
+model, and give the team a dashboard, themes, trends, exports and reports.
+
+Built for the Lunetron Web Services internship project.
 
 ---
 
-## 🚀 Overview
+## What it does
 
-The **AI Feedback Intelligence System** is an enterprise multi-purpose feedback analytics platform. It ingests feedback across multiple channels (multiple CSV & Excel batch cohorts, public website URL scraping, authenticated webhooks, and embedded forms), processes unstructured text through an AI/NLP pipeline, semantically clusters repeated complaints into trackable issues, calculates transparent multi-factor priority scores, analyzes historical trends across time, synthesizes grounded actionable recommendations, and provides a Retrieval-Augmented Generation (RAG) conversational assistant.
+- **Ingest** — CSV, XLSX and ZIP uploads, plus an anonymous public feedback
+  door. Columns are mapped automatically; duplicates are skipped; PII is masked
+  before storage.
+- **Analyse** — each record is scored for sentiment and category and given a key
+  phrase by the configured model provider. The provider's name is recorded with
+  every result, so a change of provider is visible in the data.
+- **Report** — a dashboard (CSAT, NPS, sentiment, counts), recurring themes with
+  intensity, trend points, an exportable records CSV, and PDF/CSV reports that
+  are composed from the same facts the dashboard reads.
+- **Isolate** — workspaces are the tenancy boundary. A session names one
+  workspace, and every read and write is scoped to it. Members hold `owner`,
+  `admin` or `member` roles.
 
 ---
 
-## 🛠️ Technology Stack
+## Stack
 
-- **Frontend**: React.js 19, Vite, Tailwind CSS, Framer Motion, Recharts, Lucide React, Three.js, React Three Fiber (`@react-three/fiber`, `@react-three/drei`), Axios, React Router Dom.
-- **Backend**: Python 3.10+, FastAPI, Pydantic v2, RESTful APIs, Uvicorn, Pandas, OpenPyXL, Scikit-learn, NLTK, ReportLab, BeautifulSoup4.
-- **Database & Cloud Infrastructure**: Supabase PostgreSQL with `pgvector` vector embeddings (384-dimensional cosine distance), Row Level Security (RLS) policies, and Supabase Auth.
-- **AI / NLP Pipeline**: Text normalization, VADER sentiment intensity analysis (-1.0 to +1.0), 10-domain automatic category classifier, TF-IDF topic extraction, repeated complaint clustering, transparent priority scoring algorithm, and grounded RAG assistant.
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS, Recharts |
+| Backend | FastAPI, Pydantic v2, Uvicorn |
+| Analysis | Any OpenAI-compatible provider: `gemini`, `openai`, or a named endpoint |
+| Database / Auth | Supabase Postgres with Row Level Security, Supabase Auth |
+| Reports | ReportLab (PDF), stdlib `csv` (CSV) |
+| Tests | pytest + coverage (gate: 80%), Vitest, Playwright |
+
+There is **no** vector store, embeddings or RAG path in this code base. The
+assistant-style answers come from the analysis pipeline and the dashboard's
+computed facts, not from a retrieval index.
 
 ---
 
-## 📁 System Architecture & Directory Structure
+## Architecture
 
 ```
-AI Feedback Intelligence System/
-├── backend/
-│   ├── app/
-│   │   ├── main.py                     # FastAPI application setup & CORS configuration
-│   │   ├── config.py                   # Pydantic BaseSettings environment settings
-│   │   ├── database.py                 # Supabase client wrapper & resilient local engine
-│   │   ├── schemas/                    # Pydantic validation schemas
-│   │   ├── routes/                     # Modular REST API endpoints
-│   │   │   ├── auth.py                 # Supabase authentication
-│   │   │   ├── workspaces.py           # Multi-tenant workspace management
-│   │   │   ├── upload.py               # Multiple CSV & Excel upload
-│   │   │   ├── feedback.py             # Direct feedback intake & record explorer
-│   │   │   ├── analysis.py             # Executive metrics & category breakdowns
-│   │   │   ├── trends.py               # Historical cohort comparison (Sep vs Nov)
-│   │   │   ├── issues.py               # Issue cluster tracking & resolution loop
-│   │   │   ├── recommendations.py      # Grounded AI action recommendations
-│   │   │   ├── chatbot.py              # Feedback Intelligence RAG Assistant
-│   │   │   ├── integrations.py         # URL scrapers, Webhooks, Embedded widgets
-│   │   │   └── reports.py              # ReportLab PDF & CSV export
-│   │   └── services/                   # Modular AI/ML algorithms & pipelines
-│   │       ├── file_processor.py       # Pandas/OpenPyXL parsing & automatic column mapping
-│   │       ├── preprocessing.py        # Text normalization & duplicate filtering
-│   │       ├── sentiment.py            # Polarity scoring & confidence calculation
-│   │       ├── categorization.py       # Domain taxonomy classifier
-│   │       ├── topic_extraction.py     # TF-IDF key phrase extraction
-│   │       ├── issue_detection.py      # Semantic complaint clustering into issues
-│   │       ├── priority_engine.py      # Transparent multi-factor severity scoring
-│   │       ├── recommendation_engine.py# Evidence-grounded recommendation generator
-│   │       ├── historical_analysis.py  # Cross-dataset cohort delta calculation
-│   │       ├── chatbot_service.py      # RAG assistant with accurate DB queries
-│   │       ├── report_generator.py     # ReportLab PDF & CSV builder
-│   │       └── data_store.py           # State management
-│   ├── database/
-│   │   └── supabase_schema.sql         # Production DDL, pgvector, RLS, and triggers
-│   ├── sample_data/                    # Demonstration cohorts (Sep, Oct, Nov)
-│   ├── requirements.txt
-│   └── .env.example
-│
-└── frontend/
-    ├── src/
-    │   ├── components/                 # Reusable UI (Sidebar, Navbar, Canvas3D)
-    │   ├── pages/                      # 12 navigation pages + Landing + Auth
-    │   ├── context/                    # AuthContext & WorkspaceContext
-    │   ├── services/                   # Axios API & Supabase JS client
-    │   ├── App.jsx                     # Protected routing configuration
-    │   └── main.jsx
-    ├── tailwind.config.js
-    └── package.json
+backend/
+  app/
+    main.py                  application, routers, health check
+    config.py                settings (env-driven, no magic numbers in services)
+    database.py              Supabase client, token resolution, health probe
+    core/
+      session.py             bearer token -> session (one workspace, one role)
+      scope.py               the only workspace-scoped read/write helpers
+      errors.py              one error shape for every route
+      masking.py             PII masks applied before storage
+      csv_safety.py          formula neutralisation for exports
+      failures.py            provider failure taxonomy
+      db_retry.py            bounded retries for transient database errors
+      redaction.py, logfields.py, failures.py
+    middleware/
+      body_ceiling.py        request-body ceiling for the public door
+    routes/
+      auth.py                GET  /api/auth/me
+      workspaces.py          GET/POST /api/workspaces, DELETE /api/workspaces/{id}
+      feedback.py            runs: start, poll, stream; paged records
+      dashboard.py           GET  /api/dashboard
+      public.py              POST /api/public/{slug}/feedback
+      records.py             GET  /api/records/export
+      members.py             workspace membership management
+      reports.py             GET  /api/reports/{format}
+    services/
+      analysis.py            provider chosen by configuration
+      intake.py              CSV/XLSX/ZIP parsing, mapping, dedupe
+      runs.py                run lifecycle, batching, progress, stall handling
+      masking.py, themes.py, metrics.py, dashboard.py
+      public_form.py         the anonymous door (validation, metering, admission)
+      records_export.py      streamed CSV export
+      reports/               compose -> facts -> render_csv / render_pdf
+  database/migrations/       001..006, applied in order
+  tests/                     19 files, ~95% coverage
+frontend/                    React app
+render.yaml                  Render blueprint for the API
+DEPLOY.md                    host setup and live URLs
 ```
 
 ---
 
-## ⚡ Setup & Execution Guide
+## API
 
-### 1. Backend Setup
+All routes are under `/api`. Data routes need `Authorization: Bearer <supabase
+access token>`; the workspace is chosen with `X-Workspace-Id` when the caller
+belongs to more than one.
+
+| Method | Path | Role | Purpose |
+|---|---|---|---|
+| GET | `/auth/me` | any session | caller, active workspace, memberships |
+| GET | `/workspaces` | any session | workspaces the caller belongs to |
+| POST | `/workspaces` | authenticated | create a workspace, caller becomes owner |
+| DELETE | `/workspaces/{id}?confirm=<slug>` | owner | delete the workspace and its data |
+| POST | `/feedback/run` | owner, admin | start an analysis run from uploaded files |
+| GET | `/feedback/runs/{id}` | member | run state, per-file results, counts |
+| GET | `/feedback/runs/{id}/stream` | member | the same state as server-sent events |
+| GET | `/feedback?page&size` | member | paged records with their analysis |
+| GET | `/dashboard` | member | metrics, themes, trends, recommendations |
+| POST | `/public/{slug}/feedback` | anonymous | the public feedback door |
+| GET | `/records/export` | owner, admin | streamed CSV of every record |
+| GET | `/workspaces/{id}/members` | member | membership list |
+| PATCH | `/workspaces/{id}/members/{member_id}` | owner, admin | change a role |
+| DELETE | `/workspaces/{id}/members/{member_id}` | owner, admin | remove a member |
+| DELETE | `/workspaces/{id}/members/me` | member | leave a workspace |
+| GET | `/reports/{format}` | member | `pdf` or `csv` report |
+| GET | `/health` | none | readiness; `503` when degraded |
+
+---
+
+## Configuration
+
+Copy `backend/.env.example` to `backend/.env` and set:
+
+| Variable | Why |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | database and auth |
+| `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` | the analysis provider |
+| `PUBLIC_RATE_LIMIT_SALT` | required: at least 32 bytes; hashes the caller address |
+| `TRUST_PROXY_HEADERS` | required: `1` behind a platform proxy, `0` otherwise |
+| `PUBLIC_RATE_LIMIT_PER_HOUR` | admission cap per caller per workspace (default 5) |
+| `PUBLIC_PROBE_LIMIT_PER_HOUR` | every-request cap, including refused lookups |
+| `ALLOWED_ORIGINS` | comma-separated browser origins for CORS |
+
+`/health` answers **503** while `PUBLIC_RATE_LIMIT_SALT` or
+`TRUST_PROXY_HEADERS` is missing, so a deploy whose door cannot serve fails its
+health gate instead of going live.
+
+### The public door
+
+A workspace's door opens only when both are true:
+
+1. its slug ends in **16 hex characters** (`crusor-ai-1a16302dbb572d84`), and
+2. `workspaces.settings.allow_public_submissions` is `true`.
+
+Addresses are keyed on the **right-most public** `X-Forwarded-For` hop: forged
+left-hand entries and the platform's own private hop are skipped, so the meter
+follows the visitor rather than the proxy. A repeat of the same message from the
+same caller within an hour is accepted without being stored again.
+
+---
+
+## Run it locally
+
 ```bash
-# Navigate to backend directory
+# backend
 cd backend
-
-# Activate Python virtual environment (already initialized in backend/venv)
+py -3.11 -m venv venv          # recreate if the shipped venv came from another machine
 venv\Scripts\activate
-
-# Run FastAPI development server
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
-API Documentation will be available at: `http://localhost:8000/docs`
 
-### 2. Frontend Setup
 ```bash
-# In a new terminal, navigate to frontend directory
+# frontend
 cd frontend
-
-# Run Vite development server
+npm install
 npm run dev
 ```
-Web application will be accessible at: `http://localhost:5173`
+
+API docs: <http://localhost:8000/docs>
 
 ---
 
-## 🗄️ Supabase Cloud Configuration
+## Tests
 
-1. In your [Supabase Dashboard](https://supabase.com), create a new project.
-2. Open the **SQL Editor** in Supabase.
-3. Paste the contents of `backend/database/supabase_schema.sql` and run it. This creates:
-   - All 11 relational tables (`profiles`, `workspaces`, `workspace_members`, `datasets`, `feedback_records`, `detected_issues`, `recommendations`, `website_integrations`, `chatbot_conversations`, `chatbot_messages`, `analysis_jobs`).
-   - `pgvector` extension and 384-dimensional cosine index.
-   - Row Level Security (RLS) policies for complete tenant isolation.
-   - Profile creation trigger on new user signup.
-4. Add your Supabase URL and keys to `backend/.env` and `frontend/.env`.
-*(Note: The system also includes an autonomous resilient local engine, enabling complete evaluation and local testing immediately even before setting cloud keys!)*
+```bash
+python -m pytest backend/tests -q --cov=backend/app --cov-report=term-missing --cov-fail-under=80
+```
 
-### Key & attribute conventions
+`check.ps1` runs the full gate: frontend lint, build, tests, bundle budget,
+backend compile, backend tests with coverage, and a live health probe.
 
-- `backend/.env` needs the **secret key** (`sb_secret_…`) in `SUPABASE_SERVICE_ROLE_KEY`; the backend uses it so Row Level Security is bypassed for server-side aggregation.
-- `frontend/.env` needs the **publishable key** (`sb_publishable_…`) in `VITE_SUPABASE_ANON_KEY`.
-- Primary keys generated by the application (`workspaces`, `datasets`, `feedback_records`, `detected_issues`, `recommendations`, `website_integrations`, `chatbot_*`, `analysis_jobs`) are **TEXT** (e.g. `ws-enterprise-01`, `ds-…`, `iss-…`) so the in-memory engine and Postgres share the same identifiers. Auth-linked columns (`profiles.id`, `workspace_members.user_id`, `created_by`, `resolved_by`) remain **UUID** to match `auth.users`.
-- Dataset/issue uploads are **upserts**: a complaint cluster recurring in a later cohort merges into the existing row, so resolution status is never reset.
+Current state: **288 passed, 8 skipped, 95% coverage**.
 
 ---
 
-## 🧪 Demonstration & Evaluation Workflow
+## Deployment
 
-1. **Landing Page**: Visit `http://localhost:5173` to experience the 3D neural core visual (React Three Fiber), feature highlights, and interactive architecture preview.
-2. **Launch Platform**: Click "Launch Platform" or "Sign In" to access the dashboard.
-   - With a connected Supabase project, sign in with the demo account seeded during setup (see your local notes; change its password in Supabase Auth before sharing the project).
-   - Without Supabase keys, the frontend falls back to demo mode and logs in with any credentials.
-3. **Multi-Workspace Isolation**: Switch between *Lunetron Enterprise*, *ABC University*, or click **"+ New"** to create a custom workspace.
-4. **Load Multi-Month Cohorts**: Go to **Upload Datasets** and click **"Load Sep, Oct & Nov Cohorts"**. 142 realistic records will be processed through the AI engine.
-5. **Issue Resolution Loop**:
-   - Go to **Issue Detection**: Notice recurring Wi-Fi and hostel issues. Change status from `Pending` to `Resolved` or log remediation steps.
-6. **Historical Trend Analysis**:
-   - Go to **Trend Analysis**: Select *September* vs *November*. Verify the **+51.5% positive sentiment shift** and **93.1% drop in negative complaints**.
-7. **Feedback Intelligence Assistant**:
-   - Go to **AI Chatbot**: Ask questions like *"Compare September and November feedback"* or *"What are the most common complaints?"*. Notice the exact metrics and cited records.
-8. **Export Audit Reports**:
-   - Go to **Reports**: Click **Download PDF Report** to receive a compiled ReportLab audit report with executive tables and grounded recommendations.
+See [DEPLOY.md](DEPLOY.md). The API runs on Render, the frontend on Vercel, and
+the database and auth on Supabase.
