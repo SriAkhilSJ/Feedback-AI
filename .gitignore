@@ -72,3 +72,8 @@ playwright-report/
 .pytest_cache/
 __pycache__/
 *.pyc
+
+# Generated test artifacts
+.coverage
+htmlcov/
+
