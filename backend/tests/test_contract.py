@@ -353,6 +353,37 @@ def test_the_two_views_are_returned_with_equal_shape(client, owner_headers, csv_
     assert set(body["loved"][0].keys()) == set(body["complained"][0].keys())
 
 
+def test_a_second_run_reports_only_the_file_it_imported(
+    client, owner_headers, csv_folder, run_queue
+):
+    """The defect a person hits with a second CSV: the same report again.
+
+    Every run used to analyse (and report) the whole workspace, so uploading a
+    different file reproduced the previous totals. A run now reports the records
+    it imported.
+    """
+    client.post(
+        "/api/feedback/run", headers=owner_headers, files=uploads_payload(csv_folder, ["good.csv"])
+    )
+    run_queue.run_all()
+
+    first = client.get("/api/dashboard", headers=owner_headers).json()
+    assert first["metrics"]["records"] == 6
+
+    extra = b'text,date,customer_name\n"Support was slow yet again",2024-12-01,Zoe\n'
+    client.post(
+        "/api/feedback/run",
+        headers=owner_headers,
+        files=uploads_payload({"extra.csv": extra}, ["extra.csv"]),
+    )
+    run_queue.run_all()
+
+    second = client.get("/api/dashboard", headers=owner_headers).json()
+
+    assert second["metrics"]["records"] == 1
+    assert second["metrics"]["records"] != first["metrics"]["records"]
+
+
 def test_a_second_run_produces_trends_against_the_first(
     client, owner_headers, csv_folder, run_queue
 ):

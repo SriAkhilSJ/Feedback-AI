@@ -116,13 +116,22 @@ def build_dashboard(
             db,
             session,
             "analysis_results",
-            "feedback_id,sentiment,sentiment_score,category,key_phrase",
+            "feedback_id,sentiment,sentiment_score,category,key_phrase,imported_by_run",
         )
         .eq("run_id", run_id)
         .execute()
         .data
         or []
     )
+
+    # The report answers for the file(s) this run imported, not for every record
+    # the workspace has ever held. Analyses made for this run carry the mark, so a
+    # 2-row upload reports 2 records instead of repeating the previous 76. A run
+    # that imported only duplicates marks none; it then falls back to the whole
+    # run so a re-press of Run analysis does not blank the dashboard.
+    own = [row for row in analysed if row.get("imported_by_run")]
+    if own:
+        analysed = own
 
     built = themes.build_themes(session.workspace_id, analysed)
     visible = themes.visible_themes(built, active.THEME_MIN_MENTIONS)

@@ -398,7 +398,7 @@ def _ingest_files(
     config: Settings,
 ) -> Dict[str, int]:
     """Read every CSV, import what is new, and return the running counts."""
-    totals = {"files_read": 0, "rows_imported": 0, "rows_skipped": 0, "duplicates_skipped": 0}
+    totals = {"files_read": 0, "rows_imported": 0, "rows_skipped": 0, "duplicates_skipped": 0, "imported_ids": []}
     seen_keys = _existing_dedupe_keys(db, session)
 
     for name, content in files:
@@ -450,6 +450,7 @@ def _ingest_files(
 
         if rows:
             scoped_insert_many(db, session, "feedback_records", rows)
+            totals["imported_ids"].extend(str(row["id"]) for row in rows)
 
         totals["files_read"] += 1
         totals["rows_imported"] += len(rows)
@@ -566,6 +567,7 @@ def _analyse(
     run_id: str,
     provider: AnalysisProvider,
     config: Settings,
+    imported_ids: Sequence[str] = (),
 ) -> int:
     """Classify the run's analysis set; raise ``ProviderError`` on provider failure.
 
@@ -609,12 +611,18 @@ def _analyse(
 
     reused: List[Dict[str, Any]] = []
     to_classify: List[Dict[str, Any]] = []
+    own = {str(value) for value in imported_ids}
     for record in classified_pending:
         previous = prior.get(str(record.get("id")))
         if previous is None:
             to_classify.append(record)
         else:
-            reused.append(_reused_result(run_id, record, previous))
+            row = _reused_result(run_id, record, previous)
+            # The dashboard reports the file this run imported, so the rows that
+            # came in with it are marked. Reused answers for older records stay
+            # unmarked and are what a duplicate-only re-run falls back to.
+            row["imported_by_run"] = str(record.get("id")) in own
+            reused.append(row)
 
     for start in range(0, len(reused), batch_size):
         chunk = reused[start : start + batch_size]
@@ -650,6 +658,7 @@ def _analyse(
                     "id": f"ar-{run_id[:12]}-{str(record['id'])[:24]}",
                     "feedback_id": record["id"],
                     "run_id": run_id,
+                    "imported_by_run": str(record.get("id")) in own,
                     "sentiment": answer["sentiment"],
                     "sentiment_score": answer["sentiment_score"],
                     "category": answer["category"],
@@ -976,7 +985,7 @@ def _execute(
             run_id,
             {"state": "analysing", "heartbeat_at": to_iso(now_utc())},
         )
-        _analyse(db, session, run_id, provider, active)
+        _analyse(db, session, run_id, provider, active, imported_ids=totals["imported_ids"])
         _persist_insights(db, session, run_id, started_at, active)
 
         _update_run(
