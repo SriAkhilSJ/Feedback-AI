@@ -90,9 +90,21 @@ export default function Dashboard() {
   // (BR12.13/14). The first check is the one that matters: a run id left in storage by
   // an earlier session must not leave the screen saying "Analysing" for ever, so a run
   // that cannot be read — or is already finished — clears the key and shows the results.
+  // The payload names the last completed run. If that is the run this screen is
+  // waiting on, it has finished: the poll lost the answer (a cold host, a proxy),
+  // so believe the payload instead of saying "Analysing" for ever.
+  useEffect(() => {
+    if (!runId || !payload) return;
+    if (payload.runId === runId && payload.finishedAt) {
+      localStorage.removeItem(ACTIVE_RUN_KEY);
+      setRunId(null);
+    }
+  }, [payload, runId]);
+
   useEffect(() => {
     if (!runId) return undefined;
     let cancelled = false;
+    let failures = 0;
     const startedAt = Date.now();
 
     const check = async (first) => {
@@ -105,14 +117,25 @@ export default function Dashboard() {
           load();
           return;
         }
+        failures = 0;
         setStage(status.stage || status.state);
         setElapsed(Math.round((Date.now() - startedAt) / 1000));
-      } catch (caught) {
-        if (cancelled) return;
-        // A 404 means the run is gone: stop waiting. Anything else is transient.
-        if (first || caught?.status === 404) {
+        if (Date.now() - startedAt > 10 * 60 * 1000) {
+          // Ten minutes is longer than any analysis this product runs. A row that
+          // says otherwise is stuck, and hiding the results for it is a lie.
           localStorage.removeItem(ACTIVE_RUN_KEY);
           setRunId(null);
+          load();
+        }
+      } catch (caught) {
+        if (cancelled) return;
+        failures += 1;
+        // A 404 means the run is gone, and a first failure means we never really
+        // saw it running. Three in a row means we cannot read progress at all.
+        if (first || caught?.status === 404 || failures >= 3) {
+          localStorage.removeItem(ACTIVE_RUN_KEY);
+          setRunId(null);
+          setStage(null);
           load();
         }
       }
@@ -142,6 +165,17 @@ export default function Dashboard() {
           A new analysis is running{stage ? ` (${stage})` : ''}. These numbers will appear when it
           finishes.{' '}
           {elapsed >= 60 ? `It has been ${Math.floor(elapsed / 60)} min ${elapsed % 60}s.` : ''}
+        </div>
+      ) : null}
+
+      {!running && payload?.counts && Number(payload.counts.rowsImported) === 0 && Number(payload.counts.duplicatesSkipped) > 0 ? (
+        <div
+          className="t-muted rounded-md border border-line px-3 py-2 text-xs"
+          role="status"
+        >
+          This run imported <strong>no new rows</strong>: all {payload.counts.duplicatesSkipped} row(s)
+          were already in the workspace. The figures below are the whole workspace, not this file.
+          Upload a file whose text is new to see its own report.
         </div>
       ) : null}
 

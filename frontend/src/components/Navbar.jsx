@@ -78,7 +78,9 @@ export default function Navbar({ onOpenMenu = () => {} }) {
                 ? 'The API answered /health but reported a degraded dependency'
                 : health.status === 'offline'
                   ? 'The API could not be reached'
-                  : 'Checking the API'
+                  : health.status === 'waking'
+                    ? 'The API is starting up; a free host sleeps when idle'
+                    : 'Checking the API'
           }
           className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
           role="status"
@@ -91,7 +93,9 @@ export default function Navbar({ onOpenMenu = () => {} }) {
                   ? 'text-amber-500'
                   : health.status === 'offline'
                     ? 'text-rose-500'
-                    : 'text-slate-400'
+                    : health.status === 'waking'
+                      ? 'text-amber-500'
+                      : 'text-slate-400'
             }`}
           />
           <span>
@@ -101,7 +105,9 @@ export default function Navbar({ onOpenMenu = () => {} }) {
                 ? 'API degraded'
                 : health.status === 'offline'
                   ? 'API unreachable'
-                  : 'Checking API…'}
+                  : health.status === 'waking'
+                    ? 'API waking…'
+                    : 'Checking API…'}
           </span>
         </div>
 

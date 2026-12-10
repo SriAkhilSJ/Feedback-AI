@@ -164,7 +164,9 @@ export default function Sidebar({ open = false, onClose = () => {} }) {
                     ? 'bg-amber-500'
                     : health.status === 'offline'
                       ? 'bg-rose-500'
-                      : 'bg-slate-500'
+                      : health.status === 'waking'
+                        ? 'bg-amber-500'
+                        : 'bg-slate-500'
               }`}
             />
             <span>
@@ -174,7 +176,9 @@ export default function Sidebar({ open = false, onClose = () => {} }) {
                   ? 'API degraded'
                   : health.status === 'offline'
                     ? 'API unreachable'
-                    : 'Checking API…'}
+                    : health.status === 'waking'
+                      ? 'API waking…'
+                      : 'Checking API…'}
             </span>
           </div>
           <span className="text-[10px] text-slate-400">v{APP_VERSION}</span>

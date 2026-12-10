@@ -225,6 +225,19 @@ describe('DashboardNext', () => {
     expect(screen.getByText('-32.1')).toBeInTheDocument();
   });
 
+  it('stops waiting when the dashboard names the run it is waiting for as finished', async () => {
+    // The exact production state: a run id left in storage, the API healthy but the
+    // progress poll unanswered, and the dashboard carrying that run's finishedAt.
+    dashboardApi.get.mockResolvedValue({ data: payload() });
+    localStorage.setItem('active_run_id', 'run-1a2b3c4d');
+
+    withRouter(<DashboardNext />);
+
+    await waitFor(() => expect(screen.getByText(/Satisfaction/)).toBeInTheDocument());
+    expect(screen.queryByText(/A new analysis is running/)).toBeNull();
+    expect(localStorage.getItem('active_run_id')).toBeNull();
+  });
+
   it('shows the empty state and a control that starts a run', async () => {
     dashboardApi.get.mockResolvedValue({ data: payload({ runId: null, empty: true }) });
 
